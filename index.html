@@ -1,39 +1,266 @@
----
-layout: default
-title : Homepage
-navbar_title: Home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jeonghyeon Kim">
+  <title>Jeonghyeon Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: 'Lato', Verdana, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    a { color: #1772d0; text-decoration: none; }
+    a:hover, a:focus { color: #f09228; }
+    a:focus-visible { outline: 2px solid #f09228; outline-offset: 2px; }
+    strong { font-weight: 700; }
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
-    </div>
-    <div class="col-lg-9 col-md-8">
+    .page { max-width: 800px; margin: 0 auto; padding: 20px 16px 40px; }
+    table { width: 100%; border: 0; border-spacing: 0; border-collapse: separate; }
+    td { vertical-align: middle; padding: 20px; }
 
-        {% include widgets/profile_card_bio_only.html %}
+    .name { text-align: center; font-size: 32px; margin: 0 0 18px; font-weight: 400; }
+    .intro p { margin: 0 0 14px; }
+    .links { text-align: center; margin-top: 4px; }
+    .portrait-cell { width: 37%; max-width: 37%; text-align: center; }
+    .portrait { width: 100%; max-width: 220px; border-radius: 50%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .contact { margin-top: 10px; font-size: 13px; color: #333; }
 
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
+    h2 { font-size: 22px; font-weight: 400; margin: 0; }
+    .section-title td { padding-bottom: 6px; }
 
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
+    .news { margin: 0; padding: 0; list-style: none; }
+    .news li { margin: 0 0 6px; }
 
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
+    .pub td { padding-top: 16px; padding-bottom: 16px; }
+    .pub-thumb { width: 25%; vertical-align: middle; }
+    .pub-thumb img { width: 160px; max-width: 100%; display: block; margin: 0 auto; }
+    .pub-text { width: 75%; vertical-align: middle; }
+    .papertitle { font-weight: 700; font-size: 14px; }
+    .pub-text p { margin: 8px 0 0; }
+    .award { color: #c0392b; font-weight: 700; }
+    .oral { font-weight: 700; }
+    tr.highlight { background: #ffffd0; }
 
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
-    </div>
+    .list-block { margin: 0; padding: 0; list-style: none; }
+    .list-block li { margin: 0 0 8px; }
+    .list-block .when { color: #555; }
+
+    .footer td { text-align: right; font-size: 12px; color: #666; padding-top: 10px; }
+
+    @media (max-width: 640px) {
+      td { padding: 12px 8px; }
+      .intro-row td { display: block; width: auto !important; max-width: none !important; }
+      .portrait { max-width: 180px; }
+      .pub td { display: block; width: auto !important; }
+      .pub-thumb img { width: 220px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ========== Intro ========== -->
+  <table>
+    <tr class="intro-row">
+      <td class="intro" style="width:63%;">
+        <p class="name">Jeonghyeon Kim</p>
+        <p>
+          I'm a Ph.D. student in Data Science at
+          <a href="https://en.seoultech.ac.kr/" target="_blank">Seoul National University of Science and Technology (SeoulTech)</a>,
+          advised by Prof. <a href="https://scholar.google.com/citations?user=QtI8XmgAAAAJ&hl=ko" target="_blank">Sangheum Hwang</a> at DAINTLAB.
+        </p>
+        <p>
+          My research aims toward the trustworthy use of foundation models, with a focus on understanding and controlling their knowledge.
+          On one side, I study how to recognize inputs that fall outside a model's knowledge, through out-of-distribution detection and
+          uncertainty estimation in vision-language models. On the other side, I study how to remove knowledge a model
+          should no longer hold, through machine unlearning in LLMs and concept erasure in text-to-image diffusion models. I'm particularly interested in energy-based modeling, which offers a common lens for both directions.
+          I received my B.S. degree in Industrial Engineering from SeoulTech.
+        </p>
+        <p class="links">
+          <a href="https://scholar.google.com/citations?user=u6DjYLsAAAAJ&hl=en" target="_blank">Google Scholar</a> &nbsp;/&nbsp;
+          <a href="https://github.com/ma-kjh" target="_blank">Github</a> &nbsp;/&nbsp;
+          <a href="mailto:mawjdgus@ds.seoultech.ac.kr">Email</a> &nbsp;/&nbsp;
+          <a href="https://www.linkedin.com/in/jeonghyeon-kim-05b9a4349" target="_blank">LinkedIn</a>
+        </p>
+      </td>
+      <td class="portrait-cell">
+        <img class="portrait" src="assets/images/photos/jeonghyeonkim.png" alt="Photo of Jeonghyeon Kim">
+        <div class="contact">mawjdgus [at] ds.seoultech.ac.kr<br>Seoul, Korea</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ========== News ========== -->
+  <table>
+    <tr class="section-title"><td><h2>News</h2></td></tr>
+    <tr>
+      <td style="padding-top:6px;">
+        <ul class="news">
+          <li><strong>Jan. 2026:</strong> Our paper on localized concept erasure for text-to-image diffusion models (HiRM) was accepted to ICLR 2026! 🎉</li>
+          <li><strong>Mar. 2025:</strong> Our paper on multi-modal fine-tuning for OoD detection (CMA) was accepted to CVPR 2025! 🎉</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ========== Publications ========== -->
+  <table>
+    <tr class="section-title"><td><h2>Publications</h2></td></tr>
+  </table>
+
+  <table>
+    <!-- KCC 2026 -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/KCC2026.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <span class="papertitle">Reference-free LLM Unlearning Evaluation through Energy Trajectory Analysis</span><br>
+        <strong>Jeonghyeon Kim</strong>, Sangheum Hwang<br>
+        <em>Korea Computer Congress (KCC)</em>, 2026<br>
+        <span class="oral">Oral</span>, <span class="award">Best Paper Award</span>
+        <p>Evaluates LLM unlearning without a retrained reference model, by tracing an energy trajectory under noise injected into answer embeddings.</p>
+      </td>
+    </tr>
+
+    <!-- ICLR 2026 -->
+    <tr class="pub highlight">
+      <td class="pub-thumb"><img src="assets/images/covers/HiRM.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://openreview.net/forum?id=JSjOlFLUsS" target="_blank"><span class="papertitle">Localized Concept Erasure in Text-to-Image Diffusion Models via High-Level Representation Misdirection</span></a><br>
+        Uichan Lee*, <strong>Jeonghyeon Kim*</strong>, Sangheum Hwang<br>
+        <em>ICLR</em>, 2026<br>
+        <a href="https://openreview.net/forum?id=JSjOlFLUsS" target="_blank">paper</a> |
+        <a href="https://github.com/ma-kjh/HiRM" target="_blank">code</a>
+        <p>HiRM erases target concepts by fine-tuning only the early text-encoder layers, misdirecting their high-level representations while leaving unrelated concepts intact.</p>
+      </td>
+    </tr>
+
+    <!-- KIIE 2025 -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/Param.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE12292541" target="_blank"><span class="papertitle">Parameter-Efficient LLM Unlearning through Sparse Attention Head Updates</span></a><br>
+        Deokyong Lee, <strong>Jeonghyeon Kim</strong>, Sangheum Hwang<br>
+        <em>Korean Institute of Industrial Engineers (KIIE)</em>, 2025<br>
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE12292541" target="_blank">paper</a>
+        <p>Localizes unlearning to a sparse set of attention heads most associated with the forget data.</p>
+      </td>
+    </tr>
+
+    <!-- CVPR 2025 -->
+    <tr class="pub highlight">
+      <td class="pub-thumb"><img src="assets/images/covers/CMA.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://arxiv.org/abs/2503.18817" target="_blank"><span class="papertitle">Enhanced OoD Detection through Cross-Modal Alignment of Multi-Modal Representations</span></a><br>
+        <strong>Jeonghyeon Kim</strong>, Sangheum Hwang<br>
+        <em>CVPR</em>, 2025<br>
+        <a href="https://arxiv.org/abs/2503.18817" target="_blank">paper</a> |
+        <a href="https://github.com/ma-kjh/CMA-OoDD" target="_blank">code</a>
+        <p>Closes the modality gap during multi-modal fine-tuning of CLIP, reaching state-of-the-art OoD detection on ImageNet-1k benchmarks.</p>
+      </td>
+    </tr>
+
+    <!-- KCC 2024 OoDD -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/KCC2024-OoDD.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11862083" target="_blank"><span class="papertitle">Uniformity Reduction Regularization: Multimodal Fine-tuning to Enhance Out-of-Distribution Detection Performance</span></a><br>
+        <strong>Jeonghyeon Kim</strong>, Jihyo Kim, Sangheum Hwang<br>
+        <em>Korea Computer Congress (KCC)</em>, 2024<br>
+        <span class="oral">Oral</span><br>
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11862083" target="_blank">paper</a>
+      </td>
+    </tr>
+
+    <!-- KCC 2024 Unlearn -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/unlearn_KCC.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11862410" target="_blank"><span class="papertitle">Uncovering Hidden Vulnerabilities in Machine Unlearning: Adversarial Attack</span></a><br>
+        Hwiyeong Lee, <strong>Jeonghyeon Kim</strong>, Sangheum Hwang<br>
+        <em>Korea Computer Congress (KCC)</em>, 2024<br>
+        <a href="https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11862410" target="_blank">paper</a>
+      </td>
+    </tr>
+
+    <!-- ICEIC 2024 -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/ICEIC2024.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://ieeexplore.ieee.org/document/10457104" target="_blank"><span class="papertitle">Comparison of Out-of-Distribution Detection Performance of CLIP-based Fine-Tuning Methods</span></a><br>
+        <strong>Jeonghyeon Kim</strong>, Jihyo Kim, Sangheum Hwang<br>
+        <em>ICEIC</em>, 2024<br>
+        <span class="oral">Oral</span>, <span class="award">Best Paper Award</span><br>
+        <a href="https://ieeexplore.ieee.org/document/10457104" target="_blank">paper</a>
+      </td>
+    </tr>
+
+    <!-- KCC 2023 -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/KCC2023.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11488115" target="_blank"><span class="papertitle">Enhancing Out-of-Distribution Detection Performance of CLIP Based on Fine-tuning with Random Texts</span></a><br>
+        <strong>Jeonghyeon Kim</strong>, Jihyo Kim, Sangheum Hwang<br>
+        <em>Korea Computer Congress (KCC)</em>, 2023<br>
+        <span class="oral">Oral</span>, <span class="award">Best Paper Award</span><br>
+        <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11488115" target="_blank">paper</a>
+      </td>
+    </tr>
+
+    <!-- AAAI-W 2023 -->
+    <tr class="pub">
+      <td class="pub-thumb"><img src="assets/images/covers/AAAI2023.png" alt="" loading="lazy"></td>
+      <td class="pub-text">
+        <a href="https://doi.org/10.48550/arXiv.2303.14433" target="_blank"><span class="papertitle">Deep Active Learning with Contrastive Learning Under Realistic Data Pool Assumptions</span></a><br>
+        Jihyo Kim, <strong>Jeonghyeon Kim</strong>, Sangheum Hwang<br>
+        <em>AAAI Workshop on Practical Deep Learning in the Wild</em>, 2023<br>
+        <a href="https://doi.org/10.48550/arXiv.2303.14433" target="_blank">paper</a>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ========== Education ========== -->
+  <table>
+    <tr class="section-title"><td><h2>Education</h2></td></tr>
+    <tr>
+      <td style="padding-top:6px;">
+        <ul class="list-block">
+          <li><strong>Ph.D. in Data Science</strong>, Seoul National University of Science and Technology <span class="when">(Mar. 2023 – present)</span></li>
+          <li><strong>B.S. in Industrial Engineering</strong>, Seoul National University of Science and Technology <span class="when">(Sep. 2016 – Feb. 2022)</span></li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ========== Awards ========== -->
+  <table>
+    <tr class="section-title"><td><h2>Awards &amp; Grants</h2></td></tr>
+    <tr>
+      <td style="padding-top:6px;">
+        <ul class="list-block">
+          <li>Best Paper Award, KCC 2026</li>
+          <li>Ph.D. Student Research Grant, NRF: Mechanistic Interpretability of Knowledge Unlearning in Foundation Models (50M KRW / 2 years) <span class="when">(Aug. 2025 – Aug. 2027)</span></li>
+          <li>Best Paper Award, ICEIC 2024</li>
+          <li>Best Paper Award, KCC 2023</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <!-- ========== Footer ========== -->
+  <table class="footer">
+    <tr>
+      <td>This website template is adapted from <a href="https://jonbarron.info/" target="_blank">Jon Barron's homepage</a>.</td>
+    </tr>
+  </table>
+
 </div>
+</body>
+</html>
