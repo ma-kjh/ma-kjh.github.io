@@ -13,8 +13,8 @@ A number in the abstract of a research paper can make a claim more specific. But
 By November 2026, abstracts with several numbers reporting results were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
 <figure style="margin: 24px 0;">
-  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts containing at least three result numbers from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
-  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line averages the current and preceding two months. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
+  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png?v=f521baef' | relative_url }}" alt="Monthly share of sampled arXiv abstracts containing at least three result numbers from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026. A gray dashed line shows the share of abstracts containing the word novel.">
+  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line shows the trailing three-month average. The gray dashed line shows the same average for the share of abstracts containing the word “novel.” The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
 </figure>
 
 ## How we measured it
