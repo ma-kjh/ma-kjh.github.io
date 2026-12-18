@@ -73,7 +73,7 @@ We counted numbers that looked like reported results, such as â€œ85.2% accuracyâ
 ## Takeaway
 
 - Abstracts with several result-numbers became more common in our arXiv sample and among papers accepted at several venues.
-- A higher share of abstracts met this threshold in the FARS sample than in our arXiv sample.
+- AI-generated abstracts like FARS often include several result-numbers.
 
 ## What this does not tell us
 
