@@ -1,6 +1,6 @@
 ---
 layout: research-notes
-title: "When Abstracts Get More Numerical"
+title: "Are AI and ML Research Paper Abstracts Getting More Numerical?"
 date: 2026-12-18
 kind: "Experiment Note"
 summary: "In a sample of 117,152 arXiv abstracts, the share reporting three or more numerical results rose sharply in 2025–2026."
