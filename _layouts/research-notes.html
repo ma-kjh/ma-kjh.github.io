@@ -73,7 +73,7 @@
   author = {Kim, Jeonghyeon},
   title  = { {{- page.title | escape -}} },{% if page.date and page.notes_index != true %}
   year   = { {{- page.date | date: "%Y" -}} },{% endif %}
-{% if page.research_collaborators or page.research_advisor %}  note   = {{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
+{% if page.research_collaborators or page.research_advisor %}  note   = { {% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
 {% endif %}  url    = { {{- citation_url | escape -}} }
 }</code></pre>
       </details>
