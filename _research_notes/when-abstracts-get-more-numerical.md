@@ -36,19 +36,26 @@ In November 2026, the 3-month average was **32.1%**, more than three times the v
 Figure 2 compares the share of abstracts with at least three result-numbers in accepted papers and in arXiv papers from the same fields.
 
 <figure style="margin: 24px 0;" id="figure-2">
-  <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
+  <a href="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3.png' | relative_url }}"><img src="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3.png' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
   <figcaption><small><strong>Figure 2.</strong> Blue: accepted papers. Gray: field-matched arXiv. Red dashed: pre-ChatGPT arXiv trend.</small></figcaption>
 </figure>
 
-From 2022 to 2026, the share rose from **4.0% to 12.0% at NeurIPS** ([2026 deadline: May 6](https://neurips.cc/Conferences/2026/Dates)) and from **5.0% to 20.6% at EMNLP** ([2026 ARR deadline: May 25](https://2026.emnlp.org/calls/main_conference_papers/)).
+In the latest editions shown, the share was **16.2% at NeurIPS 2026** ([submission deadline: May 6, 2026](https://neurips.cc/Conferences/2026/Dates)) and **20.6% at EMNLP 2026** ([ARR submission deadline: May 25, 2026](https://2026.emnlp.org/calls/main_conference_papers/)).
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <a href="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3_iclr.png' | relative_url }}"><img src="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3_iclr.png' | relative_url }}" alt="ICLR 2027 accepted abstracts with at least three result-numbers reached 27.7%, close to the last field-matched arXiv value of 29.5%."></a>
+  <figcaption><small><strong>Figure 3.</strong> ICLR and field-matched arXiv abstracts with three or more result-numbers.</small></figcaption>
+</figure>
+
+Among the latest conference points shown, **ICLR 2027** ([submission deadline: September 25, 2026](https://iclr.cc/Conferences/2027/CallForPapers)) was closest to the endpoint of its field-matched arXiv series: **27.7% vs. 29.5%**.
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
 [FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. FARS agents generated the papers in this sample, including their abstracts, entirely without human involvement in the writing. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
 
-<figure style="margin: 24px 0;" id="figure-3">
+<figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
-  <figcaption><small><strong>Figure 3.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
+  <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
 The samples are not matched, so this comparison does not tell us whether AI-assisted writing contributed to the arXiv trend.
@@ -65,9 +72,9 @@ We counted numbers that looked like reported results, such as “85.2% accuracy�
 
 arXiv submissions grew much faster than our sample. Because we capped how many papers we sampled each week, our sample covers a smaller share of submissions in later years.
 
-<figure style="margin: 24px 0;" id="figure-4">
+<figure style="margin: 24px 0;" id="figure-5">
   <img src="{{ '/assets/images/research-notes/arxiv-submission-volume-2016-2026.png' | relative_url }}" alt="arXiv submissions in the three fields grew much faster than the sample used in this analysis.">
-  <figcaption><small><strong>Figure 4.</strong> Full bars show submissions in the three fields, including cross-listings. Gray shows the abstracts we analyzed.</small></figcaption>
+  <figcaption><small><strong>Figure 5.</strong> Full bars show submissions in the three fields, including cross-listings. Gray shows the abstracts we analyzed.</small></figcaption>
 </figure>
 
 ## Takeaway
