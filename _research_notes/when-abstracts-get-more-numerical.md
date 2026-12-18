@@ -11,7 +11,7 @@ tags: ["arXiv", "Scientific Writing"]
 permalink: /notes/when-abstracts-get-more-numerical/
 ---
 
-A result-number, such as an accuracy of 85.2%, can make a claim in a research paper abstract more specific. But lately, when reading machine learning papers, I’ve often felt that the abstract packs in too many numbers that are hard to make sense of without reading the full paper. I wondered whether abstracts really were reporting more result-numbers than they used to.
+A result-number, such as an accuracy of 85.2%, can make a claim in an abstract more specific. But lately, when reading research papers, I’ve often felt that the abstract packs in too many numbers that are hard to make sense of without reading the full paper. I wondered whether abstracts really were reporting more result-numbers than they used to.
 
 By November 2026, abstracts with at least three result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
