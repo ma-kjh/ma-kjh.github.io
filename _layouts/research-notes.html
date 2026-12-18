@@ -55,7 +55,7 @@
         <header>
           <h1>{{ page.title | escape }}</h1>
           {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
-          <p class="meta">{{ page.author | default: "Jeonghyeon Kim" | escape }}{% if page.research_collaborators %} <span aria-hidden="true">·</span> Research with {{ page.research_collaborators | escape }}{% endif %}{% if page.research_advisor %} <span aria-hidden="true">·</span> Advised by {{ page.research_advisor | escape }}{% endif %}</p>
+          <p class="meta">{{ page.author | default: "Jeonghyeon Kim" | escape }}{% if page.research_collaborators %}, {{ page.research_collaborators | replace: " and ", ", " | escape }}{% endif %}{% if page.research_advisor %}, {{ page.research_advisor | escape }}<sup>†</sup> <span style="white-space: nowrap;">(† Advisor)</span>{% endif %}</p>
           <p class="meta">{% if page.kind %}{{ page.kind | escape }}{% endif %}{% if page.kind and page.date %} <span aria-hidden="true">·</span> {% endif %}{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
           {% if page.tags %}<p class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
         </header>
