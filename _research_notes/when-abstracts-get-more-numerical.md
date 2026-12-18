@@ -8,7 +8,7 @@ tags: ["arXiv", "Scientific Writing"]
 permalink: /notes/when-abstracts-get-more-numerical/
 ---
 
-A number in an abstract can make a claim more specific. But how often do machine learning abstracts report several numerical results, and has that changed over time?
+A number in the abstract of a research paper can make a claim more specific. But how often do abstracts of machine learning papers report several numerical results, and has that changed over time?
 
 In our sample of **117,152 arXiv abstracts**, the share reporting **at least three numerical results** stayed mostly below 10% until 2025. By November 2026, the three-month moving average reached **34.6%**. A simple extension of the pre-ChatGPT trend puts that same month at **7.6%**.
 
