@@ -40,7 +40,7 @@ Figure 2 compares the share of abstracts with at least three result-numbers in a
   <figcaption><small><strong>Figure 2.</strong> Blue: accepted papers. Gray: field-matched arXiv. Red dashed: pre-ChatGPT arXiv trend.</small></figcaption>
 </figure>
 
-From 2022 to 2026, the share rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**.
+From 2022 to 2026, the share rose from **4.0% to 12.0% at NeurIPS** ([2026 deadline: May 6](https://neurips.cc/Conferences/2026/Dates)) and from **5.0% to 20.6% at EMNLP** ([2026 ARR deadline: May 25](https://2026.emnlp.org/calls/main_conference_papers/)).
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
