@@ -1,7 +1,7 @@
 ---
 layout: research-notes
 title: "More Numbers, a Different Kind of Abstract"
-subtitle: "How AI and ML research papers report results in their abstracts"
+subtitle: "In a sample of 117,152 arXiv abstracts, the share with at least three result-number matches rose sharply in 2025–2026."
 research_collaborators: "Seunghyun Jang and Hyunsoo Oh"
 research_advisor: "Sangheum Hwang"
 date: 2026-12-18
