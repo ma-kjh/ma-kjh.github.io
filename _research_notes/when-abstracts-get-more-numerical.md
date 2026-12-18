@@ -26,14 +26,14 @@ From 2022 to 2026, the share of abstracts with at least three result-numbers ros
 
 <figure style="margin: 24px 0;" id="figure-2">
   <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
-  <figcaption><small><strong>Figure 2.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (estimated for some earlier years). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
+  <figcaption><small><strong>Figure 2.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (estimated for some earlier years). The gray line provides an arXiv reference from the same research fields. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
 </figure>
 
 ## How we measured it
 
 From January 2016 through November 2026, we queried arXiv weekly for papers tagged cs.CV, cs.LG, or cs.CL. We sampled up to 300 records per week across three parts of that week's submission list, removed duplicates, and kept only papers whose **primary** category was one of those three. That left 117,152 abstracts for analysis.
 
-We applied the same counting rule to abstracts from **128,931 accepted main-track papers across nine venues**. For each venue, we compared the accepted papers with arXiv abstracts from the corresponding fields in a rolling 183-day window. The accepted-paper points are positioned at the submission deadlines for their conference years.
+We applied the same counting rule to abstracts from **128,931 accepted main-track papers across nine venues**. For each venue, the arXiv reference line uses abstracts from the corresponding fields in the 183 days ending at each month-end. The accepted-paper points are positioned at the submission deadlines for their conference years.
 
 Each month, we calculated the share of abstracts with at least two, three, or four result-numbers. Our counting rule picks up expressions such as “85.2% accuracy” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” A number can count twice if it fits two patterns. For example, “3.1 points” counts once as a decimal and once as a points value. The counts therefore do not necessarily represent distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
 
