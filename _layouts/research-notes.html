@@ -56,6 +56,8 @@
           <h1>{{ page.title | escape }}</h1>
           {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
           <p class="meta">{{ page.author | default: "Jeonghyeon Kim" | escape }}</p>
+          {% if page.research_collaborators %}<p class="meta">Research conducted with {{ page.research_collaborators | escape }}</p>{% endif %}
+          {% if page.research_advisor %}<p class="meta">Advised by {{ page.research_advisor | escape }}</p>{% endif %}
           <p class="meta">{% if page.kind %}{{ page.kind | escape }}{% endif %}{% if page.kind and page.date %} <span aria-hidden="true">·</span> {% endif %}{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
           {% if page.tags %}<p class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
         </header>
