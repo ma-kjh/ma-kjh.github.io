@@ -65,16 +65,21 @@
           <h1>{{ page.title | escape }}</h1>
           {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
           <p class="meta">
+            {%- assign advisor_listed_as_author = false -%}
             {%- if page.note_authors -%}
               {%- for author in page.note_authors -%}
                 {%- if author.url -%}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{%- else -%}{{ author.name | escape }}{%- endif -%}
+                {%- if author.name == page.research_advisor -%}
+                  {%- assign advisor_listed_as_author = true -%}
+                  <sup>†</sup>{{ ' ' }}<span style="white-space: nowrap;">(† Advisor)</span>
+                {%- endif -%}
                 {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
               {%- endfor -%}
             {%- else -%}
               {{- page.author | default: "Jeonghyeon Kim" | escape -}}
               {%- if page.research_collaborators -%}{{ ', ' }}{{ page.research_collaborators | replace: " and ", ", " | escape }}{%- endif -%}
             {%- endif -%}
-            {%- if page.research_advisor -%}
+            {%- if page.research_advisor and advisor_listed_as_author == false -%}
               {{ ', ' }}{% if page.research_advisor_url %}<a href="{{ page.research_advisor_url | escape }}">{{ page.research_advisor | escape }}</a>{% else %}{{ page.research_advisor | escape }}{% endif %}<sup>†</sup> <span style="white-space: nowrap;">(† Advisor)</span>
             {%- endif -%}
           </p>

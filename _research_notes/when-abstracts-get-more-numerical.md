@@ -9,6 +9,8 @@ note_authors:
     url: "https://kr.linkedin.com/in/seunghyun-jang-971b742a0"
   - name: "Hyunsoo Oh"
     url: "https://sites.google.com/ds.seoultech.ac.kr/daintlab/members#:~:text=Hyunsoo%20Oh"
+  - name: "Sangheum Hwang"
+    url: "https://sites.google.com/ds.seoultech.ac.kr/daintlab/members/director"
 research_advisor: "Sangheum Hwang"
 research_advisor_url: "https://sites.google.com/ds.seoultech.ac.kr/daintlab/members/director"
 date: 2026-12-18
