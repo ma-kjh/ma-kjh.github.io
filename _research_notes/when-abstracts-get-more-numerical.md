@@ -74,4 +74,4 @@ The release markers and extrapolated lines do not establish that language models
 
 Test whether the same pattern appears in the main text and which sections show it most clearly.
 
-*This note draws on a [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis from December 2026. Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
+*This note draws on a December 2026 working analysis from [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) and [iRAIL](https://irail.snu.ac.kr). Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
