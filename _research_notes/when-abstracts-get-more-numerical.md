@@ -8,9 +8,11 @@ tags: ["arXiv", "Scientific Writing"]
 permalink: /notes/when-abstracts-get-more-numerical/
 ---
 
-Peer review has been feeling more exhausting lately. I wondered whether some of that fatigue might come from how AI-generated text is written. It is not just about phrasing. When an abstract packs several numerical comparisons into a few sentences, it can be harder to tell which result matters and why.
+Lately, I’ve found peer review more tiring. The papers I review seem to report more numerical results, not just in the abstract but throughout the paper. More numbers aren’t necessarily a problem. What I find tiring is when nearly every result is presented in numerical terms, and I have to work through each one to see how it fits into the paper’s main argument.
 
-**Are recent machine learning abstracts reporting more numerical results than they used to?** That was the narrower question I could test.
+I wondered whether this shift was visible even in the abstracts. Before asking what might be driving it, I wanted to see whether it showed up in a part of the paper I could compare consistently over time.
+
+**Are AI and ML abstracts reporting more numerical results than they used to?**
 
 In our sample of **117,152 arXiv abstracts**, the share reporting **at least three numerical results** stayed mostly below 10% until 2025. By November 2026, the three-month moving average reached **34.6%**. A simple extension of the pre-ChatGPT trend puts that same month at **7.6%**.
 
@@ -26,5 +28,9 @@ We took a weekly sample of arXiv papers whose primary category was cs.CV, cs.LG,
 ## What this does not tell us
 
 The change is descriptive. The release dates are reference points, and the extrapolated line is a comparison, not an estimate of what would have happened without language models. The count also does not tell us whether the additional numbers make a claim easier to verify.
+
+## Takeaway
+
+In our arXiv sample, the three-month average share of abstracts reporting at least three numerical results reached 34.6% in November 2026. That tells us numbers are becoming more common, not whether they make papers easier or harder to review.
 
 *Source: [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis, December 2026. Figure code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
