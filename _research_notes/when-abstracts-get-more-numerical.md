@@ -66,20 +66,11 @@ Abstracts with three or more result-numbers have become more common on arXiv. Th
 
 ## How we measured it
 
-We sampled arXiv abstracts each week from computer vision, machine learning, and computational linguistics. We drew from different parts of each week’s submission list, removed duplicates, and kept papers whose primary category was in one of those fields. That gave us about **117,000 abstracts**.
+We sampled up to 300 arXiv submissions per week. We removed duplicates and kept only papers whose primary category was computer vision (`cs.CV`), machine learning (`cs.LG`), or computational linguistics (`cs.CL`). That left about **117,000 abstracts**.
 
-We used the same rule on about **129,000 abstracts** from papers accepted to the main tracks of nine conferences. Figure 2 places their points at submission deadlines, estimated for some earlier years. The arXiv reference covers roughly six months in the same research fields.
+We counted result-numbers in those arXiv abstracts and in about **129,000 abstracts** from papers accepted to the main tracks of nine conferences. Figure 2 places their points at submission deadlines, estimated for some earlier years. The arXiv reference covers roughly six months in the same research fields.
 
 We counted numbers that looked like reported results, such as “85.2% accuracy” or “an improvement of 3 percentage points.” We left out numbers that identify a model version (the “4” in “GPT-4”) or describe the experimental setup (“trained on 10,000 examples”). A number can fit more than one pattern and be counted twice, so this is a proxy for how often abstracts report several numerical results.
-
-### Sampling coverage
-
-arXiv submissions grew much faster than our sample. Because we capped how many papers we sampled each week, our sample covers a smaller share of submissions in later years.
-
-<figure style="margin: 24px 0;" id="figure-5">
-  <img src="{{ '/assets/images/research-notes/arxiv-submission-volume-2016-2026.png' | relative_url }}" alt="arXiv submissions in the three fields grew much faster than the sample used in this analysis.">
-  <figcaption><small><strong>Figure 5.</strong> Full bars show submissions in the three fields, including cross-listings. Gray shows the abstracts we analyzed.</small></figcaption>
-</figure>
 
 ## Takeaway
 
