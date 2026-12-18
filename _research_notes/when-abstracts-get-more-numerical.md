@@ -62,7 +62,7 @@ This is one concrete example of an automated workflow producing abstracts with m
 ## Takeaway
 
 - FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
-- We observed a shift in the same direction over time in our arXiv sample and among papers accepted at several venues. The resemblance does not establish that AI caused the shift.
+- Abstracts with several result-numbers also became more common in our arXiv sample and among papers accepted at several venues. Together with the FARS comparison, this suggests that AI-assisted writing may be contributing to the shift.
 
 ## What this does not tell us
 
