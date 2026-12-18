@@ -25,4 +25,4 @@ We took a weekly sample of arXiv papers whose primary category was cs.CV, cs.LG,
 
 The change is descriptive. The release dates are reference points, and the extrapolated line is a comparison, not an estimate of what would have happened without language models. The count also does not tell us whether the additional numbers make a claim easier to verify.
 
-*Source: DAINTLAB working analysis, December 2026. Figure code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
+*Source: [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis, December 2026. Figure code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
