@@ -1,6 +1,7 @@
 ---
 layout: research-notes
-title: "Are AI and ML Research Paper Abstracts Getting More Numerical?"
+title: "More Numbers, a Different Kind of Abstract"
+subtitle: "How AI and ML research papers report results in their abstracts"
 date: 2026-12-18
 kind: "Experiment Note"
 summary: "In a sample of 117,152 arXiv abstracts, the share with at least three result-number matches rose sharply in 2025–2026."
@@ -10,7 +11,7 @@ permalink: /notes/when-abstracts-get-more-numerical/
 
 A result-number, such as an accuracy of 85.2%, can make a claim in a research paper abstract more specific. But how often do machine learning papers report several result-numbers in their abstracts, and has that changed over time?
 
-By November 2026, abstracts with several result-number matches were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
+By November 2026, abstracts with several result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
 <figure style="margin: 24px 0;">
   <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three result-number matches from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
@@ -50,7 +51,7 @@ The release markers and extrapolated lines do not establish that language models
 
 ## Takeaway
 
-- Compared with the pre-ChatGPT period, abstracts with several result-number matches have become more common in our arXiv sample and among accepted papers at several venues.
+- Before ChatGPT, abstracts with several result-numbers were less common in our sample. They have since become more common on arXiv and among accepted papers at several venues.
 - We can’t tell whether AI drove this change, but the papers we studied show a shift in how researchers report results in abstracts.
 
 ## Next step
