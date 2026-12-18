@@ -45,7 +45,7 @@ Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 acc
   <figcaption><small><strong>Figure 3.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
 </figure>
 
-## An AI-generated comparison
+## FARS-Generated Abstracts vs. arXiv Abstracts
 
 [The Fully Automated Research System (FARS)](https://arxiv.org/abs/2606.31651) runs experiments and writes complete papers. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split crossed the three-match threshold, compared with **21.3%** in our January–November 2026 arXiv sample.
 
