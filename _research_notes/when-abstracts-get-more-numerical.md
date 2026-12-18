@@ -22,12 +22,14 @@ permalink: /notes/when-abstracts-get-more-numerical/
 
 A result-number, such as an accuracy of 85.2%, can make a claim in an abstract more specific. But recently, I’ve often felt that the abstract packs in too many numbers that are hard to make sense of without reading the full paper. I wondered whether abstracts really were reporting more result-numbers than they used to.
 
-In November 2026, abstracts with at least three result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected (solid vs. dashed blue line in Figure 1).
+To see whether abstracts with at least three result-numbers became more common than expected, we compared their monthly share with an extension of the pre-ChatGPT trend (Figure 1).
 
 <figure style="margin: 24px 0;" id="figure-1">
   <img src="{{ '/assets/images/research-notes/arxiv-result-number-thresholds.svg?v=3plus' | relative_url }}" alt="The share of sampled arXiv abstracts with at least three result-numbers rose to 32.1% on a 3-month moving average in November 2026.">
-  <figcaption><small><strong>Figure 1.</strong> The figure shows the share of arXiv abstracts with at least three result-numbers. Dots show monthly shares, and the solid line shows their 3-month moving average. The dashed line extends a linear fit to the monthly shares from June 2016 through November 2022. Release markers are shown for context.</small></figcaption>
+  <figcaption><small><strong>Figure 1.</strong> Dots: monthly shares. Solid line: 3-month moving average. Dashed line: pre-ChatGPT trend extended.</small></figcaption>
 </figure>
+
+In November 2026, the 3-month average was **32.1%**, more than three times the value on the dashed line.
 
 ## Does this show up in accepted papers?
 
