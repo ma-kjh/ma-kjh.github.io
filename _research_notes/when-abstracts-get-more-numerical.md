@@ -50,6 +50,11 @@ The release markers and extrapolated lines do not establish that language models
 
 ## Takeaway
 
-Abstracts meeting the three-match threshold became more common in our arXiv sample. The same direction shows up in accepted papers at several venues, including NeurIPS and EMNLP. Whether that makes papers harder to review is a separate question.
+- Compared with the pre-ChatGPT period, abstracts with several result-number matches have become more common in our arXiv sample and among accepted papers at several venues.
+- We can’t tell whether AI drove this change, but the papers we studied show a shift in how researchers report results in abstracts.
+
+## Next step
+
+Test whether the same pattern appears in the main text and which sections show it most clearly.
 
 *This note draws on a [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis from December 2026. Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
