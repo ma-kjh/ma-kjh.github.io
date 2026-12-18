@@ -59,8 +59,9 @@ arXiv submissions grew much faster than our sample. Because we capped how many p
 
 ## Takeaway
 
+- Abstracts with several result-numbers became more common in our arXiv sample and among papers accepted at several venues.
 - FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
-- Abstracts with several result-numbers also became more common in our arXiv sample and among papers accepted at several venues. Together with the FARS comparison, this suggests that AI-assisted writing may be contributing to the shift.
+- Together, these findings suggest that AI-assisted writing may be contributing to the shift.
 
 ## What this does not tell us
 
