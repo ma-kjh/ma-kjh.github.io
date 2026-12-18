@@ -13,7 +13,7 @@ A result-number, such as an accuracy of 85.2%, can make a claim in a research pa
 By November 2026, abstracts with several result-number matches were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
 <figure style="margin: 24px 0;">
-  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts containing at least three result numbers from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
+  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three result-number matches from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
   <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line averages the current and preceding two months. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
 </figure>
 
@@ -21,7 +21,7 @@ By November 2026, abstracts with several result-number matches were **more than 
 
 From January 2016 through November 2026, we queried arXiv weekly for papers tagged cs.CV, cs.LG, or cs.CL. We sampled up to 300 records per week across three parts of that week's submission list, removed duplicates, and kept only papers whose **primary** category was one of those three. That left 117,152 abstracts for analysis.
 
-For each month, we measured the share of abstracts with at least three matches to a rule designed to catch result numbers. It matches expressions such as “85.2% accuracy,” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” The categories can overlap: “3.1 points” can match both the decimal and the points pattern. The threshold therefore counts rule matches, not distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
+For each month, we measured the share of abstracts with at least three result-number matches. It matches expressions such as “85.2% accuracy,” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” The categories can overlap. For example, “3.1 points” can match both the decimal and the points pattern. The threshold therefore counts rule matches, not distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
 
 ### Sampling coverage
 
@@ -52,4 +52,4 @@ The release markers and extrapolated lines do not establish that language models
 
 Abstracts meeting the three-match threshold became more common in our arXiv sample. The same direction shows up in accepted papers at several venues, including NeurIPS and EMNLP. Whether that makes papers harder to review is a separate question.
 
-*Source: [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis, December 2026. Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
+*This note draws on a [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis from December 2026. Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
