@@ -29,6 +29,19 @@ From 2022 to 2026, the share of abstracts with at least three result-numbers ros
   <figcaption><small><strong>Figure 2.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (estimated for some earlier years). The gray line provides an arXiv reference from the same research fields. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
 </figure>
 
+## FARS-Generated Abstracts vs. arXiv Abstracts
+
+[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split contained at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
+  <figcaption><small><strong>Figure 3.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
+</figure>
+
+We pooled the full arXiv sample for the period without matching it to FARS or averaging monthly shares.
+
+This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
+
 ## How we measured it
 
 From January 2016 through November 2026, we queried arXiv weekly for papers tagged cs.CV, cs.LG, or cs.CL. We sampled up to 300 records per week across three parts of that week's submission list, removed duplicates, and kept only papers whose **primary** category was one of those three. That left 117,152 abstracts for analysis.
@@ -41,23 +54,10 @@ Each month, we calculated the share of abstracts with at least two, three, or fo
 
 Submissions listed in cs.CV, cs.LG, or cs.CL grew much faster than our sample. Including cross-listings, arXiv recorded about **8,000 submissions in 2016** and **107,400 in January–November 2026**. That is more than thirteen times as many, even before December.
 
-<figure style="margin: 24px 0;" id="figure-3">
-  <img src="{{ '/assets/images/research-notes/arxiv-submission-volume-2016-2026.png' | relative_url }}" alt="Annual arXiv submissions matching cs.CV, cs.LG, or cs.CL from 2016 through November 2026. Submissions rose from about 8,000 to 107,400, while the retained sample grew from 5,913 to 11,193.">
-  <figcaption><small><strong>Figure 3.</strong> The full bar shows submissions returned by the arXiv API, including cross-listings. The gray segment shows the retained analysis sample, restricted to papers with a primary category in cs.CV, cs.LG, or cs.CL. The 2026 bar covers January through November only.</small></figcaption>
-</figure>
-
-## FARS-Generated Abstracts vs. arXiv Abstracts
-
-[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split contained at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
-
 <figure style="margin: 24px 0;" id="figure-4">
-  <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
-  <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
+  <img src="{{ '/assets/images/research-notes/arxiv-submission-volume-2016-2026.png' | relative_url }}" alt="Annual arXiv submissions matching cs.CV, cs.LG, or cs.CL from 2016 through November 2026. Submissions rose from about 8,000 to 107,400, while the retained sample grew from 5,913 to 11,193.">
+  <figcaption><small><strong>Figure 4.</strong> The full bar shows submissions returned by the arXiv API, including cross-listings. The gray segment shows the retained analysis sample, restricted to papers with a primary category in cs.CV, cs.LG, or cs.CL. The 2026 bar covers January through November only.</small></figcaption>
 </figure>
-
-We pooled the full arXiv sample for the period without matching it to FARS or averaging monthly shares.
-
-This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
 
 ## Takeaway
 
