@@ -45,17 +45,6 @@ Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 acc
   <figcaption><small><strong>Figure 3.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
 </figure>
 
-## What this does not tell us
-
-This is a change in the share crossing a threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
-
-The release markers and extrapolated lines do not establish that language models caused the change. Some accepted papers also appear on arXiv, so the venue comparison is not an independent replication or evidence that reporting more numbers improves the odds of acceptance.
-
-## Takeaway
-
-- Before ChatGPT, abstracts with several result-numbers were less common in our sample. They have since become more common on arXiv and among accepted papers at several venues.
-- We can’t tell whether AI drove this change, but the papers we studied show a shift in how researchers report results in abstracts.
-
 ## An AI-generated comparison
 
 [The Fully Automated Research System (FARS)](https://arxiv.org/abs/2606.31651) runs experiments and writes complete papers. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split crossed the three-match threshold, compared with **21.3%** in our January–November 2026 arXiv sample.
@@ -68,6 +57,17 @@ The release markers and extrapolated lines do not establish that language models
 The two samples were not matched by size, date, or topic. We kept all 11,193 abstracts in our existing January–November 2026 arXiv sample rather than randomly drawing 102 to match FARS. The 21.3% pools papers across those eleven months. Figure 1’s 32.1% instead gives equal weight to the monthly shares for September, October, and November.
 
 This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
+
+## What this does not tell us
+
+This is a change in the share crossing a threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
+
+The release markers and extrapolated lines do not establish that language models caused the change. Some accepted papers also appear on arXiv, so the venue comparison is not an independent replication or evidence that reporting more numbers improves the odds of acceptance.
+
+## Takeaway
+
+- Abstracts with several result-numbers became more common in our arXiv sample at all three thresholds, not just at three. We saw a similar shift among accepted papers at several venues.
+- The FARS abstracts contained multiple result-numbers much more often than our 2026 arXiv sample. This shows what one automated research system can produce, not that AI caused the broader shift.
 
 ## Next step
 
