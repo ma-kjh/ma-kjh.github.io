@@ -59,7 +59,7 @@ We sampled arXiv abstracts each week from computer vision, machine learning, and
 
 We used the same rule on about **129,000 abstracts** from papers accepted to the main tracks of nine conferences. Figure 2 places their points at submission deadlines, estimated for some earlier years. The arXiv reference covers roughly six months in the same research fields.
 
-We counted numbers that looked like reported results, such as percentages and point differences. We left out model versions and counts that describe the experimental setup. A number can fit more than one pattern and be counted twice, so this is a proxy for how often abstracts report several numerical results.
+We counted numbers that looked like reported results, such as “85.2% accuracy” or “an improvement of 3 percentage points.” We left out numbers that identify a model version (the “4” in “GPT-4”) or describe the experimental setup (“trained on 10,000 examples”). A number can fit more than one pattern and be counted twice, so this is a proxy for how often abstracts report several numerical results.
 
 ### Sampling coverage
 
