@@ -65,6 +65,8 @@ The release markers and extrapolated lines do not establish that language models
   <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
+The two samples were not matched by size, date, or topic. We kept all 11,193 abstracts in our existing January–November 2026 arXiv sample rather than randomly drawing 102 to match FARS. The 21.3% pools papers across those eleven months. Figure 1’s 32.1% instead gives equal weight to the monthly shares for September, October, and November.
+
 This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
 
 ## Next step
