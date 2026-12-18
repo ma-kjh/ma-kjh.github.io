@@ -22,7 +22,7 @@ By November 2026, abstracts with at least three result-numbers were **more than 
 
 ## Does this show up in accepted papers?
 
-From 2022 to 2026, the share of abstracts with at least three result-numbers rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**. The size and timing of the increase varied across venues.
+From 2022 to 2026, the share of abstracts with at least three result-numbers rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**. The size and timing of the increase varied across venues, but abstracts at several conferences followed the broader upward trend we saw on arXiv.
 
 <figure style="margin: 24px 0;" id="figure-2">
   <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
