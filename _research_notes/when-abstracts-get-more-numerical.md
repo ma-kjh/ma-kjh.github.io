@@ -66,8 +66,8 @@ The release markers and extrapolated lines do not establish that language models
 
 ## Takeaway
 
-- Abstracts with several result-numbers became more common in our arXiv sample at all three thresholds, not just at three. We saw a similar shift among accepted papers at several venues.
-- The FARS abstracts contained multiple result-numbers much more often than our 2026 arXiv sample. This shows what one automated research system can produce, not that AI caused the broader shift.
+- FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
+- We observed a shift in the same direction over time in our arXiv sample and among papers accepted at several venues. The resemblance does not establish that AI caused the shift.
 
 ## Next step
 
