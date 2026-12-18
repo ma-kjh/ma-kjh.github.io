@@ -33,21 +33,23 @@ In November 2026, the 3-month average was **32.1%**, more than three times the v
 
 ## Does this show up in accepted papers?
 
-Figure 2 compares the share of abstracts with at least three result-numbers in accepted papers and in arXiv papers from the same fields.
+Figure 2 compares the share of abstracts with at least three result-numbers in accepted papers at each venue and in arXiv papers from the same research fields.
 
 <figure style="margin: 24px 0;" id="figure-2">
   <a href="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3.png' | relative_url }}"><img src="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3.png' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
   <figcaption><small><strong>Figure 2.</strong> Blue: accepted papers. Gray: field-matched arXiv. Red dashed: pre-ChatGPT arXiv trend.</small></figcaption>
 </figure>
 
-In the latest editions shown, the share was **16.2% at NeurIPS 2026** ([submission deadline: May 6, 2026](https://neurips.cc/Conferences/2026/Dates)) and **20.6% at EMNLP 2026** ([ARR submission deadline: May 25, 2026](https://2026.emnlp.org/calls/main_conference_papers/)).
+Abstracts with three or more result-numbers became more common at several conferences, just as they did on arXiv. NeurIPS 2026 ([May 6 submission deadline](https://neurips.cc/Conferences/2026/Dates)), EMNLP 2026 ([May 25 ARR deadline](https://2026.emnlp.org/calls/main_conference_papers/)), and ICLR 2027 all sit above the pre-ChatGPT trend line.
+
+From 2022 to 2026, the share rose from **5.0% to 16.2%** at NeurIPS and from **5.1% to 20.6%** at EMNLP.
 
 <figure style="margin: 24px 0;" id="figure-3">
   <a href="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3_iclr.png' | relative_url }}"><img src="{{ '/assets/images/research-notes/venue_2016_trend_abs_num3_iclr.png' | relative_url }}" alt="ICLR 2027 accepted abstracts with at least three result-numbers reached 27.7%, close to the last field-matched arXiv value of 29.5%."></a>
   <figcaption><small><strong>Figure 3.</strong> ICLR and field-matched arXiv abstracts with three or more result-numbers.</small></figcaption>
 </figure>
 
-Among the latest conference points shown, **ICLR 2027** ([submission deadline: September 25, 2026](https://iclr.cc/Conferences/2027/CallForPapers)) was closest to the endpoint of its field-matched arXiv series: **27.7% vs. 29.5%**.
+At ICLR, the share rose from **6.0% in 2022 to 27.7% in 2027**, close to the **29.5%** share in arXiv papers from the same fields.
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
