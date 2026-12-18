@@ -13,18 +13,18 @@ permalink: /notes/when-abstracts-get-more-numerical/
 
 A result-number, such as an accuracy of 85.2%, can make a claim in a research paper abstract more specific. But how often do machine learning papers report several result-numbers in their abstracts, and has that changed over time?
 
-By November 2026, abstracts with several result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
+By November 2026, abstracts with at least three result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
-<figure style="margin: 24px 0;">
-  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png?v=1646662c' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three result-numbers from 2016 to 2026. The 3-month moving average reaches 32.1% in November 2026.">
-  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line is the 3-month moving average. At each month, it averages that month’s share and the shares from the two months before it. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
+<figure style="margin: 24px 0;" id="figure-1">
+  <img src="{{ '/assets/images/research-notes/arxiv-result-number-thresholds.svg?v=af4f4e2c' | relative_url }}" alt="The share of sampled arXiv abstracts with at least two, three, or four result-numbers rose under all three thresholds. In November 2026, the 3-month averages were 41.5%, 32.1%, and 25.1%, respectively.">
+  <figcaption><small><strong>Figure 1.</strong> Solid lines are 3-month moving averages for the 2+, 3+, and 4+ thresholds. Dots show the monthly shares for 3+ only. Each dashed line extends a linear fit to the corresponding monthly shares from June 2016 through November 2022. Release markers are shown for context.</small></figcaption>
 </figure>
 
 ## How we measured it
 
 From January 2016 through November 2026, we queried arXiv weekly for papers tagged cs.CV, cs.LG, or cs.CL. We sampled up to 300 records per week across three parts of that week's submission list, removed duplicates, and kept only papers whose **primary** category was one of those three. That left 117,152 abstracts for analysis.
 
-For each month, we measured the share of abstracts with at least three result-number matches. It matches expressions such as “85.2% accuracy,” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” The categories can overlap. For example, “3.1 points” can match both the decimal and the points pattern. The threshold therefore counts rule matches, not distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
+For each month, we used a rule to count result-numbers and calculated the share of abstracts reaching each threshold of two, three, or four matches. The rule matches expressions such as “85.2% accuracy,” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” The categories can overlap. For example, “3.1 points” can match both the decimal and the points pattern. The threshold therefore counts rule matches, not distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
 
 ### Sampling coverage
 
@@ -42,12 +42,12 @@ Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 acc
 
 <figure style="margin: 24px 0;">
   <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
-  <figcaption><small><strong>Figure 3.</strong> Blue shows accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend; vertical dots mark model releases.</small></figcaption>
+  <figcaption><small><strong>Figure 3.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
 </figure>
 
 ## What this does not tell us
 
-This is a change in the share crossing a three-match threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
+This is a change in the share crossing a threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
 
 The release markers and extrapolated lines do not establish that language models caused the change. Some accepted papers also appear on arXiv, so the venue comparison is not an independent replication or evidence that reporting more numbers improves the odds of acceptance.
 
@@ -55,6 +55,17 @@ The release markers and extrapolated lines do not establish that language models
 
 - Before ChatGPT, abstracts with several result-numbers were less common in our sample. They have since become more common on arXiv and among accepted papers at several venues.
 - We can’t tell whether AI drove this change, but the papers we studied show a shift in how researchers report results in abstracts.
+
+## An AI-generated comparison
+
+[The Fully Automated Research System (FARS)](https://arxiv.org/abs/2606.31651) runs experiments and writes complete papers. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split crossed the three-match threshold, compared with **21.3%** in our January–November 2026 arXiv sample.
+
+<figure style="margin: 24px 0;" id="figure-4">
+  <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
+  <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
+</figure>
+
+This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
 
 ## Next step
 
