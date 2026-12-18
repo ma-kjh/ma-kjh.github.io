@@ -38,8 +38,6 @@ From 2022 to 2026, the share of abstracts with at least three result-numbers ros
   <figcaption><small><strong>Figure 3.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
-We pooled the full arXiv sample for the period without matching it to FARS or averaging monthly shares.
-
 This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
 
 ## How we measured it
