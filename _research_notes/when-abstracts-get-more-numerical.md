@@ -2,8 +2,15 @@
 layout: research-notes
 title: "More Numbers, a Different Kind of Abstract"
 subtitle: "How AI and ML research papers report results in their abstracts"
-research_collaborators: "Seunghyun Jang and Hyunsoo Oh"
+note_authors:
+  - name: "Jeonghyeon Kim"
+    url: "https://ma-kjh.github.io/"
+  - name: "Seunghyun Jang"
+    url: "https://kr.linkedin.com/in/seunghyun-jang-971b742a0"
+  - name: "Hyunsoo Oh"
+    url: "https://sites.google.com/ds.seoultech.ac.kr/daintlab/members#:~:text=Hyunsoo%20Oh"
 research_advisor: "Sangheum Hwang"
+research_advisor_url: "https://sites.google.com/ds.seoultech.ac.kr/daintlab/members/director"
 date: 2026-12-18
 kind: "Experiment Note"
 summary: "How AI and ML research papers report results in their abstracts"
@@ -13,11 +20,11 @@ permalink: /notes/when-abstracts-get-more-numerical/
 
 A result-number, such as an accuracy of 85.2%, can make a claim in an abstract more specific. But lately, when reading research papers, I’ve often felt that the abstract packs in too many numbers that are hard to make sense of without reading the full paper. I wondered whether abstracts really were reporting more result-numbers than they used to.
 
-By November 2026, abstracts with at least three result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
+In November 2026, abstracts with at least three result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected (solid vs. dashed blue line in Figure 1).
 
 <figure style="margin: 24px 0;" id="figure-1">
   <img src="{{ '/assets/images/research-notes/arxiv-result-number-thresholds.svg?v=af4f4e2c' | relative_url }}" alt="The share of sampled arXiv abstracts with at least two, three, or four result-numbers rose under all three thresholds. In November 2026, the 3-month averages were 41.5%, 32.1%, and 25.1%, respectively.">
-  <figcaption><small><strong>Figure 1.</strong> Solid lines are 3-month moving averages for the 2+, 3+, and 4+ thresholds. Dots show the monthly shares for 3+ only. Each dashed line extends a linear fit to the corresponding monthly shares from June 2016 through November 2022. Release markers are shown for context.</small></figcaption>
+  <figcaption><small><strong>Figure 1.</strong> The 2+, 3+, and 4+ labels mean at least two, three, and four result-numbers per abstract, respectively. Solid lines show 3-month moving averages of the share of abstracts meeting each threshold. Dots show monthly shares for 3+ only. Each dashed line extends a linear fit to the corresponding monthly shares from June 2016 through November 2022. Release markers are shown for context.</small></figcaption>
 </figure>
 
 ## Does this show up in accepted papers?

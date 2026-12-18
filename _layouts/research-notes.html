@@ -1,12 +1,21 @@
 {% assign citation_path = page.url | relative_url %}
 {% assign citation_url = 'https://ma-kjh.github.io' | append: citation_path %}
 {% assign citation_key = page.title | slugify | prepend: 'kim-' %}
+{% capture citation_authors -%}
+  {%- if page.note_authors -%}
+    {%- for author in page.note_authors -%}
+      {{- author.name -}}{%- unless forloop.last -%}{{ ' and ' }}{%- endunless -%}
+    {%- endfor -%}
+  {%- else -%}
+    Kim, Jeonghyeon
+  {%- endif -%}
+{%- endcapture %}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'en' | escape }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="author" content="Jeonghyeon Kim">
+  <meta name="author" content="{{ citation_authors | escape }}">
   <title>{{ page.title | escape }} | Jeonghyeon Kim</title>
   <link rel="canonical" href="{{ citation_url | escape }}">
   {% if page.summary %}<meta name="description" content="{{ page.summary | escape }}">{% endif %}
@@ -55,7 +64,20 @@
         <header>
           <h1>{{ page.title | escape }}</h1>
           {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
-          <p class="meta">{{ page.author | default: "Jeonghyeon Kim" | escape }}{% if page.research_collaborators %}, {{ page.research_collaborators | replace: " and ", ", " | escape }}{% endif %}{% if page.research_advisor %}, {{ page.research_advisor | escape }}<sup>†</sup> <span style="white-space: nowrap;">(† Advisor)</span>{% endif %}</p>
+          <p class="meta">
+            {%- if page.note_authors -%}
+              {%- for author in page.note_authors -%}
+                {%- if author.url -%}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{%- else -%}{{ author.name | escape }}{%- endif -%}
+                {%- unless forloop.last -%}{{ ', ' }}{%- endunless -%}
+              {%- endfor -%}
+            {%- else -%}
+              {{- page.author | default: "Jeonghyeon Kim" | escape -}}
+              {%- if page.research_collaborators -%}{{ ', ' }}{{ page.research_collaborators | replace: " and ", ", " | escape }}{%- endif -%}
+            {%- endif -%}
+            {%- if page.research_advisor -%}
+              {{ ', ' }}{% if page.research_advisor_url %}<a href="{{ page.research_advisor_url | escape }}">{{ page.research_advisor | escape }}</a>{% else %}{{ page.research_advisor | escape }}{% endif %}<sup>†</sup> <span style="white-space: nowrap;">(† Advisor)</span>
+            {%- endif -%}
+          </p>
           <p class="meta">{% if page.kind %}{{ page.kind | escape }}{% endif %}{% if page.kind and page.date %} <span aria-hidden="true">·</span> {% endif %}{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
           {% if page.tags %}<p class="tags">{% for tag in page.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
         </header>
@@ -65,13 +87,13 @@
       {% unless page.notes_index %}
       <details class="citation" id="cite-this-page">
         <summary>Cite this page</summary>
-        <p>Kim, Jeonghyeon. “{{ page.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a></p>
-        {% if page.research_collaborators or page.research_advisor %}<p>{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}</p>{% endif %}
+        <p>{{ citation_authors | escape }}. “{{ page.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a></p>
+        {% if page.research_collaborators or page.research_advisor %}<p>{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %}{{ ' ' }}{% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}</p>{% endif %}
         <pre><code>@misc{ {{- citation_key -}},
-  author = {Kim, Jeonghyeon},
+  author = { {{- citation_authors | escape -}} },
   title  = { {{- page.title | escape -}} },{% if page.date and page.notes_index != true %}
   year   = { {{- page.date | date: "%Y" -}} },{% endif %}
-{% if page.research_collaborators or page.research_advisor %}  note   = { {% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
+{% if page.research_collaborators or page.research_advisor %}  note   = { {% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %}{{ ' ' }}{% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
 {% endif %}  url    = { {{- citation_url | escape -}} }
 }</code></pre>
       </details>
