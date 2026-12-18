@@ -22,7 +22,7 @@ permalink: /notes/when-abstracts-get-more-numerical/
 
 A result-number, such as an accuracy of 85.2%, can make a claim in an abstract more specific. But recently, I’ve often felt that the abstract packs in too many numbers that are hard to make sense of without reading the full paper. I wondered whether abstracts really were reporting more result-numbers than they used to.
 
-To see whether abstracts with at least three result-numbers became more common than expected, we compared their monthly share with an extension of the pre-ChatGPT trend (Figure 1).
+We started with arXiv. For each month, we measured the share of sampled abstracts that reported at least three result-numbers (Figure 1).
 
 <figure style="margin: 24px 0;" id="figure-1">
   <img src="{{ '/assets/images/research-notes/arxiv-result-number-thresholds.svg?v=3plus' | relative_url }}" alt="The share of sampled arXiv abstracts with at least three result-numbers rose to 32.1% on a 3-month moving average in November 2026.">
