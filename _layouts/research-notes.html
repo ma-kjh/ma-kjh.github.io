@@ -59,6 +59,7 @@
         <div class="note-body">{{ content }}</div>
       </article>
       {% endif %}
+      {% unless page.notes_index %}
       <details class="citation" id="cite-this-page">
         <summary>Cite this page</summary>
         <p>Kim, Jeonghyeon. “{{ page.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a></p>
@@ -69,6 +70,7 @@
   url    = { {{- citation_url | escape -}} }
 }</code></pre>
       </details>
+      {% endunless %}
     </main>
   </div>
 </body>
