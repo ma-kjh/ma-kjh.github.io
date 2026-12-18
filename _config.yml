@@ -35,7 +35,11 @@ plugins:
 # timezone: Asia/Shanghai
 
 collections:
-  - publications
-  - news
-  - showcase
-  - posts
+  publications: {}
+  news: {}
+  showcase: {}
+  posts:
+    output: true
+  research_notes:
+    output: true
+    permalink: /notes/:name/
