@@ -59,16 +59,16 @@ We pooled the full arXiv sample for the period without matching it to FARS or av
 
 This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
 
+## Takeaway
+
+- FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
+- We observed a shift in the same direction over time in our arXiv sample and among papers accepted at several venues. The resemblance does not establish that AI caused the shift.
+
 ## What this does not tell us
 
 This is a change in the share crossing a threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
 
 The release markers and extrapolated lines do not establish that language models caused the change. Some accepted papers also appear on arXiv, so the venue comparison is not an independent replication or evidence that reporting more numbers improves the odds of acceptance.
-
-## Takeaway
-
-- FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
-- We observed a shift in the same direction over time in our arXiv sample and among papers accepted at several venues. The resemblance does not establish that AI caused the shift.
 
 ## Next step
 
