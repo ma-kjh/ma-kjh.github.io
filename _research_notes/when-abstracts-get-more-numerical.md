@@ -3,23 +3,27 @@ layout: research-notes
 title: "Are AI and ML Research Paper Abstracts Getting More Numerical?"
 date: 2026-12-18
 kind: "Experiment Note"
-summary: "In a sample of 117,152 arXiv abstracts, the share containing at least three numbers used to report results rose sharply in 2025–2026."
+summary: "In a sample of 117,152 arXiv abstracts, the share with at least three result-number matches rose sharply in 2025–2026."
 tags: ["arXiv", "Scientific Writing"]
 permalink: /notes/when-abstracts-get-more-numerical/
 ---
 
 A number in the abstract of a research paper can make a claim more specific. But how often do abstracts of machine learning papers use several such numbers to report results, and has that changed over time?
 
-In our sample of **117,152 arXiv abstracts**, the share reporting **at least three numerical values used to report results** stayed mostly below 10% until 2025. By November 2026, the three-month moving average reached **34.6%**. A simple extension of the pre-ChatGPT trend puts that same month at **7.6%**.
+In our sample of **117,152 arXiv abstracts**, fewer than 10% met the threshold of **at least three result-number matches** in most months before 2025. Across September, October, and November 2026, the monthly shares averaged **32.1%**.
 
 <figure style="margin: 24px 0;">
-  <img src="{{ '/assets/images/research-notes/arxiv-quantitative-results-monthly-v2.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three numerical values used to report results from 2016 to 2026. The three-month moving average reaches 34.6% in November 2026; the extended earlier trend reaches 7.6%.">
-  <figcaption><small><strong>Figure 1.</strong> The threshold counts reported result numbers, not distinct experiments. Each dot is one monthly share. The solid blue line is a centered three-month moving average. The dashed red line extends a linear fit to the monthly shares from June 2016 through November 2022. Vertical lines mark selected model releases for context.</small></figcaption>
+  <img src="{{ '/assets/images/research-notes/arxiv-quantitative-results-trailing-3mo.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts containing at least three result numbers from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
+  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line averages the current and preceding two months. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
 </figure>
 
 ## How we measured it
 
 From January 2016 through November 2026, we queried arXiv weekly for papers tagged cs.CV, cs.LG, or cs.CL. We sampled up to 300 records per week across three parts of that week's submission list, removed duplicates, and kept only papers whose **primary** category was one of those three. That left 117,152 abstracts for analysis.
+
+For each month, we measured the share of abstracts with at least three matches to a rule designed to catch result numbers. It matches expressions such as “85.2% accuracy,” but excludes model versions such as “GPT-4.1” and setup counts such as “12 benchmarks.” The categories can overlap: “3.1 points” can match both the decimal and the points pattern. The threshold therefore counts rule matches, not distinct numbers or experiments. The trailing average gives each of the three monthly shares equal weight and does not pad the ends.
+
+### Sampling coverage
 
 The pool we were sampling from grew much faster than the sample. In those categories, arXiv recorded about **8,000 submissions in 2016** and **107,400 in January–November 2026**. That is more than thirteen times as many, even before December.
 
@@ -28,11 +32,12 @@ The pool we were sampling from grew much faster than the sample. In those catego
   <figcaption><small><strong>Figure 2.</strong> The full bar shows arXiv API matches, including cross-listed submissions. The gray segment shows the retained analysis sample, restricted to papers with a primary category in cs.CV, cs.LG, or cs.CL. The 2026 bar covers January through November only.</small></figcaption>
 </figure>
 
-For each submission month, we calculated the fraction of sampled abstracts in which an automated rule detected at least three numerical values used to report results. We did not count every numeral in the abstract. The moving average gives each month equal weight and repeats the first and last monthly values at the boundaries.
 
 ## Does this show up in accepted papers?
 
-Yes, the pattern is not limited to arXiv. In a separate comparison of **128,931 accepted main-track papers across nine venues**, the share of abstracts with at least three numerical values used to report results rose from **5.0% to 16.2% at NeurIPS** and from **5.1% to 20.6% at EMNLP** between the 2022 and 2026 editions. The size and timing of the increase varied by venue.
+The same direction shows up beyond the arXiv series. For this comparison, we applied a **separate sentence-level counting rule** to both the arXiv sample and **128,931 accepted main-track papers across nine venues**. That rule counts result numbers in sentences longer than five words. Figure 3 also uses a different time window for arXiv, so its percentages should not be compared directly with Figure 1.
+
+From the 2022 to the 2026 edition, the share of accepted abstracts with at least three result numbers rose from **5.0% to 16.2% at NeurIPS** and from **5.1% to 20.6% at EMNLP**. The size and timing of the increase varied by venue.
 
 <figure style="margin: 24px 0;">
   <a href="{{ '/assets/images/research-notes/accepted-result-numbers-by-venue.jpg' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-numbers-by-venue.jpg' | relative_url }}" alt="Nine panels compare accepted main-track abstracts with arXiv abstracts in the corresponding fields. The share with at least three result numbers rises in several venues, including NeurIPS and EMNLP."></a>
@@ -41,10 +46,12 @@ Yes, the pattern is not limited to arXiv. In a separate comparison of **128,931 
 
 ## What this does not tell us
 
-The change is descriptive. The release dates are reference points, and the extrapolated line is a comparison, not an estimate of what would have happened without language models. The count also does not tell us whether the additional numbers make a claim easier to verify.
+This is a change in the share crossing a three-match threshold, not a measure of how many numbers the average paper reports. It is also a trend in our sample. The weekly sampling cap means we cover a smaller fraction of the growing arXiv pool in later years, and shifts in the mix of fields could contribute to the pattern.
+
+The release markers and extrapolated lines do not establish that language models caused the change. Some accepted papers also appear on arXiv, so the venue comparison is not an independent replication or evidence that reporting more numbers improves the odds of acceptance.
 
 ## Takeaway
 
-In our arXiv sample, the three-month average share of abstracts with at least three numbers used to report results reached 34.6% in November 2026. The increase also shows up in accepted papers at several venues. That tells us how reporting has changed, not whether the extra numbers make papers easier or harder to review.
+Abstracts meeting the three-match threshold became more common in our arXiv sample. The same direction shows up in accepted papers at several venues, including NeurIPS and EMNLP. Whether that makes papers harder to review is a separate question.
 
 *Source: [DAINTLAB](https://sites.google.com/ds.seoultech.ac.kr/daintlab/) working analysis, December 2026. Figure 1 code adapted from [Chen Liu’s figures4papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/figure_ophthal_review/plot_trend.py) ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)).*
