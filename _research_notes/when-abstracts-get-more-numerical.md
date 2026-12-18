@@ -39,7 +39,7 @@ Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 acc
 
 <figure style="margin: 24px 0;">
   <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png' | relative_url }}" alt="Nine panels show the share of accepted abstracts with at least three result-number matches. The share increased between the 2022 and 2026 editions of several conferences, including NeurIPS and EMNLP."></a>
-  <figcaption><small><strong>Figure 3.</strong> Each point represents the accepted main-track papers at one conference edition. Error bars are 95% Wilson intervals.</small></figcaption>
+  <figcaption><small><strong>Figure 3.</strong> Each point represents the accepted main-track papers at one conference edition.</small></figcaption>
 </figure>
 
 ## What this does not tell us
