@@ -40,7 +40,7 @@ Figure 2 compares the share of abstracts with at least three result-numbers in a
   <figcaption><small><strong>Figure 2.</strong> Blue: accepted papers. Gray: field-matched arXiv. Red dashed: pre-ChatGPT arXiv trend.</small></figcaption>
 </figure>
 
-Abstracts with three or more result-numbers became more common at several conferences, just as they did on arXiv. NeurIPS 2026 ([May 6 submission deadline](https://neurips.cc/Conferences/2026/Dates)), EMNLP 2026 ([May 25 ARR deadline](https://2026.emnlp.org/calls/main_conference_papers/)), and ICLR 2027 all sit above the pre-ChatGPT trend line.
+Abstracts with three or more result-numbers became more common at several conferences, just as they did on arXiv. NeurIPS 2026, EMNLP 2026, and ICLR 2027 all sit above the pre-ChatGPT trend line.
 
 From 2022 to 2026, the share rose from **5.0% to 16.2%** at NeurIPS and from **5.1% to 20.6%** at EMNLP.
 
