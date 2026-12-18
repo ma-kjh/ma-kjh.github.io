@@ -33,12 +33,14 @@ In November 2026, the 3-month average was **32.1%**, more than three times the v
 
 ## Does this show up in accepted papers?
 
-From 2022 to 2026, the share of abstracts with at least three result-numbers rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**. The size and timing of the increase varied across venues, but abstracts at several conferences followed the broader upward trend we saw on arXiv.
+Figure 2 compares the share of abstracts with at least three result-numbers in accepted papers and in arXiv papers from the same fields.
 
 <figure style="margin: 24px 0;" id="figure-2">
   <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
-  <figcaption><small><strong>Figure 2.</strong> Each panel shows the share of abstracts with at least three result-numbers. Blue points show accepted main-track papers at their submission deadlines (estimated for some earlier years). The gray line provides an arXiv reference from the same research fields. Red extends each pre-ChatGPT arXiv trend. Vertical dotted lines mark model releases.</small></figcaption>
+  <figcaption><small><strong>Figure 2.</strong> Blue: accepted papers. Gray: field-matched arXiv. Red dashed: pre-ChatGPT arXiv trend.</small></figcaption>
 </figure>
+
+From 2022 to 2026, the share rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**.
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
@@ -55,7 +57,7 @@ This is one concrete example of an automated workflow producing abstracts with m
 
 We sampled arXiv abstracts each week from computer vision, machine learning, and computational linguistics. We drew from different parts of each week’s submission list, removed duplicates, and kept papers whose primary category was in one of those fields. That gave us about **117,000 abstracts**.
 
-We used the same rule on about **129,000 abstracts** from papers accepted to the main tracks of nine conferences. For each conference, the gray reference line shows roughly six months of arXiv abstracts from the same research fields.
+We used the same rule on about **129,000 abstracts** from papers accepted to the main tracks of nine conferences. Figure 2 places their points at submission deadlines, estimated for some earlier years. The arXiv reference covers roughly six months in the same research fields.
 
 We counted numbers that looked like reported results, such as percentages and point differences. We left out model versions and counts that describe the experimental setup. A number can fit more than one pattern and be counted twice, so this is a proxy for how often abstracts report several numerical results.
 
