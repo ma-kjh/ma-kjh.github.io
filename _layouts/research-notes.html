@@ -68,11 +68,13 @@
       <details class="citation" id="cite-this-page">
         <summary>Cite this page</summary>
         <p>Kim, Jeonghyeon. “{{ page.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a></p>
+        {% if page.research_collaborators or page.research_advisor %}<p>{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}</p>{% endif %}
         <pre><code>@misc{ {{- citation_key -}},
   author = {Kim, Jeonghyeon},
   title  = { {{- page.title | escape -}} },{% if page.date and page.notes_index != true %}
   year   = { {{- page.date | date: "%Y" -}} },{% endif %}
-  url    = { {{- citation_url | escape -}} }
+{% if page.research_collaborators or page.research_advisor %}  note   = {{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %} {% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
+{% endif %}  url    = { {{- citation_url | escape -}} }
 }</code></pre>
       </details>
       {% endunless %}
