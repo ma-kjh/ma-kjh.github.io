@@ -14,8 +14,8 @@ A result-number, such as an accuracy of 85.2%, can make a claim in a research pa
 By November 2026, abstracts with several result-numbers were **more than three times as common** in our arXiv sample as the pre-ChatGPT trend projected.
 
 <figure style="margin: 24px 0;">
-  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three result-number matches from 2016 to 2026. The trailing three-month average reaches 32.1% in November 2026.">
-  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line averages the current and preceding two months. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
+  <img src="{{ '/assets/images/research-notes/arxiv-result-number-matches.png?v=1646662c' | relative_url }}" alt="Monthly share of sampled arXiv abstracts with at least three result-numbers from 2016 to 2026. The 3-month moving average reaches 32.1% in November 2026.">
+  <figcaption><small><strong>Figure 1.</strong> Dots show monthly shares. The blue line is the 3-month moving average. At each month, it averages that month’s share and the shares from the two months before it. The red dashed line extends a linear fit to the monthly shares from June 2016 through November 2022; it reaches 7.6% in November 2026. The fit and the vertical release markers are for context, not estimates of an effect.</small></figcaption>
 </figure>
 
 ## How we measured it
@@ -39,7 +39,7 @@ The pool we were sampling from grew much faster than the sample. In those catego
 Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 accepted main-track papers across nine venues**. From the 2022 to the 2026 edition, the share with at least three result-number matches rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**. The size and timing of the increase varied across venues.
 
 <figure style="margin: 24px 0;">
-  <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=bbfc5706' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=bbfc5706' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
+  <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=911afe77' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
   <figcaption><small><strong>Figure 3.</strong> Blue shows accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend; vertical dots mark model releases.</small></figcaption>
 </figure>
 
