@@ -62,7 +62,7 @@ At ICLR, the share rose from **6.0% in 2022 to 27.7% in 2027**, close to the **2
   <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
-The FARS sample had a much higher share of abstracts with at least three result-numbers than our 2026 arXiv sample. The comparison does not tell us what drove the rise on arXiv.
+arXiv abstracts are starting to look more like FARS-generated abstracts in one way: a growing share of arXiv abstracts report at least three result-numbers.
 
 ## How we measured it
 
