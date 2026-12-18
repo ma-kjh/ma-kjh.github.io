@@ -44,14 +44,14 @@ From 2022 to 2026, the share rose from **4.0% to 12.0% at NeurIPS** and from **5
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
-[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
+[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. FARS agents generated the papers in this sample, including their abstracts, entirely without human involvement in the writing. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
 
 <figure style="margin: 24px 0;" id="figure-3">
   <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
   <figcaption><small><strong>Figure 3.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
-This is one concrete example of an automated workflow producing abstracts with more result-numbers. It makes AI-assisted writing a plausible contributor to the arXiv shift, but FARS is one system, not a matched control. The comparison does not tell us how much AI contributed to the shift, or whether it did at all.
+The samples are not matched, so this comparison does not tell us whether AI-assisted writing contributed to the arXiv trend.
 
 ## How we measured it
 
@@ -73,8 +73,7 @@ arXiv submissions grew much faster than our sample. Because we capped how many p
 ## Takeaway
 
 - Abstracts with several result-numbers became more common in our arXiv sample and among papers accepted at several venues.
-- FARS offers one example of how AI can report results in abstracts. Its abstracts often include several result-numbers.
-- Together, these findings suggest that AI-assisted writing may be contributing to the shift.
+- A higher share of abstracts met this threshold in the February FARS sample than in our arXiv sample.
 
 ## What this does not tell us
 
