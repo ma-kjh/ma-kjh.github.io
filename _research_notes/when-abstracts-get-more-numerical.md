@@ -38,7 +38,7 @@ The pool we were sampling from grew much faster than the sample. In those catego
 Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 accepted main-track papers across nine venues**. From the 2022 to the 2026 edition, the share with at least three result-number matches rose from **4.0% to 12.0% at NeurIPS** and from **5.0% to 20.6% at EMNLP**. The size and timing of the increase varied across venues.
 
 <figure style="margin: 24px 0;">
-  <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=43a72e61' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=43a72e61' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
+  <a href="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=bbfc5706' | relative_url }}"><img src="{{ '/assets/images/research-notes/accepted-result-number-matches.png?v=bbfc5706' | relative_url }}" alt="Nine panels compare accepted main-track abstracts in blue with field-matched arXiv abstracts in gray. Red dashed lines extend the pre-ChatGPT arXiv trends, and vertical dotted lines mark model releases."></a>
   <figcaption><small><strong>Figure 3.</strong> Blue shows accepted main-track papers at their submission deadlines (approximated for some early editions). Gray shows field-matched arXiv papers over the preceding 183 days. Red extends each pre-ChatGPT arXiv trend; vertical dots mark model releases.</small></figcaption>
 </figure>
 
