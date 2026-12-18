@@ -31,7 +31,7 @@ From 2022 to 2026, the share of abstracts with at least three result-numbers ros
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
-[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split contained at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
+[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
 
 <figure style="margin: 24px 0;" id="figure-3">
   <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
