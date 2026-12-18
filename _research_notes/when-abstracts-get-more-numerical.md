@@ -47,7 +47,7 @@ Yes. We applied the **same rule as in Figure 1** to abstracts from **128,931 acc
 
 ## FARS-Generated Abstracts vs. arXiv Abstracts
 
-[The Fully Automated Research System (FARS)](https://arxiv.org/abs/2606.31651) runs experiments and writes complete papers. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split crossed the three-match threshold, compared with **21.3%** in our January–November 2026 arXiv sample.
+[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. Its agents propose research ideas, plan and run experiments, and write the resulting papers, including the abstracts. Using the same result-number rule, **84.3%** of the 102 abstracts in the [FARS](https://huggingface.co/datasets/analemma-ai/fars-a-reviews) February development split crossed the three-match threshold, compared with **21.3%** in our January–November 2026 arXiv sample.
 
 <figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
