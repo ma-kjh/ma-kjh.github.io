@@ -51,7 +51,9 @@ From 2022 to 2026, the share rose from **5.0% to 16.2%** at NeurIPS and from **5
 
 At ICLR, the share rose from **6.0% in 2022 to 27.7% in 2027**, close to the **29.5%** share in arXiv papers from the same fields.
 
-## FARS-Generated Abstracts vs. arXiv Abstracts
+<span id="fars-generated-abstracts-vs-arxiv-abstracts"></span>
+
+## AI-Generated Abstracts vs. arXiv Abstracts
 
 [FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. FARS agents generated the papers in this sample, including their abstracts, entirely without human involvement in the writing. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
 
