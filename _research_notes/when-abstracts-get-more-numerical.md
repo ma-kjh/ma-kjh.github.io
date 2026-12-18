@@ -55,14 +55,14 @@ At ICLR, the share rose from **6.0% in 2022 to 27.7% in 2027**, close to the **2
 
 ## AI-Generated Abstracts vs. arXiv Abstracts
 
-[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI system developed by Analemma. FARS agents generated the papers in this sample, including their abstracts, entirely without human involvement in the writing. In the [February FARS sample](https://huggingface.co/datasets/analemma-ai/fars-a-reviews), **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
+[FARS (Fully Automated Research System)](https://arxiv.org/abs/2606.31651) is an AI research system developed by Analemma. We looked at [papers it generated in February](https://huggingface.co/datasets/analemma-ai/fars-a-reviews). Its AI agents wrote those papers, including their abstracts, without human help. In that sample, **84.3%** of abstracts reported at least three result-numbers, compared with **21.3%** in our January–November 2026 arXiv sample.
 
 <figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/fars-arxiv-result-numbers.svg?v=7be94afe' | relative_url }}" alt="The share of abstracts with at least three result-numbers rose to 21.3% in the 2026 arXiv sample, compared with 84.3% in the FARS February development split.">
   <figcaption><small><strong>Figure 4.</strong> Gray bars show annual shares in the arXiv sample. The blue bar shows the FARS development split. Each bar pools the abstracts in its group rather than averaging monthly shares.</small></figcaption>
 </figure>
 
-The samples are not matched, so this comparison does not tell us whether AI-assisted writing contributed to the arXiv trend.
+Abstracts with three or more result-numbers have become more common on arXiv. They were even more common in the February FARS sample. The comparison does not tell us what drove the rise on arXiv.
 
 ## How we measured it
 
