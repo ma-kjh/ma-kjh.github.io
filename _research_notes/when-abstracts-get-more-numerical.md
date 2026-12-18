@@ -8,11 +8,7 @@ tags: ["arXiv", "Scientific Writing"]
 permalink: /notes/when-abstracts-get-more-numerical/
 ---
 
-Lately, I’ve found peer review more tiring. The papers I review seem to report more numerical results, not just in the abstract but throughout the paper. More numbers aren’t necessarily a problem. What I find tiring is when nearly every result is presented in numerical terms, and I have to work through each one to see how it fits into the paper’s main argument.
-
-I wondered whether this shift was visible even in the abstracts. Before asking what might be driving it, I wanted to see whether it showed up in a part of the paper I could compare consistently over time.
-
-**Are AI and ML abstracts reporting more numerical results than they used to?**
+A number in an abstract can make a claim more specific. But how often do machine learning abstracts report several numerical results, and has that changed over time?
 
 In our sample of **117,152 arXiv abstracts**, the share reporting **at least three numerical results** stayed mostly below 10% until 2025. By November 2026, the three-month moving average reached **34.6%**. A simple extension of the pre-ChatGPT trend puts that same month at **7.6%**.
 
