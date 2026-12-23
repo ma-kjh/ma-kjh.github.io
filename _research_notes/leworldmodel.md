@@ -32,7 +32,7 @@ One training batch can contain 128 clips with four frames per clip. Call the bat
 The released predictor is an action-conditioned causal transformer with six blocks in its default configuration. It embeds the action block and uses it to condition the predictor at the corresponding time. A second MLP maps the transformer output back into the encoder’s embedding space. Causal masking lets it use the current and earlier inputs but not a future frame. In the four-frame, three-context example, it receives the first three embeddings and predicts their respective next embeddings.
 
 <figure id="figure-2">
-<img src="/assets/images/research-notes/lewm-training.svg" alt="The shared encoder maps four frames to z0 through z3. The released three-context example predicts z1, z2, and z3 from causal action-conditioned inputs. The prediction loss aligns the shifted targets, while SIGReg regularizes batches at each time.">
+<img src="/assets/images/research-notes/lewm-training.svg?v=5353ced" alt="The shared encoder maps four frames to z0 through z3. The released three-context example predicts z1, z2, and z3 from causal action-conditioned inputs. The prediction loss aligns the shifted targets, while SIGReg regularizes batches at each time.">
 <figcaption><small><strong>Figure 2.</strong> One batch through the training code. The three-frame history illustrates the released default rather than a fixed choice for every environment.</small></figcaption>
 </figure>
 
@@ -80,7 +80,7 @@ At a fixed time, the model has one vector from each clip. It samples random unit
 Take four vectors with two coordinates each. This gives a $4\times2$ matrix. A 45° unit vector is a $2\times1$ column. Multiplying them gives four scalar projection values. The first row adds two positive contributions. In the second and third rows the two contributions cancel.
 
 <figure id="figure-3">
-<img src="/assets/images/research-notes/lewm-sigreg.svg" alt="Four toy latent rows projected in the 45-degree direction produce square root of two, zero, zero and negative square root of two. At one frequency the complex phase samples are i, 1, 1 and negative i, yielding a mean of 0.5 plus zero i. The standard Gaussian reference is about 0.540.">
+<img src="/assets/images/research-notes/lewm-sigreg.svg?v=5353ced" alt="Four toy latent rows projected in the 45-degree direction produce square root of two, zero, zero and negative square root of two. At one frequency the complex phase samples are i, 1, 1 and negative i, yielding a mean of 0.5 plus zero i. The standard Gaussian reference is about 0.540.">
 <figcaption><small><strong>Figure 3.</strong> A toy batch at one time and one frequency. These are not activations measured from a trained LeWM.</small></figcaption>
 </figure>
 
