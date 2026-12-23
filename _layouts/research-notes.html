@@ -77,7 +77,7 @@
       {% else %}
       <article>
         <header>
-          <h1>{{ page.title | escape }}</h1>
+          <h1>{{ page.math_title | default: page.title | escape }}</h1>
           {% if page.subtitle %}<p class="note-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
           <p class="meta">
             {%- assign advisor_listed_as_author = false -%}
