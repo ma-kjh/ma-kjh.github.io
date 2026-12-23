@@ -24,7 +24,7 @@ This note describes the official OpenPI JAX training recipe, from the demonstrat
 We start from the pretrained `pi05_base` weights. Each LIBERO demonstration provides images, a task instruction, and a sequence of expert actions. For each training example, the model learns to produce a chunk of future actions using conditional flow matching.
 
 <figure style="margin: 24px 0;" id="figure-1">
-  <img src="{{ '/assets/images/research-notes/pi05-libero-training-pipeline-sketch-v2.svg' | relative_url }}" alt="Pretrained weights and processed LIBERO demonstrations enter supervised flow matching training, producing a fine-tuned checkpoint and normalization statistics for evaluation.">
+  <img src="{{ '/assets/images/research-notes/pi05-libero-training-pipeline-nanumsquare.svg' | relative_url }}" alt="Pretrained weights and processed LIBERO demonstrations enter supervised flow matching training, producing a fine-tuned checkpoint and normalization statistics for evaluation.">
   <figcaption><small><strong>Figure 1.</strong> The official LIBERO fine-tuning pipeline. The model is initialized from pretrained weights and trained on expert action chunks.</small></figcaption>
 </figure>
 
@@ -53,7 +53,7 @@ $$
 The official `pi05_libero` model uses `discrete_state_input=False`. The data loader supplies the robot state, but the configuration does not insert it into the language prefix. The $\pi_{0.5}$ action expert also does not consume the continuous state suffix used in π₀. This means that action prediction in this configuration is conditioned on the two images and the instruction, not the explicit robot-state values.
 
 <figure style="margin: 24px 0;" id="figure-2">
-  <img src="{{ '/assets/images/research-notes/pi05-libero-action-chunk-sketch-v2.svg' | relative_url }}" alt="A demonstration provides camera observations and instruction at a physical time step. Ten 7-dimensional actions are normalized and zero padded to a 10 by 32 model action chunk. Explicit robot state is excluded from the model input for this config.">
+  <img src="{{ '/assets/images/research-notes/pi05-libero-action-chunk-nanumsquare.svg' | relative_url }}" alt="A demonstration provides camera observations and instruction at a physical time step. Ten 7-dimensional actions are normalized and zero padded to a 10 by 32 model action chunk. Explicit robot state is excluded from the model input for this config.">
   <figcaption><small><strong>Figure 2.</strong> One training example and its 10-step action chunk. Each 7-dimensional action is padded to 32 dimensions.</small></figcaption>
 </figure>
 
@@ -87,7 +87,7 @@ Source: [normalization implementation](https://github.com/Physical-Intelligence/
 Unlike an autoregressive language model, $\pi_{0.5}$ does not generate one discrete action token at a time. It predicts a vector field that transforms noise into an action chunk. The action expert conditions on the vision-language representation of the images and instruction. The flow time conditions the action expert through adaptive RMS normalization.
 
 <figure style="margin: 24px 0;" id="figure-3">
-  <img src="{{ '/assets/images/research-notes/pi05-libero-flow-matching-sketch-v2.svg' | relative_url }}" alt="Main and wrist images and language instructions form a multimodal prefix. Expert actions and Gaussian noise form a noisy action chunk. The action expert predicts a velocity, compared with noise minus expert action in a mean squared error loss.">
+  <img src="{{ '/assets/images/research-notes/pi05-libero-flow-matching-nanumsquare.svg' | relative_url }}" alt="Main and wrist images and language instructions form a multimodal prefix. Expert actions and Gaussian noise form a noisy action chunk. The action expert predicts a velocity, compared with noise minus expert action in a mean squared error loss.">
   <figcaption><small><strong>Figure 3.</strong> Conditional flow matching during training. The action expert predicts a velocity for the entire noisy action chunk.</small></figcaption>
 </figure>
 
@@ -164,7 +164,7 @@ $$
 A model prediction contains ten future actions. The official LIBERO client executes the first five and then obtains new observations before generating the next chunk.
 
 <figure style="margin: 24px 0;" id="figure-4">
-  <img src="{{ '/assets/images/research-notes/pi05-libero-inference-sketch-v2.svg' | relative_url }}" alt="Gaussian noise at flow time one is transformed by ten reverse Euler steps into a 10 by 32 action chunk, inverse normalization recovers 10 by 7 and the first five actions are executed before collecting observations and replanning.">
+  <img src="{{ '/assets/images/research-notes/pi05-libero-inference-nanumsquare.svg' | relative_url }}" alt="Gaussian noise at flow time one is transformed by ten reverse Euler steps into a 10 by 32 action chunk, inverse normalization recovers 10 by 7 and the first five actions are executed before collecting observations and replanning.">
   <figcaption><small><strong>Figure 4.</strong> Action generation and closed-loop execution. Ten flow integration steps generate an action chunk. Five robot actions are executed before replanning.</small></figcaption>
 </figure>
 
