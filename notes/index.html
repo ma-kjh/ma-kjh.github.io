@@ -13,11 +13,15 @@ notes_index: true
       <h3><a href="{{ '/notes/vision-language-robotics/' | relative_url }}">Vision-Language Models &amp; Robotics</a></h3>
       <p class="summary">Vision-language models (VLMs) and vision-language-action models (VLAs).</p>
     </li>
+    <li>
+      <h3><a href="{{ '/notes/world-model/' | relative_url }}">World Models</a></h3>
+      <p class="summary">Latent representations, predictive learning, and planning with world models.</p>
+    </li>
   </ul>
 </section>
 
 {% assign unsorted = site.research_notes %}
-{% assign notes = unsorted | where_exp: "note", "note.topic != 'VLM'" | where_exp: "note", "note.topic != 'VLA'" | sort: "date" | reverse %}
+{% assign notes = unsorted | where_exp: "note", "note.topic != 'VLM'" | where_exp: "note", "note.topic != 'VLA'" | where_exp: "note", "note.topic != 'World Model'" | sort: "date" | reverse %}
 {% if notes and notes.size > 0 %}
 <section aria-labelledby="other-heading">
 <h2 id="other-heading">Other notes</h2>
