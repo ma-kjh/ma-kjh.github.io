@@ -69,6 +69,7 @@
       <a href="{{ '/' | relative_url }}">Jeonghyeon Kim</a>
       {% if page.url != "/notes/" %}<a href="{{ '/notes/' | relative_url }}">Research Notes</a>{% endif %}
       {% if page.topic == "VLM" or page.topic == "VLA" %}<a href="{{ '/notes/vision-language-robotics/' | relative_url }}">Vision-Language Models &amp; Robotics</a>{% endif %}
+      {% if page.topic == "World Model" %}<a href="{{ '/notes/world-model/' | relative_url }}">World Models</a>{% endif %}
     </nav>
     <main>
       {% if page.notes_index %}
@@ -99,7 +100,7 @@
             {%- endif -%}
           </p>
           <p class="meta">{% if page.kind %}{{ page.kind | escape }}{% endif %}{% if page.kind and page.date %} <span aria-hidden="true">·</span> {% endif %}{% if page.date %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
-          {% if page.tags %}<p class="tags">{% for tag in page.tags %}{% if tag == "VLM" or tag == "VLA" %}{% assign tag_page = tag | downcase | prepend: '/notes/vision-language-robotics/' | append: '/' %}<a href="{{ tag_page | relative_url }}">{{ tag | escape }}</a>{% else %}<span>{{ tag | escape }}</span>{% endif %}{% endfor %}</p>{% endif %}
+          {% if page.tags %}<p class="tags">{% for tag in page.tags %}{% if tag == "VLM" or tag == "VLA" %}{% assign tag_page = tag | downcase | prepend: '/notes/vision-language-robotics/' | append: '/' %}<a href="{{ tag_page | relative_url }}">{{ tag | escape }}</a>{% elsif tag == "World Model" or tag == "World Models" %}<a href="{{ '/notes/world-model/' | relative_url }}">{{ tag | escape }}</a>{% else %}<span>{{ tag | escape }}</span>{% endif %}{% endfor %}</p>{% endif %}
         </header>
         <div class="note-body">{{ content }}</div>
       </article>
