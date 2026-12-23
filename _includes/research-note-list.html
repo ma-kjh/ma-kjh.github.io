@@ -1,0 +1,15 @@
+{% assign notes = include.notes %}
+{% if notes.size > 0 %}
+<ul class="note-list">
+  {% for note in notes %}
+  <li>
+    <p class="meta">{% if note.kind %}{{ note.kind | escape }}{% endif %}{% if note.kind and note.date %} <span aria-hidden="true">·</span> {% endif %}{% if note.date %}<time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%b %-d, %Y" }}</time>{% endif %}</p>
+    <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+    {% if note.summary %}<p class="summary">{{ note.summary | escape }}</p>{% endif %}
+    {% if note.tags %}<p class="tags">{% for tag in note.tags %}<span>{{ tag | escape }}</span>{% endfor %}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">{{ include.empty | default: "No notes published yet." | escape }}</p>
+{% endif %}

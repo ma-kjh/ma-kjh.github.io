@@ -1,0 +1,8 @@
+<div class="topic-tabs" role="group" aria-label="Filter notes by topic">
+  {% assign topic_base = '/notes/vision-language-robotics/' %}
+  {% assign vlm_path = topic_base | append: 'vlm/' %}
+  {% assign vla_path = topic_base | append: 'vla/' %}
+  <a href="{{ topic_base | relative_url }}"{% if page.url == topic_base %} aria-current="page"{% endif %}>All</a>
+  <a href="{{ vlm_path | relative_url }}"{% if page.url == vlm_path %} aria-current="page"{% endif %}>VLM</a>
+  <a href="{{ vla_path | relative_url }}"{% if page.url == vla_path %} aria-current="page"{% endif %}>VLA</a>
+</div>

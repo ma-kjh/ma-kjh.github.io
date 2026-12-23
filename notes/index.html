@@ -6,8 +6,21 @@ notes_index: true
 ---
 <p class="lede">Short notes from my research: experiments, unexpected results, and questions I am still working through.</p>
 
-{% assign notes = site.research_notes | sort: "date" | reverse %}
+<section aria-labelledby="topics-heading">
+  <h2 id="topics-heading">Topics</h2>
+  <ul class="note-list">
+    <li>
+      <h3><a href="{{ '/notes/vision-language-robotics/' | relative_url }}">Vision-Language Models &amp; Robotics</a></h3>
+      <p class="summary">Vision-language models (VLMs) and vision-language-action models (VLAs).</p>
+    </li>
+  </ul>
+</section>
+
+{% assign unsorted = site.research_notes %}
+{% assign notes = unsorted | where_exp: "note", "note.topic != 'VLM' and note.topic != 'VLA'" | sort: "date" | reverse %}
 {% if notes and notes.size > 0 %}
+<section aria-labelledby="other-heading">
+<h2 id="other-heading">Other notes</h2>
 <ul class="note-list">
   {% for note in notes %}
   <li>
@@ -18,6 +31,5 @@ notes_index: true
   </li>
   {% endfor %}
 </ul>
-{% else %}
-<p class="empty">No notes published yet.</p>
+</section>
 {% endif %}

@@ -1,0 +1,11 @@
+---
+layout: research-notes
+title: "Vision-Language Models & Robotics"
+permalink: /notes/vision-language-robotics/
+notes_index: true
+---
+<p class="lede">Notes on models that connect vision, language, and action.</p>
+
+{% include research-vision-topic-tabs.html %}
+{% assign notes = site.research_notes | where_exp: "note", "note.topic == 'VLM' or note.topic == 'VLA'" | sort: "date" | reverse %}
+{% include research-note-list.html notes=notes %}

@@ -1,0 +1,13 @@
+---
+layout: research-notes
+title: "Vision-Language-Action Models"
+permalink: /notes/vision-language-robotics/vla/
+notes_index: true
+topic: VLA
+empty_message: "No VLA notes yet."
+---
+<p class="lede">Notes on models that turn visual observations and language instructions into actions.</p>
+
+{% include research-vision-topic-tabs.html %}
+{% assign notes = site.research_notes | where: "topic", page.topic | sort: "date" | reverse %}
+{% include research-note-list.html notes=notes empty=page.empty_message %}
