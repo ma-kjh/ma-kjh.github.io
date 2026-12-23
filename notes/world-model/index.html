@@ -1,0 +1,11 @@
+---
+layout: research-notes
+title: World Models
+permalink: /notes/world-model/
+notes_index: true
+math: true
+---
+<p class="lede">Notes on learning representations of the world, predicting future states, and planning in latent space.</p>
+
+{% assign notes = site.research_notes | where: "topic", "World Model" | sort: "date" | reverse %}
+{% include research-note-list.html notes=notes %}
