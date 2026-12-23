@@ -168,6 +168,8 @@ A model prediction contains ten future actions. The official LIBERO client execu
   <figcaption><small><strong>Figure 4.</strong> Action generation and closed-loop execution. Ten flow integration steps generate an action chunk. Five robot actions are executed before replanning.</small></figcaption>
 </figure>
 
+<p><small>Image credit: cropped simulator views in Figures 1, 2, and 4 and the instruction in Figure 2 are from <a href="https://huggingface.co/datasets/physical-intelligence/libero">Physical Intelligence / LIBERO</a> (episode 0, frames 35 and 40, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The views illustrate an expert demonstration, not a rollout from a new evaluation.</small></p>
+
 This distinction is useful: the number of flow integration steps is not the action horizon. Both happen to be ten in this setup.
 
 The official LIBERO client uses maximum episode lengths of 220, 280, 300, and 520 control steps for Spatial, Object, Goal, and LIBERO-10, respectively. See the [evaluation client](https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/main.py).
