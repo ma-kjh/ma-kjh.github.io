@@ -7,5 +7,7 @@ notes_index: true
 <p class="lede">Notes on models that connect vision, language, and action.</p>
 
 {% include research-vision-topic-tabs.html %}
-{% assign notes = site.research_notes | where_exp: "note", "note.topic == 'VLM' or note.topic == 'VLA'" | sort: "date" | reverse %}
+{% assign vlm_notes = site.research_notes | where: "topic", "VLM" %}
+{% assign vla_notes = site.research_notes | where: "topic", "VLA" %}
+{% assign notes = vlm_notes | concat: vla_notes | sort: "date" | reverse %}
 {% include research-note-list.html notes=notes %}
