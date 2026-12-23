@@ -19,8 +19,8 @@ Imagine controlling a robot that has to push a T-shaped block into place. You ha
 [LeWorldModel](https://arxiv.org/abs/2603.19312) (LeWM), by Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero, learns these vectors and the dynamics together. It trains from recorded images and actions. It does not need a reward signal, a pretrained vision encoder, or a pixel reconstruction loss. At test time it uses a goal image and searches for actions that make the predicted vector close to the goal vector.
 
 <figure id="figure-1">
-<img src="/assets/images/research-notes/lewm-overview.svg" alt="LeWorldModel encodes an observation sequence, learns action-conditioned latent dynamics with prediction MSE and SIGReg, and plans toward a goal image by scoring imagined rollouts.">
-<figcaption><small><strong>Figure 1.</strong> LeWM learns to predict in a latent space. Planning then searches that space for a route to the goal.</small></figcaption>
+<img src="/assets/images/research-notes/lewm-overview.svg" alt="Authentic earlier and later Push-T observations illustrate the image inputs. The LeWM schematic shows next-embedding prediction plus SIGReg and goal-image planning through latent candidate rollouts.">
+<figcaption><small><strong>Figure 1.</strong> LeWM learns to predict in a latent space. Planning then searches that space for a route to the goal. The two example images are frames 0 and 8 of the authors' <a href="https://le-wm.github.io/static/videos/planning/pusht/pusht_2_half.gif">published Push-T success demo #2</a> (left-hand observations, cropped from the paired video), not samples identified from the training set. The training and latent-rollout diagrams are schematic.</small></figcaption>
 </figure>
 
 ## What actually goes into the model?
@@ -128,8 +128,8 @@ $$
 The Cross-Entropy Method (CEM) samples action sequences, rolls them out, then refits the action distribution to the lowest-cost sequences. The paper’s Appendix D specifies 300 candidates and 30 elites per iteration, with a five-step horizon. Five model steps correspond to 25 environment steps with the reported frame skip. The paper’s setup executes the selected sequence before observing and replanning. Iteration counts and solver settings can vary by task and configuration.
 
 <figure id="figure-4">
-<img src="/assets/images/research-notes/lewm-planning.svg" alt="CEM samples multiple five-step action sequences, predicts their latent trajectories, compares terminal states with the encoded goal, and refits the action sampler to the lowest-cost candidates.">
-<figcaption><small><strong>Figure 4.</strong> The predictor scores candidate actions. CEM is the search procedure; it is not a learned policy.</small></figcaption>
+<img src="/assets/images/research-notes/lewm-planning.svg" alt="CEM samples multiple five-step action sequences, ranks predicted terminal latents against the encoded goal and refits the sampler. Below, actual Push-T observations at GIF frames 0, 8 and 16 show a gray T-shaped object moved by the blue agent; the separate right-hand goal image shows the target outcome.">
+<figcaption><small><strong>Figure 4.</strong> The predictor scores candidate actions. CEM is the search procedure; it is not a learned policy. Below the schematic is an actual execution from the official LeWM <a href="https://le-wm.github.io/#planning">project-page demonstration</a>: left-hand frames 0, 8 and 16 of <a href="https://le-wm.github.io/static/videos/planning/pusht/pusht_2_half.gif">Push-T success #2</a>, with the right-hand goal image from frame 0. These are executed environment observations, not decoded latent predictions or a new reproduction. The authors classify the demonstration as successful; the final observation need not match the goal pixel for pixel.</small></figcaption>
 </figure>
 
 
