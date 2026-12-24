@@ -14,6 +14,12 @@ tags: ["World Models", "JEPA", "Planning"]
 permalink: /notes/world-models/anisowm/
 ---
 
+<style>
+.note-body .math-inline mjx-container { display: inline !important; overflow: visible !important; max-width: none !important; vertical-align: baseline !important; }
+.note-body .math-inline { white-space: nowrap; }
+@media (max-width: 600px) { .note-body .math-display mjx-container { font-size: 93% !important; } .note-body table th:first-child, .note-body table td:first-child { white-space: nowrap; } }
+</style>
+
 Suppose a robot can push a block almost to its target in two different ways. Its world model correctly predicts where both pushes end. Can it still pick the worse push? Yes, if the planner measures distance in a representation that makes the worse endpoint look closer.
 
 
@@ -99,9 +105,10 @@ Z=\begin{bmatrix}
 
 <div class="math-display" markdown="0">
 \[
-\operatorname{Var}_{N}(Z_{:,1})=\frac{1+1+1+1}{4}=1,
-\quad
-\operatorname{Var}_{N}(Z_{:,2})=\frac{4+4+4+4}{4}=4.
+\begin{aligned}
+\operatorname{Var}_{N}(Z_{:,1})&amp;=\frac{1+1+1+1}{4}=1,\\
+\operatorname{Var}_{N}(Z_{:,2})&amp;=\frac{4+4+4+4}{4}=4.
+\end{aligned}
 \]
 </div>
 
@@ -125,9 +132,11 @@ The second coordinate has twice the standard deviation and four times the varian
 
 <div class="math-display" markdown="0">
 \[
-z\sim\mathcal N(0,I_D),\qquad
-\mathbb E[z_i]=0,\quad \operatorname{Var}(z_i)=1,
-\quad \operatorname{Cov}(z_i,z_j)=0\ (i\ne j).
+\begin{gathered}
+z\sim\mathcal N(0,I_D),\\
+\mathbb E[z_i]=0,\quad \operatorname{Var}(z_i)=1,\\
+\operatorname{Cov}(z_i,z_j)=0\ (i\ne j).
+\end{gathered}
 \]
 </div>
 
@@ -148,9 +157,11 @@ The implementation samples 1,024 Gaussian vectors in the latent space and normal
 
 <div class="math-display" markdown="0">
 \[
-u=\begin{bmatrix}1\\0\end{bmatrix},\qquad
-Z=\begin{bmatrix}-1&amp;-2\\-1&amp;2\\1&amp;-2\\1&amp;2\end{bmatrix},
-\qquad p=Zu=\begin{bmatrix}-1\\-1\\1\\1\end{bmatrix}.
+\begin{gathered}
+u=\begin{bmatrix}1\\0\end{bmatrix},\quad
+Z=\begin{bmatrix}-1&amp;-2\\-1&amp;2\\1&amp;-2\\1&amp;2\end{bmatrix},\\
+p=Zu=\begin{bmatrix}-1\\-1\\1\\1\end{bmatrix}.
+\end{gathered}
 \]
 </div>
 
@@ -184,8 +195,10 @@ The imaginary parts cancel, leaving
 
 <div class="math-display" markdown="0">
 \[
-\widehat\phi_u(t)=\frac1N\sum_{n=1}^{N}e^{itp_n}
-=\cos(t)\approx-0.2995+0i.
+\begin{aligned}
+\widehat\phi_u(t)&amp;=\frac1N\sum_{n=1}^{N}e^{itp_n}\\
+&amp;=\cos(t)\approx-0.2995+0i.
+\end{aligned}
 \]
 </div>
 
@@ -195,8 +208,10 @@ Projecting a standard multivariate Gaussian onto any unit direction gives a stan
 
 <div class="math-display" markdown="0">
 \[
-\phi_{\mathcal N(0,1)}(t)=e^{-t^2/2},
-\qquad \phi_{\mathcal N(0,1)}(1.875)\approx0.1724+0i.
+\begin{gathered}
+\phi_{\mathcal N(0,1)}(t)=e^{-t^2/2},\\
+\phi_{\mathcal N(0,1)}(1.875)\approx0.1724+0i.
+\end{gathered}
 \]
 </div>
 
@@ -210,8 +225,10 @@ E_u(t)=\left|\widehat\phi_u(t)-e^{-t^2/2}\right|^2,
 
 <div class="math-display" markdown="0">
 \[
-E_u(1.875)\approx(-0.2995-0.1724)^2+0^2
-\approx0.2227.
+\begin{aligned}
+E_u(1.875)&amp;\approx(-0.2995-0.1724)^2+0^2\\
+&amp;\approx0.2227.
+\end{aligned}
 \]
 </div>
 
@@ -327,9 +344,11 @@ AnisoWM parameterizes the 192 target coordinate variances with trainable logits:
 
 <div class="math-display" markdown="0">
 \[
-\alpha\in\mathbb R^D,\qquad
-v_i=D\frac{\exp(\alpha_i)}{\sum_{j=1}^{D}\exp(\alpha_j)},\qquad
+\begin{gathered}
+\alpha\in\mathbb R^D,\\
+v_i=D\frac{\exp(\alpha_i)}{\sum_{j=1}^{D}\exp(\alpha_j)},\\
 \Lambda=\operatorname{diag}(v_1,\ldots,v_D).
+\end{gathered}
 \]
 </div>
 
@@ -439,9 +458,11 @@ Clipping the logits guarantees the allowed variance ratio:
 
 <div class="math-display" markdown="0">
 \[
--\frac{\log\kappa}{2}\leq\alpha_i\leq\frac{\log\kappa}{2}
-\quad\Longrightarrow\quad
+\begin{gathered}
+-\frac{\log\kappa}{2}\leq\alpha_i\leq\frac{\log\kappa}{2}\\
+\Longrightarrow
 \frac{\max_i v_i}{\min_i v_i}\leq\kappa.
+\end{gathered}
 \]
 </div>
 
@@ -467,8 +488,10 @@ best_candidate = cost.argmin(dim=1)
 
 <div class="math-display" markdown="0">
 \[
-U^*=\arg\min_U\left\|\hat z_H(U)-z_g\right\|_2^2,
-\qquad z_g=f_\theta(o_g).
+\begin{gathered}
+U^*=\arg\min_U\left\|\hat z_H(U)-z_g\right\|_2^2,\\
+z_g=f_\theta(o_g).
+\end{gathered}
 \]
 </div>
 
@@ -504,10 +527,11 @@ Rather than fit a histogram or compare sample variances, [LeWorldModel’s SIGRe
 
 <div class="math-display" markdown="0">
 \[
-\widehat\phi_u(t)=\frac{1}{N}\sum_{n=1}^N e^{its_n},
-\qquad
+\begin{gathered}
+\widehat\phi_u(t)=\frac{1}{N}\sum_{n=1}^N e^{its_n},\\
 \operatorname{EP}(u)=N\int_{-\infty}^{\infty}
 \left|\widehat\phi_u(t)-e^{-t^2/2}\right|^2 w(t)\,dt.
+\end{gathered}
 \]
 </div>
 
@@ -526,10 +550,12 @@ The matrix formulation makes the shapes explicit:
 
 <div class="math-display" markdown="0">
 \[
+\begin{gathered}
 Z=\begin{bmatrix}1&amp;1\\1&amp;-1\\-1&amp;1\\-1&amp;-1\end{bmatrix}
-\in\mathbb R^{4\times2},
-\quad u=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}
-\in\mathbb R^{2\times1},
+\in\mathbb R^{4\times2},\\
+u=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}
+\in\mathbb R^{2\times1}.
+\end{gathered}
 \]
 </div>
 
@@ -556,8 +582,10 @@ For the LeWM projection in the figure, choose just one frequency <span class="ma
 
 <div class="math-display" markdown="0">
 \[
-\widehat\phi(t)=0.5+0i,\qquad
+\begin{gathered}
+\widehat\phi(t)=0.5+0i,\\
 \phi_{\mathrm{target}}(t)=e^{-t^2/2}\approx0.540.
+\end{gathered}
 \]
 </div>
 
@@ -588,9 +616,11 @@ AnisoWM keeps the predictor architecture, prediction loss, and Euclidean planner
 
 <div class="math-display" markdown="0">
 \[
-\Lambda = \operatorname{diag}(v_1,\ldots,v_D),\qquad
-\sum_{i=1}^{D}v_i=D,\qquad
-\frac{\max_i v_i}{\min_i v_i}\le\kappa,\qquad v_i&gt;0.
+\begin{gathered}
+\Lambda=\operatorname{diag}(v_1,\ldots,v_D),\\
+\sum_{i=1}^{D}v_i=D,\qquad v_i&gt;0,\\
+\frac{\max_i v_i}{\min_i v_i}\le\kappa.
+\end{gathered}
 \]
 </div>
 
