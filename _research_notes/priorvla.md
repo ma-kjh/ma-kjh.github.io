@@ -28,13 +28,13 @@ PriorVLA asks a different question: can adaptation explicitly read the pretraine
 
 ## 2. How are actions produced?
 
-For a batch of $B$ observations, let $A\in\mathbb R^{B\times H\times d_a}$ be a chunk of $H$ future actions, $z$ independent standard Gaussian noise of the same shape, and $t$ the flow time. The released OpenPI implementation uses the **noise-time convention**
+For a batch of $$B$$ observations, let $$A\in\mathbb R^{B\times H\times d_a}$$ be a chunk of $$H$$ future actions, $$z$$ independent standard Gaussian noise of the same shape, and $$t$$ the flow time. The released OpenPI implementation uses the **noise-time convention**
 
 $$
 x_t=t z+(1-t)A,\qquad u_t=z-A.
 $$
 
-At $t=1$, $x_t=z$; at $t=0$, $x_t=A$. The code samples time as $0.999\operatorname{Beta}(1.5,1)+0.001$. The adaptation expert predicts a velocity $v_{\mathrm{Ada}}(x_t,t,o,l,s)$ with shape $[B,H,d_a]$. Its training loss is
+At $$t=1$$, $$x_t=z$$; at $$t=0$$, $$x_t=A$$. The code samples time as $$0.999\operatorname{Beta}(1.5,1)+0.001$$. The adaptation expert predicts a velocity $$v_{\mathrm{Ada}}(x_t,t,o,l,s)$$ with shape $$[B,H,d_a]$$. Its training loss is
 
 $$
 \mathcal L=\mathbb E\left[\|v_{\mathrm{Ada}}(x_t,t,o,l,s)-u_t\|_2^2\right].
@@ -46,22 +46,22 @@ $$
 x_{t+\Delta t}=x_t+\Delta t\,v_{\mathrm{Ada}}(x_t,t,o,l,s),\qquad \Delta t=-1/K.
 $$
 
-There is **one** action trajectory, not two separately optimized trajectories. Both experts run at each step conditioned on the same $x_t$. The frozen expert exposes hidden states but its velocity is not used in the update. No imitation loss pulls the adaptation expert's velocity toward the frozen velocity.
+There is **one** action trajectory, not two separately optimized trajectories. Both experts run at each step conditioned on the same $$x_t$$. The frozen expert exposes hidden states but its velocity is not used in the update. No imitation loss pulls the adaptation expert's velocity toward the frozen velocity.
 
-<details>
+<details markdown="1">
 <summary>Tensor example from the public JAX recipe</summary>
 
-The source defines a default internal action dimension of 32. A robot's physical 7-D or 14-D action can therefore differ from the model's padded dimension. The public LIBERO-10 configuration uses horizon $H=10$ and query counts SQ/MQ/AQ = 8/2/8. For a single batch of size $B$:
+The source defines a default internal action dimension of 32. A robot's physical 7-D or 14-D action can therefore differ from the model's padded dimension. The public LIBERO-10 configuration uses horizon $$H=10$$ and query counts SQ/MQ/AQ = 8/2/8. For a single batch of size $$B$$:
 
 | Quantity | Shape |
 |---|---|
-| Noisy actions $x_t$ | $[B,10,32]$ |
-| Image/text prefix | $[B,N_{obs}+8,2048]$ |
-| PE suffix (noisy action then MQ) | $[B,10+2,1024]$ |
-| Adaptation suffix (AQ then noisy action) | $[B,8+10,1024]$ |
-| Adaptation velocity | $[B,10,32]$ |
+| Noisy actions $$x_t$$ \vert  $$[B,10,32]$$ |
+| Image/text prefix | $$[B,N_{obs}+8,2048]$$ |
+| PE suffix (noisy action then MQ) | $$[B,10+2,1024]$$ |
+| Adaptation suffix (AQ then noisy action) | $$[B,8+10,1024]$$ |
+| Adaptation velocity | $$[B,10,32]$$ |
 
-$N_{obs}$ is the number of observation tokens, including valid text tokens and image tokens. Padding masks apply. The hidden widths 2048 and 1024 are the released Gemma-2B / Gemma-300M definitions, not dimensions of the physical robot action.
+$$N_{obs}$$ is the number of observation tokens, including valid text tokens and image tokens. Padding masks apply. The hidden widths 2048 and 1024 are the released Gemma-2B / Gemma-300M definitions, not dimensions of the physical robot action.
 
 The code reserves SQ positions before the text tokens, then replaces those placeholder embeddings with a learnable tensor. MQ and AQ are added at each denoising step. The RoboTwin recipe instead uses SQ/MQ/AQ = 64/16/64 and horizon 50. Query counts are independent of horizon.
 
@@ -78,7 +78,7 @@ Q_x=H_xW_Q,\quad K_x=H_xW_K,\quad V_x=H_xW_V,
 \qquad \operatorname{Attn}(Q,K,V)=\operatorname{softmax}(QK^\top/\sqrt{d_k}+M)V.
 $$
 
-Here $M=0$ for permitted attention entries and $M=-\infty$ for blocked entries. The actual implementation uses a Boolean mask and separate projection parameters for the corresponding expert streams; the tensor widths shown above need not be equal before projection.
+Here $$M=0$$ for permitted attention entries and $$M=-\infty$$ for blocked entries. The actual implementation uses a Boolean mask and separate projection parameters for the corresponding expert streams; the tensor widths shown above need not be equal before projection.
 
 ![PriorVLA attention mask]({{ "/assets/images/research-notes/priorvla-attention-mask.svg" | relative_url }})
 
@@ -94,7 +94,7 @@ The PE action tokens see OBS and their own action block. Their direct attention 
 
 The [freeze filter](https://github.com/xinyuguo1566/PriorVLA/blob/4bc5711837a186d2b77af16ed972c9fa90a4526f/src/openpi/models/pi0_config.py#L94) keeps the VLM's non-vision parameters, the first expert, and its projections frozen. The vision encoder, second expert, its projections, and the three query embeddings are trainable. The [dual-path weight loader](https://github.com/xinyuguo1566/PriorVLA/blob/4bc5711837a186d2b77af16ed972c9fa90a4526f/src/openpi/training/weight_loaders.py#L182) initializes the second expert by duplicating the pretrained expert parameters. The paper reports roughly 25% of the trainable parameters used by full fine-tuning.
 
-<details>
+<details markdown="1">
 <summary>Adapted pseudocode (not a verbatim implementation)</summary>
 
 ```python
@@ -137,7 +137,7 @@ RoboTwin evaluation uses 300 rollouts per task per Easy/Hard setting. Hard rando
 
 *Figure 3. Reported success rates from Tables 2, 3, 5 and 6. Bars use the authors' values, not new evaluations.*
 
-| Benchmark / regime | $\pi_{0.5}$ | PriorVLA | Change (points) |
+| Benchmark / regime | $$\pi_{0.5}$$ | PriorVLA | Change (points) |
 |---|---:|---:|---:|
 | RoboTwin Standard / Hard | 42 | 53 | +11 |
 | RoboTwin Large / Easy | 89 | 88 | −1 |
@@ -146,13 +146,13 @@ RoboTwin evaluation uses 300 rollouts per task per Easy/Hard setting. Hard rando
 | Real 10-demo / OOD | 10 | 32 | +22 |
 | Zero-shot task transfer | FFT 8.80 | 19.07 | +10.27 |
 
-The LIBERO Long result is 97.6% versus 92.4% for the reported $\pi_{0.5}$ baseline. These are standard LIBERO results, not LIBERO-Pro/Plus or an instruction-generalization benchmark. For the separate zero-shot experiment, training uses LIBERO-10 and testing uses 30 tasks from the Spatial, Object and Goal suites, without more parameter updates. The absolute transfer success remains low.
+The LIBERO Long result is 97.6% versus 92.4% for the reported $$\pi_{0.5}$$ baseline. These are standard LIBERO results, not LIBERO-Pro/Plus or an instruction-generalization benchmark. For the separate zero-shot experiment, training uses LIBERO-10 and testing uses 30 tasks from the Spatial, Object and Goal suites, without more parameter updates. The absolute transfer success remains low.
 
 ### Which components matter?
 
 On the six-task RoboTwin ablation subset, full PriorVLA obtains 49% Hard success. Removing the motor readout, using a randomly initialized PE, and making PE trainable give 42%, 43%, and 44%, respectively. Removing all three query types reduces Hard success to 28%; removing only SQ yields 30%. These controls support the role of pretrained information and the learnable interface, although they cannot isolate the causal effect of a particular hidden dimension.
 
-On the 6-task seed comparison in Appendix D.6, reported Hard mean ± sample standard deviation is $33.7\pm0.4$ for FFT and $49.0\pm0.6$ for PriorVLA.
+On the 6-task seed comparison in Appendix D.6, reported Hard mean ± sample standard deviation is $$33.7\pm0.4$$ for FFT and $$49.0\pm0.6$$ for PriorVLA.
 
 ### Cost and evidence boundaries
 

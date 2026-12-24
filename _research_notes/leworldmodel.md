@@ -27,7 +27,7 @@ Imagine controlling a robot that has to push a T-shaped block into place. You ha
 
 The [released model configuration](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/config/train/model/lewm.yaml) starts with a randomly initialized ViT-Tiny. It splits each 224 × 224 RGB frame into 14 × 14-pixel patches (a 16 × 16 grid). The vision transformer’s summary token goes through a projection MLP to produce a 192-dimensional vector. The same encoder processes every frame.
 
-One training batch can contain 128 clips with four frames per clip. Call the batch size $B$, the number of frames $T$, and the embedding width $D$. The encoded tensor has shape $[B,T,D]=[128,4,192]$. Think of it as 128 short movies, with four rows of 192 numbers per movie. The data also carry action blocks: the paper groups five environment actions between subsampled observations.
+One training batch can contain 128 clips with four frames per clip. Call the batch size $$B$$, the number of frames $$T$$, and the embedding width $$D$$. The encoded tensor has shape $$[B,T,D]=[128,4,192]$$. Think of it as 128 short movies, with four rows of 192 numbers per movie. The data also carry action blocks: the paper groups five environment actions between subsampled observations.
 
 The released predictor is an action-conditioned causal transformer with six blocks in its default configuration. It embeds the action block and uses it to condition the predictor at the corresponding time. A second MLP maps the transformer output back into the encoder’s embedding space. Causal masking lets it use the current and earlier inputs but not a future frame. In the four-frame, three-context example, it receives the first three embeddings and predicts their respective next embeddings.
 
@@ -36,7 +36,7 @@ The released predictor is an action-conditioned causal transformer with six bloc
 <figcaption><small><strong>Figure 2.</strong> One batch through the training code. The three-frame history illustrates the released default rather than a fixed choice for every environment.</small></figcaption>
 </figure>
 
-In the [training code](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/train.py), the predicted and target tensors both have shape $[B,3,D]$ in this example. The prediction loss averages squared differences across all clips, predicted times, and coordinates. Both branches use the same trainable encoder. There is no separate target encoder or stop-gradient.
+In the [training code](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/train.py), the predicted and target tensors both have shape $$[B,3,D]$$ in this example. The prediction loss averages squared differences across all clips, predicted times, and coordinates. Both branches use the same trainable encoder. There is no separate target encoder or stop-gradient.
 
 $$
 \mathcal L_{\mathrm{pred}}=\operatorname{mean}\!\left[(\widehat Z-Z_{\mathrm{next}})^2\right].
@@ -67,26 +67,26 @@ loss = loss_pred + 0.09 * loss_reg
 
 The actual prediction layers in [`module.py`](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/module.py#L88-L111) use adaptive layer-normalization conditioning (AdaLN-Zero): the action embedding produces scale, shift and residual gates for the attention and MLP branches. The gate-generating layer starts at zero. This is more specific than simply concatenating an action token to an image token.
 
-The release defaults to AdamW at a peak learning rate of $5\times10^{-5}$, weight decay $10^{-3}$, BF16, gradient clipping at 1, and a 90/10 split. The YAML permits up to 100 epochs; this is a **released default**, not a claim that each reported model trained for 100 epochs. See [`config/train/lewm.yaml`](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/config/train/lewm.yaml#L10-L43).
+The release defaults to AdamW at a peak learning rate of $$5\times10^{-5}$$, weight decay $$10^{-3}$$, BF16, gradient clipping at 1, and a 90/10 split. The YAML permits up to 100 epochs; this is a **released default**, not a claim that each reported model trained for 100 epochs. See [`config/train/lewm.yaml`](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/config/train/lewm.yaml#L10-L43).
 
 ## Why is a prediction loss not enough?
 
 If the encoder gives every frame the same vector, the predictor can always output that vector. The prediction loss is then zero, but the model has learned nothing that distinguishes two scenes. LeWM adds Sketched Isotropic Gaussian Regularization (SIGReg) to make this solution costly.
 
-At a fixed time, the model has one vector from each clip. It samples random unit directions and asks whether the values projected onto each direction look like a standard normal. The test spans the batch, **not the four frames within one clip**. The released implementation transposes $[B,T,D]$ to $[T,B,D]$ and averages the statistic across sampled directions and clip times. A constant embedding would give identical values instead of the expected spread.
+At a fixed time, the model has one vector from each clip. It samples random unit directions and asks whether the values projected onto each direction look like a standard normal. The test spans the batch, **not the four frames within one clip**. The released implementation transposes $$[B,T,D]$$ to $$[T,B,D]$$ and averages the statistic across sampled directions and clip times. A constant embedding would give identical values instead of the expected spread.
 
 ### One projection, worked out by hand
 
-Take four vectors with two coordinates each. This gives a $4\times2$ matrix. A 45° unit vector is a $2\times1$ column. Multiplying them gives four scalar projection values. The first row adds two positive contributions. In the second and third rows the two contributions cancel.
+Take four vectors with two coordinates each. This gives a $$4\times2$$ matrix. A 45° unit vector is a $$2\times1$$ column. Multiplying them gives four scalar projection values. The first row adds two positive contributions. In the second and third rows the two contributions cancel.
 
 <figure id="figure-3">
 <img src="/assets/images/research-notes/lewm-sigreg.svg?v=5353ced" alt="Four toy latent rows projected in the 45-degree direction produce square root of two, zero, zero and negative square root of two. At one frequency the complex phase samples are i, 1, 1 and negative i, yielding a mean of 0.5 plus zero i. The standard Gaussian reference is about 0.540.">
 <figcaption><small><strong>Figure 3.</strong> A toy batch at one time and one frequency. These are not activations measured from a trained LeWM.</small></figcaption>
 </figure>
 
-The name *characteristic function* sounds more complicated than the operation. At a frequency $s$, rotate one point around the unit circle by $s$ times each projected value. Average the resulting points. At the frequency in Figure 3, the upward and downward imaginary parts cancel and the average lands at 0.5 on the real axis. A standard normal would give about 0.540 at that frequency.
+The name *characteristic function* sounds more complicated than the operation. At a frequency $$s$$, rotate one point around the unit circle by $$s$$ times each projected value. Average the resulting points. At the frequency in Figure 3, the upward and downward imaginary parts cancel and the average lands at 0.5 on the real axis. A standard normal would give about 0.540 at that frequency.
 
-If $p_b$ is the projected value from row $b$, the released code computes the same gap using cosines for real parts and sines for imaginary parts:
+If $$p_b$$ is the projected value from row $$b$$, the released code computes the same gap using cosines for real parts and sines for imaginary parts:
 
 $$
 \widehat\phi(s)=\frac1B\sum_{b=1}^B e^{isp_b},
@@ -100,7 +100,7 @@ $$
 \mathcal L = \mathcal L_{\mathrm{pred}}+\lambda\,\operatorname{SIGReg}(Z).
 $$
 
-The released default is $\lambda=0.09$. The two losses ask different questions: *Did we predict the next vector?* and *Do the vectors still carry enough variation to distinguish observations?*
+The released default is $$\lambda=0.09$$. The two losses ask different questions: *Did we predict the next vector?* and *Do the vectors still carry enough variation to distinguish observations?*
 
 
 
@@ -119,7 +119,7 @@ sigreg_loss = statistic.mean()</code></pre>
 
 ## How does the trained model choose an action?
 
-Encode the current observation or history and the goal image. For a proposed sequence $U$, the predictor imagines future embeddings one step at a time. It feeds predicted embeddings back into the context, without generating RGB pixels. The planner scores the final predicted embedding:
+Encode the current observation or history and the goal image. For a proposed sequence $$U$$, the predictor imagines future embeddings one step at a time. It feeds predicted embeddings back into the context, without generating RGB pixels. The planner scores the final predicted embedding:
 
 $$
 J(U)=\left\|\widehat z_H(U)-z_g\right\|_2^2.

@@ -15,7 +15,7 @@ tags: ["VLA", "Flow Matching", "LIBERO"]
 permalink: /notes/pi05-libero-sft/
 ---
 
-The OpenPI repository provides a pretrained vision-language-action (VLA) model called $\pi_{0.5}$. It also provides a model fine-tuned on LIBERO. I wanted to understand how the pretrained model becomes a policy for the LIBERO tasks.
+The OpenPI repository provides a pretrained vision-language-action (VLA) model called $$\pi_{0.5}$$. It also provides a model fine-tuned on LIBERO. I wanted to understand how the pretrained model becomes a policy for the LIBERO tasks.
 
 This note describes the official OpenPI JAX training recipe, from the demonstration data to action generation at inference time. It does not report a new training run or evaluation.
 
@@ -34,7 +34,7 @@ The training stage does not require new simulator rollouts or a reward function.
 
 OpenPI uses the [physical-intelligence/libero dataset](https://huggingface.co/datasets/physical-intelligence/libero). The πRL paper reports 1,692 demonstration trajectories in this dataset across four suites: Spatial, Object, Goal, and LIBERO-10 (Long). Each suite contains ten tasks. This is not the full LIBERO-90/130-task collection.
 
-At a time step $s$ in a trajectory, we take the two camera images and the instruction $c$. We also take ten consecutive expert actions starting at that step.
+At a time step $$s$$ in a trajectory, we take the two camera images and the instruction $$c$$. We also take ten consecutive expert actions starting at that step.
 
 $$
 A_s=(a_s,a_{s+1},\ldots,a_{s+9})\in\mathbb{R}^{10\times 7}.
@@ -50,7 +50,7 @@ $$
 | Model action | 32 values after zero padding |
 | Action horizon | 10 steps |
 
-The official `pi05_libero` model uses `discrete_state_input=False`. The data loader supplies the robot state, but the configuration does not insert it into the language prefix. The $\pi_{0.5}$ action expert also does not consume the continuous state suffix used in π₀. This means that action prediction in this configuration is conditioned on the two images and the instruction, not the explicit robot-state values.
+The official `pi05_libero` model uses `discrete_state_input=False`. The data loader supplies the robot state, but the configuration does not insert it into the language prefix. The $$\pi_{0.5}$$ action expert also does not consume the continuous state suffix used in π₀. This means that action prediction in this configuration is conditioned on the two images and the instruction, not the explicit robot-state values.
 
 <figure style="margin: 24px 0;" id="figure-2">
   <img src="{{ '/assets/images/research-notes/pi05-libero-action-chunk-nanumsquare.svg' | relative_url }}" alt="A demonstration provides camera observations and instruction at a physical time step. Ten 7-dimensional actions are normalized and zero padded to a 10 by 32 model action chunk. Explicit robot state is excluded from the model input for this config.">
@@ -61,13 +61,13 @@ Source: [πRL, Section 5.2.1](https://arxiv.org/html/2510.25889v2), [LIBERO poli
 
 ## Why normalize the actions?
 
-The same model may be used on robots with different action ranges. OpenPI computes normalization statistics from the training demonstrations. In the $\pi_{0.5}$ recipe it uses the 1st and 99th percentiles of each action dimension. If $a_j$ is one action coordinate and $Q_{p,j}$ is its $p$-quantile, the normalized coordinate is
+The same model may be used on robots with different action ranges. OpenPI computes normalization statistics from the training demonstrations. In the $$\pi_{0.5}$$ recipe it uses the 1st and 99th percentiles of each action dimension. If $$a_j$$ is one action coordinate and $$Q_{p,j}$$ is its $$p$$-quantile, the normalized coordinate is
 
 $$
 z_j(a)=2\frac{a_j-Q_{0.01,j}}{Q_{0.99,j}-Q_{0.01,j}+10^{-6}}-1.
 $$
 
-The 1st percentile maps to −1. The 99th percentile maps to approximately +1. Values outside that range are not clipped. The LIBERO $\pi_{0.5}$ config also disables the additional delta-action transform.
+The 1st percentile maps to −1. The 99th percentile maps to approximately +1. Values outside that range are not clipped. The LIBERO $$\pi_{0.5}$$ config also disables the additional delta-action transform.
 
 <details>
 <summary>Example and inverse transform</summary>
@@ -82,9 +82,9 @@ $$
 
 Source: [normalization implementation](https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/transforms.py) and [normalization guide](https://github.com/Physical-Intelligence/openpi/blob/main/docs/norm_stats.md).
 
-## What does $\pi_{0.5}$ predict?
+## What does $$\pi_{0.5}$$ predict?
 
-Unlike an autoregressive language model, $\pi_{0.5}$ does not generate one discrete action token at a time. It predicts a vector field that transforms noise into an action chunk. The action expert conditions on the vision-language representation of the images and instruction. The flow time conditions the action expert through adaptive RMS normalization.
+Unlike an autoregressive language model, $$\pi_{0.5}$$ does not generate one discrete action token at a time. It predicts a vector field that transforms noise into an action chunk. The action expert conditions on the vision-language representation of the images and instruction. The flow time conditions the action expert through adaptive RMS normalization.
 
 <figure style="margin: 24px 0;" id="figure-3">
   <img src="{{ '/assets/images/research-notes/pi05-libero-flow-matching-nanumsquare.svg' | relative_url }}" alt="Main and wrist images and language instructions form a multimodal prefix. Expert actions and Gaussian noise form a noisy action chunk. The action expert predicts a velocity, compared with noise minus expert action in a mean squared error loss.">
@@ -93,7 +93,7 @@ Unlike an autoregressive language model, $\pi_{0.5}$ does not generate one discr
 
 ### The flow matching objective
 
-Let $A$ be the normalized and padded expert chunk in $\mathbb{R}^{10\times32}$. We generate Gaussian noise of the same shape. Flow time $t$ is sampled per training example. It is different from the physical robot time step $s$.
+Let $$A$$ be the normalized and padded expert chunk in $$\mathbb{R}^{10\times32}$$. We generate Gaussian noise of the same shape. Flow time $$t$$ is sampled per training example. It is different from the physical robot time step $$s$$.
 
 $$
 \epsilon\sim\mathcal N(0,I),\qquad \tilde t\sim\operatorname{Beta}(1.5,1),\qquad t=0.999\tilde t+0.001.
@@ -105,7 +105,7 @@ $$
 x_t=(1-t)A+t\epsilon,\qquad u_t=\epsilon-A.
 $$
 
-In the OpenPI code, $t=1$ is noise and $t=0$ is the target action distribution. The learning objective is the mean squared error between the predicted velocity and the target velocity $u_t$. With $o$ denoting the image observations,
+In the OpenPI code, $$t=1$$ is noise and $$t=0$$ is the target action distribution. The learning objective is the mean squared error between the predicted velocity and the target velocity $$u_t$$. With $$o$$ denoting the image observations,
 
 $$
 \mathcal L_{\mathrm{FM}}(\theta)=\mathbb E\left[\frac{\left\|v_\theta(x_t,t;o,c)-(\epsilon-A)\right\|_F^2}{10\times32}\right].
@@ -155,7 +155,7 @@ Source: [official training config](https://github.com/Physical-Intelligence/open
 
 ## How does the policy generate actions at evaluation time?
 
-The expert action chunk is no longer given to the model. The current images and task instruction remain fixed while the action expert starts from Gaussian noise. OpenPI integrates the learned field backward from $t=1$ to $t=0$. The default implementation uses ten Euler steps.
+The expert action chunk is no longer given to the model. The current images and task instruction remain fixed while the action expert starts from Gaussian noise. OpenPI integrates the learned field backward from $$t=1$$ to $$t=0$$. The default implementation uses ten Euler steps.
 
 $$
 x_1\sim\mathcal N(0,I),\qquad x_{t-h}=x_t-h\,v_\theta(x_t,t;o,c),\qquad h=\frac{1}{10}.
@@ -190,6 +190,6 @@ These are the scores reported in the [official LIBERO evaluation README](https:/
 
 ## Takeaways
 
-- OpenPI fine-tunes the pretrained $\pi_{0.5}$ model on LIBERO demonstrations using conditional flow matching.
+- OpenPI fine-tunes the pretrained $$\pi_{0.5}$$ model on LIBERO demonstrations using conditional flow matching.
 - Each training example contains a 10-step action chunk. The model uses the full padded action dimensions during training.
 - Inference starts from noise and generates a new action chunk. The LIBERO client executes five actions before making another prediction.

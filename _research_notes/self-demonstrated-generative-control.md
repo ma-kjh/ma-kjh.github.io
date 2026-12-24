@@ -34,7 +34,7 @@ This creates two adaptation problems: learning physical control on the new embod
 
 *Figure 1. Reconstructed methodology from the paper's training and data-collection protocol. The green stream comes from the frozen base policy, not from the fine-tuned policy.*
 
-Let the observation be $o_t=(I_t,p,q_t)$, with visual input $I_t$, text instruction $p$, and robot proprioception $q_t$. At each time step the frozen policy samples an action chunk $a_t$, a portion is executed, and a new observation is recorded. The process repeats:
+Let the observation be $$o_t=(I_t,p,q_t)$$, with visual input $$I_t$$, text instruction $$p$$, and robot proprioception $$q_t$$. At each time step the frozen policy samples an action chunk $$a_t$$, a portion is executed, and a new observation is recorded. The process repeats:
 
 $$
 a_t\sim\pi_0(\cdot\mid o_t),\qquad
@@ -45,12 +45,13 @@ The deployment robot generates the states in its own environment. The base polic
 
 There are two datasets:
 
-- $D_{ES}$: human teleoperation or planner demonstrations of new tasks, used to adapt physical control.
-- $D_{SS}$: the frozen base model's self-demonstrations of familiar tasks, recorded on the deployment robot.
+- $$D_{ES}$$: human teleoperation or planner demonstrations of new tasks, used to adapt physical control.
+- $$D_{SS}$$: the frozen base model's self-demonstrations of familiar tasks, recorded on the deployment robot.
 
 The real-robot protocol removes unsafe rollouts and rollouts that never approach the instructed target. It does not require a successfully completed task. The simulation protocol records the first ten rollouts of each old task without success filtering. Episodes can contain failed grasps and attempts to place an object that is not held. These still communicate which object or destination the policy is trying to reach, although they can also preserve bad control.
 
-<details><summary>Example: an unsuccessful grasp can still be informative</summary>
+<details markdown="1">
+<summary>Example: an unsuccessful grasp can still be informative</summary>
 
 If the base VLA approaches the correct green object and moves toward the requested container afterward, its trajectory conveys the instruction and the intended destination even when its gripper misses the object. Expert picking data supplies the physical control needed to improve execution. This is an explanatory reconstruction of the paper's real-robot observations, not a newly measured episode.
 
@@ -58,7 +59,7 @@ If the base VLA approaches the correct green object and moves toward the request
 
 ## 3. How the two data sources train the same policy
 
-The underlying policy is based on π0.5. In its stated representation, an action chunk has horizon $H=50$ and action dimension $D=32$:
+The underlying policy is based on π0.5. In its stated representation, an action chunk has horizon $$H=50$$ and action dimension $$D=32$$:
 
 $$
 a_t\in\mathbb{R}^{50\times32}.
@@ -66,7 +67,7 @@ $$
 
 The representation dimension is not the number of physical robot joints; the action space uses the model's action representation and robot-specific mapping. On the real ALOHA setup the paper executes 25 of the 50 proposed steps before replanning. FAST encodes action chunks as discrete action tokens for the language-model training objective, whereas the action expert learns a continuous distribution through conditional flow matching.
 
-For a clean action chunk $a$, noise $\omega$, and flow time (	au), the paper writes:
+For a clean action chunk $$a$$, noise $$\omega$$, and flow time ($$\tau$$), the paper writes:
 
 $$
 a^\tau=\tau a+(1-\tau)\omega,
@@ -76,7 +77,7 @@ a^\tau=\tau a+(1-\tau)\omega,
 \left\|v_\theta(a^\tau,\tau,o)-(\omega-a)\right\|_2^2.
 $$
 
-The paper's written interpolation and target use opposite signs. The released implementation resolves this: $x_t=t\omega+(1-t)a$, with $t=1$ denoting noise and $t=0$ denoting clean action. The target $\omega-a$ is consistent with that time convention. See the [official model source](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/models/pi05_fast.py#L164-L207). Environment time and flow time differ.
+The paper's written interpolation and target use opposite signs. The released implementation resolves this: $$x_t=t\omega+(1-t)a$$, with $$t=1$$ denoting noise and $$t=0$$ denoting clean action. The target $$\omega-a$$ is consistent with that time convention. See the [official model source](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/models/pi05_fast.py#L164-L207). Environment time and flow time differ.
 
 The training combines the FAST token cross-entropy and continuous flow objective for both demonstration streams:
 
@@ -88,9 +89,10 @@ $$
 
 This is a compact restatement of the training principle, not a transcription of implementation code. The streams are sampled uniformly at a 1:1 ratio in expectation. The paper fine-tunes the backbone and action expert rather than relying solely on a LoRA adapter or flow loss.
 
-<details><summary>Implementation check: what is actually released?</summary>
+<details markdown="1">
+<summary>Implementation check: what is actually released?</summary>
 
-The [official training repository](https://github.com/prachigarg23/self-supervised-continual-control) provides the paper configs, a RoboTwin submodule, datasets, and checkpoints. Its [training configuration](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/training/config.py#L943-L979) names the main simulation config `pi05_FAST_robotwin_post_training_ES_SS`, initializes from the 10,000-step mid-training checkpoint, uses 6,000 update steps and batch size 64, enables FAST loss and sets the flow-loss coefficient to 10.0. The [data loader](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/training/data_loader.py#L374-L449) concatenates the datasets and uses a weighted sampler with equal total mass for each stream; it samples with replacement rather than guaranteeing equal counts within every individual batch. The [model loss](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/models/pi05_fast.py#L164-L207) masks CE to FAST tokens and blocks the flow queries from attending to the FAST token positions. The continuous expert predicts the action velocity; the release reports per-batch action tensors of shape $[B,50,32]$. The gear-insertion self-demo dataset is not released; that experiment's combined checkpoint is available. These are code-inspected details, not a claim that we have run the training.
+The [official training repository](https://github.com/prachigarg23/self-supervised-continual-control) provides the paper configs, a RoboTwin submodule, datasets, and checkpoints. Its [training configuration](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/training/config.py#L943-L979) names the main simulation config `pi05_FAST_robotwin_post_training_ES_SS`, initializes from the 10,000-step mid-training checkpoint, uses 6,000 update steps and batch size 64, enables FAST loss and sets the flow-loss coefficient to 10.0. The [data loader](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/training/data_loader.py#L374-L449) concatenates the datasets and uses a weighted sampler with equal total mass for each stream; it samples with replacement rather than guaranteeing equal counts within every individual batch. The [model loss](https://github.com/prachigarg23/self-supervised-continual-control/blob/main/src/openpi/models/pi05_fast.py#L164-L207) masks CE to FAST tokens and blocks the flow queries from attending to the FAST token positions. The continuous expert predicts the action velocity; the release reports per-batch action tensors of shape $$[B,50,32]$$. The gear-insertion self-demo dataset is not released; that experiment's combined checkpoint is available. These are code-inspected details, not a claim that we have run the training.
 
 </details>
 

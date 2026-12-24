@@ -36,14 +36,14 @@ Consider a robot that must grasp an object and insert it into a container. If it
 
 *Figure 1. Reconstructed methodology. The student executes actions, the frozen teacher scores student-visited states, and the student is updated before the next rollout.*
 
-Let $\pi_{\theta_k}$ be the current student at iteration $k$. A rollout follows
+Let $$\pi_{\theta_k}$$ be the current student at iteration $$k$$. A rollout follows
 
 $$
 a_t\sim\pi_{\theta_k}(\cdot\mid s_t),\qquad
 s_{t+1}\sim P(\cdot\mid s_t,a_t).
 $$
 
-The teacher receives the same observation and instruction available at the student-visited state. The teacher does not need to execute the robot trajectory. Its conditional distribution $q(a\mid s)=\pi_{tea}(a\mid s)$ is compared with the student distribution $p_\theta(a\mid s)=\pi_\theta(a\mid s)$.
+The teacher receives the same observation and instruction available at the student-visited state. The teacher does not need to execute the robot trajectory. Its conditional distribution $$q(a\mid s)=\pi_{tea}(a\mid s)$$ is compared with the student distribution $$p_\theta(a\mid s)=\pi_\theta(a\mid s)$$.
 
 The training target is expressed through reverse KL:
 
@@ -60,15 +60,16 @@ $$
 
 A positive value means that the teacher assigns the sampled action a higher probability than the student does; a negative value means the opposite. This is not a direct reward for task success.
 
-<details><summary>A three-action numerical example</summary>
+<details markdown="1">
+<summary>A three-action numerical example</summary>
 
-Let the student assign probabilities $p=(0.6,0.3,0.1)$ and the teacher assign $q=(0.8,0.15,0.05)$ to three possible actions. The log-ratio feedback is approximately $0.288,-0.693,-0.693$ nats. Averaged over student actions, it is $-0.105$ nats, equal to the negative reverse KL at this illustrative state. Individual feedback can be positive even though the expectation cannot exceed zero. These are hypothetical probabilities for explaining the objective, not measured logits.
+Let the student assign probabilities $$p=(0.6,0.3,0.1)$$ and the teacher assign $$q=(0.8,0.15,0.05)$$ to three possible actions. The log-ratio feedback is approximately $$0.288,-0.693,-0.693$$ nats. Averaged over student actions, it is $$-0.105$$ nats, equal to the negative reverse KL at this illustrative state. Individual feedback can be positive even though the expectation cannot exceed zero. These are hypothetical probabilities for explaining the objective, not measured logits.
 
 </details>
 
 The local policy-gradient update uses the sampled log-ratio as a detached feedback signal, with no group advantage normalization. At a fixed state, the derivative of the entropy-related term simplifies because the probability distribution sums to one. The state occupancy also changes with the student; the manuscript's sampled feedback update should not be identified with a fully differentiated long-horizon occupancy objective.
 
-For an autoregressive action representation, a chunk can be viewed as action tokens $a_{t,1},...,a_{t,J}$. The corresponding token-level log-ratio uses matching prefixes:
+For an autoregressive action representation, a chunk can be viewed as action tokens $$a_{t,1},...,a_{t,J}$$. The corresponding token-level log-ratio uses matching prefixes:
 
 $$
 r_{t,j}=\log q(a_{t,j}\mid s_t,a_{t,<j})-
@@ -118,7 +119,7 @@ The comparison supports using a distributional teacher signal on student-generat
 
 ## 5. Relation to trajectory alignment
 
-VLA-OPD differs from self-demonstration replay. In self-demonstration replay, the frozen base policy itself executes the deployment robot and stores its own states and actions for later imitation. In VLA-OPD, the student executes the deployment robot and the frozen teacher supplies corrective scores at the resulting states. In the notation of state occupancy, they respectively collect samples under $d^{\pi_0}$ and $d^{\pi_\theta}$.
+VLA-OPD differs from self-demonstration replay. In self-demonstration replay, the frozen base policy itself executes the deployment robot and stores its own states and actions for later imitation. In VLA-OPD, the student executes the deployment robot and the frozen teacher supplies corrective scores at the resulting states. In the notation of state occupancy, they respectively collect samples under $$d^{\pi_0}$$ and $$d^{\pi_\theta}$$.
 
 This distinction matters when existing expert trajectories are available and a rollout budget is limited. One can ask whether an expert dataset can be transformed toward a target policy distribution without requiring a teacher query at every student-visited state. That is a separate problem; the current method does not learn an energy-based trajectory density, implement MCMC transitions, or compare against a distribution-aligned offline trajectory selection algorithm.
 

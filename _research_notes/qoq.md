@@ -22,7 +22,7 @@ Consider a dataset of robot reaching, grasping and placing motions. A grasp acti
 
 ## From an influence derivative to a cosine score
 
-Let a trained behavior-cloning policy minimize the empirical loss $L_{\rm train}$. Upweighting a training example $z$ by $\epsilon$ changes the validation loss $L_{\rm val}$ around the optimum as
+Let a trained behavior-cloning policy minimize the empirical loss $$L_{\rm train}$$. Upweighting a training example $$z$$ by $$\epsilon$$ changes the validation loss $$L_{\rm val}$$ around the optimum as
 
 $$
 \frac{d L_{\rm val}(\theta_\epsilon)}{d\epsilon}\bigg|_0
@@ -42,9 +42,9 @@ $$
 q(z)=\max_{z'\in D_{\rm val}} g(z')^\top g(z).
 $$
 
-These are Eq. 5–6 of the paper. Higher is better. If $G_{\rm train}\in\mathbb R^{N\times d}$ and $G_{\rm val}\in\mathbb R^{M\times d}$ are row-normalized gradient matrices, the vector of scores is the row-wise maximum of $G_{\rm train}G_{\rm val}^\top$. Computing against the most similar validation gradient avoids averaging unrelated task phases. A small numerical example: dot products of $[0.10,0.92,0.05]$ give a mean 0.357, but the maximum 0.92 highlights one strong match. Those values are a toy example.
+These are Eq. 5–6 of the paper. Higher is better. If $$G_{\rm train}\in\mathbb R^{N\times d}$$ and $$G_{\rm val}\in\mathbb R^{M\times d}$$ are row-normalized gradient matrices, the vector of scores is the row-wise maximum of $$G_{\rm train}G_{\rm val}^\top$$. Computing against the most similar validation gradient avoids averaging unrelated task phases. A small numerical example: dot products of $$[0.10,0.92,0.05]$$ give a mean 0.357, but the maximum 0.92 highlights one strong match. Those values are a toy example.
 
-For a trajectory $\tau$, QoQ takes the average of its action scores and retains the $k$ largest:
+For a trajectory $$\tau$$, QoQ takes the average of its action scores and retains the $$k$$ largest:
 
 $$
 Q(\tau)=\frac1{|\tau|}\sum_{z\in\tau}q(z).
@@ -69,7 +69,7 @@ selected = top_k_trajectories(demo_score, k)
 # Fine-tune using the original selected demonstrations.
 ```
 
-The multiplication can be evaluated in blocks, maintaining a running maximum instead of materializing the entire $N\times M$ matrix. This is a generic implementation optimization consistent with the equation, not an author-verified code detail.
+The multiplication can be evaluated in blocks, maintaining a running maximum instead of materializing the entire $$N\times M$$ matrix. This is a generic implementation optimization consistent with the equation, not an author-verified code detail.
 
 ## Experiments
 

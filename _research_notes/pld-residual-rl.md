@@ -25,13 +25,13 @@ The approach, Probe–Learn–Distill (PLD), trains a lightweight task specialis
 
 ## 1. A policy prior and a local controller
 
-The base policy observes images, proprioception and language: $x_t=(o_t,g)$. The action head maps a visual-language feature to a control action:
+The base policy observes images, proprioception and language: $$x_t=(o_t,g)$$. The action head maps a visual-language feature to a control action:
 
 $$
 h_t=h_\theta(o_t,g),\qquad a_t^b=D_\phi(h_t).
 $$
 
-For this paper's single-arm setup, $a_t^b\in\mathbb R^7$: three translational, three rotational and one gripper component. A VLA can produce a chunk $A_t^b\in\mathbb R^{H\times7}$; the residual formulation in the paper is defined per action, not an invented residual chunk architecture.
+For this paper's single-arm setup, $$a_t^b\in\mathbb R^7$$: three translational, three rotational and one gripper component. A VLA can produce a chunk $$A_t^b\in\mathbb R^{H\times7}$$; the residual formulation in the paper is defined per action, not an invented residual chunk architecture.
 
 Instead of updating all the VLA parameters through RL, PLD freezes the base and learns a Gaussian residual actor:
 
@@ -39,21 +39,21 @@ $$
 a_t^\delta\sim\pi_\delta(\cdot\mid s_t,a_t^b),\qquad \bar a_t=a_t^b+a_t^\delta.
 $$
 
-Here $s_t$ is the actor's state representation (the paper describes visual encoder and control inputs), not necessarily the simulator's complete physical state. The correction is scaled to $[-\xi,\xi]$ per normalized component. The learned policy is a distribution over changes relative to a proposed base action. Even small changes can recover a grasp that the base would miss.
+Here $$s_t$$ is the actor's state representation (the paper describes visual encoder and control inputs), not necessarily the simulator's complete physical state. The correction is scaled to $$[-\xi,\xi]$$ per normalized component. The learned policy is a distribution over changes relative to a proposed base action. Even small changes can recover a grasp that the base would miss.
 
-For example, in normalized 7-D coordinates, if the base outputs $(0.20,0.10,0,0,0,0,-1)$ and a residual outputs $(-0.05,0.12,0,0,0,0,0)$, the combined action is $(0.15,0.22,0,0,0,0,-1)$. This example is illustrative only and not an actual robot command from the paper.
+For example, in normalized 7-D coordinates, if the base outputs $$(0.20,0.10,0,0,0,0,-1)$$ and a residual outputs $$(-0.05,0.12,0,0,0,0,0)$$, the combined action is $$(0.15,0.22,0,0,0,0,-1)$$. This example is illustrative only and not an actual robot command from the paper.
 
 ## 2. How the specialist learns
 
 The offline buffer is constructed from successful base-policy rollouts. In the main LIBERO specialist study, 50 successful episodes per task are collected. Cal-QL initializes the critic from this data; an online buffer is subsequently populated by warm-up and residual-guided interaction. Mini-batches contain equal offline and online samples.
 
-With target critic $Q^-$, a schematic TD target (paper Eq. 2) is
+With target critic $$Q^-$$, a schematic TD target (paper Eq. 2) is
 
 $$
 y_t=r_t+\gamma(1-d_t)\mathbb E_{\bar a_{t+1}\sim\bar\pi}Q^-(s_{t+1},\bar a_{t+1}).
 $$
 
-The terminal flag $d_t$ prevents bootstrapping past the episode. The critic minimizes a squared TD residual. The actor maximizes a SAC-style value plus entropy objective, rather than an explicit KL penalty to the base:
+The terminal flag $$d_t$$ prevents bootstrapping past the episode. The critic minimizes a squared TD residual. The actor maximizes a SAC-style value plus entropy objective, rather than an explicit KL penalty to the base:
 
 $$
 J_\delta=\mathbb E\left[Q(s_t,a_t^b+a_t^\delta)-\lambda\log\pi_\delta(a_t^\delta\mid s_t,a_t^b)\right].
@@ -61,25 +61,25 @@ $$
 
 These equations express the learning mechanism; details such as clipped double Q and entropy tuning follow the reported implementation. The base remains frozen. The critic sees actions executed by the combined policy, avoiding expensive differentiation through the base flow or token generation process.
 
-The paper's Appendix C specifies a three-layer Gaussian MLP actor, double Q networks, pre-trained ResNetV1-10 image encoding, LayerNorm, hidden and latent size 256, replay capacity 250,000, batch 256, discount 0.99, AdamW LR $3\times10^{-4}$, target update rate 0.005, 100 warm-up episodes, critic-to-actor update ratio 2, action scale 0.5, and one on-the-fly residual sample by default. These are paper-reported settings, not independently audited source code.
+The paper's Appendix C specifies a three-layer Gaussian MLP actor, double Q networks, pre-trained ResNetV1-10 image encoding, LayerNorm, hidden and latent size 256, replay capacity 250,000, batch 256, discount 0.99, AdamW LR $$3\times10^{-4}$$, target update rate 0.005, 100 warm-up episodes, critic-to-actor update ratio 2, action scale 0.5, and one on-the-fly residual sample by default. These are paper-reported settings, not independently audited source code.
 
 ## 3. A good expert is not necessarily good training data
 
-A specialist trained to succeed quickly may produce a narrow set of nearly optimal trajectories. The VLA rarely visits exactly those states. PLD therefore introduces a second mechanism: draw a random probing horizon $T_b$ and run the base before letting the residual specialist take over.
+A specialist trained to succeed quickly may produce a narrow set of nearly optimal trajectories. The VLA rarely visits exactly those states. PLD therefore introduces a second mechanism: draw a random probing horizon $$T_b$$ and run the base before letting the residual specialist take over.
 
 $$
 a_t=\begin{cases}a_t^b,&t<T_b,\\a_t^b+a_t^\delta,&t\ge T_b.\end{cases}
 $$
 
-The paper samples $T_b$ between zero and $\alpha T$ for an episode budget $T$. During specialist training, probing changes the initial-state distribution for RL; its prefix is not added to RL replay. During the later data-collection phase the full hybrid trajectory provides the SFT demonstration. This distinction matters: each approach uses the prefix for a different purpose.
+The paper samples $$T_b$$ between zero and $$\alpha T$$ for an episode budget $$T$$. During specialist training, probing changes the initial-state distribution for RL; its prefix is not added to RL replay. During the later data-collection phase the full hybrid trajectory provides the SFT demonstration. This distinction matters: each approach uses the prefix for a different purpose.
 
-A successful hybrid record contains both base actions and correction actions with their actual observations. The procedure can capture recovery from likely failure states rather than exclusively collecting clean trajectories from the specialist. The eventual VLA uses its ordinary SFT objective: autoregressive token negative log-likelihood, or a diffusion/flow-matching target appropriate to its action head. For example, in a flow-matching convention with noise action matrix $Z\sim\mathcal N(0,I)$ and demonstration action chunk $A$,
+A successful hybrid record contains both base actions and correction actions with their actual observations. The procedure can capture recovery from likely failure states rather than exclusively collecting clean trajectories from the specialist. The eventual VLA uses its ordinary SFT objective: autoregressive token negative log-likelihood, or a diffusion/flow-matching target appropriate to its action head. For example, in a flow-matching convention with noise action matrix $$Z\sim\mathcal N(0,I)$$ and demonstration action chunk $$A$$,
 
 $$
 A_u=(1-u)Z+uA,\qquad \mathcal L_{\mathrm{FM}}=\mathbb E\left[\left\|v_\theta(A_u,u,o,g)-(A-Z)\right\|_F^2\right].
 $$
 
-Here $A_u$ and the target velocity both have shape $H\times d_a$. This is an illustrative forward-time convention for flow matching; implementations can reverse the interpolation/time parameter. PLD does not propose a different flow-matching loss. Appendix C.2 reports rank-32 LoRA on eight L40 GPUs using default OpenVLA-OFT and $\pi_0$ training settings.
+Here $$A_u$$ and the target velocity both have shape $$H\times d_a$$. This is an illustrative forward-time convention for flow matching; implementations can reverse the interpolation/time parameter. PLD does not propose a different flow-matching loss. Appendix C.2 reports rank-32 LoRA on eight L40 GPUs using default OpenVLA-OFT and $$\pi_0$$ training settings.
 
 ```python
 # Reconstructed pseudocode from Algorithm 1, not official source.
@@ -110,7 +110,7 @@ The [official project page](https://wenlixiao.com/self-improve-VLA-PLD) contains
 </figure>
 
 - Specialist learning: 250k interaction steps, three seeds, 95% confidence intervals, eight selected LIBERO-90 tasks. The paper reports higher sample efficiency than WSRL and RLPD; residual pretraining does not use extra oracle demonstrations.
-- In-distribution: across three LIBERO suites, $\pi_0$ average increases 93.4→97.2%; OpenVLA-OFT increases 91.8→99.2%. The largest OpenVLA improvement is Goal, 83.25→98.9%. Object stays at 99.1%. These are 50 episodes per task, a different protocol from LIBERO-PRO.
+- In-distribution: across three LIBERO suites, $$\pi_0$$ average increases 93.4→97.2%; OpenVLA-OFT increases 91.8→99.2%. The largest OpenVLA improvement is Goal, 83.25→98.9%. Object stays at 99.1%. These are 50 episodes per task, a different protocol from LIBERO-PRO.
 - SimplerEnv: Octo's four-task average 71.8→96.6%. Pick Carrot improves 43.3→93.9%, corresponding to +50.6 percentage points, not a 50.6-point gain on every task.
 
 The unseen-task result is especially revealing (Table 3). Task coverage, rather than number of trajectories, is varied across LIBERO-90:
@@ -125,7 +125,7 @@ The unseen-task result is especially revealing (Table 3). Task coverage, rather 
 
 PLD improves seen tasks, but human demonstrations remain competitive on unseen tasks, including a slight lead at 60% coverage. The authors also find that on held-out long-horizon tasks, with one target human demonstration each, human data outperforms PLD data. Thus strong ID success does not establish universally superior transfer.
 
-Ablating probing horizons, the paper reports peak/plateau around $\alpha=0.6$; performance deteriorates with more probing. More exposure to the base is not automatically better, because too long a failed prefix may be hard to rescue.
+Ablating probing horizons, the paper reports peak/plateau around $$\alpha=0.6$$; performance deteriorates with more probing. More exposure to the base is not automatically better, because too long a failed prefix may be hard to rescue.
 
 In the physical Franka experiments, all data methods achieve 30/30 peg insertions, while cube pick-up is 30/30 for PLD, 16/30 for RLPD and 10/30 for additional human data. Under cluttered conditions, blue cube pick-up is 28/30 vs. 12/30 human data, red cube 20/30 vs. 10/30. The YAM two-arm loop can operate for at least an hour with recovery; the paper explicitly says individual one-shot stages are not all perfect. These experiments started with 200 human teleoperated demonstrations; the claim concerns subsequent autonomous collection.
 
