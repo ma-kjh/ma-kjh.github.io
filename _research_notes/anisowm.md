@@ -16,6 +16,12 @@ permalink: /notes/world-models/anisowm/
 
 Suppose a robot can push a block almost to its target in two different ways. Its world model correctly predicts where both pushes end. Can it still pick the worse push? Yes, if the planner measures distance in a representation that makes the worse endpoint look closer.
 
+
+<figure id="planning-distance-mismatch">
+  <img src="{{ '/assets/images/research-notes/anisowm-planning-mismatch.png' | relative_url }}" alt="In physical space endpoint A is one unit from the goal and B is two units away. In the learned representation A is 2.5 units from the goal and B is 0.9 units away, reversing the preferred plan.">
+  <figcaption><small><strong>Conceptual illustration.</strong> A is closer to the goal in physical space (1.0 &lt; 2.0), but the ordering reverses in the learned representation (2.5 &gt; 0.9). The planner chooses B despite predicting both outcomes correctly. The numbers are illustrative, not experimental measurements. <a href="{{ '/assets/images/research-notes/anisowm-planning-mismatch.excalidraw' | relative_url }}">Editable Excalidraw source</a>.</small></figcaption>
+</figure>
+
 This is the question behind [Anisotropic Representations Improve Planning in JEPA World Models](https://arxiv.org/abs/2609.37441), a September 2026 preprint by Mingu Kang, Yoori Oh, Sookyung Kim, and Joonseok Lee. I focus on what changes relative to LeWorldModel and what the reported experiments actually test.
 
 <figure id="figure-1">
@@ -23,7 +29,376 @@ This is the question behind [Anisotropic Representations Improve Planning in JEP
   <figcaption><small><strong>Figure 1.</strong> AnisoWM changes the training target but keeps the same planner. The Reacher views come from the paper; the candidate paths are schematic.</small></figcaption>
 </figure>
 
-## What does the planner measure?
+
+## Reading Figure 1 as an implementation: training versus planning
+
+The starting and goal images in Figure 1 illustrate the inputs to **planning**, not a training pair. Training draws consecutive observations and actions from recorded trajectories. AnisoWM keeps the LeWorldModel encoder and action-conditioned predictor, modifying only the coordinates passed to the regularizer.
+
+### Input tensors and prediction loss
+
+The paper and released LeWM code specify a batch size of 128, an observation sequence length of four, a context length of three, and a latent dimension of 192. The CLS token from ViT-Tiny is passed through a projection MLP to produce one 192-dimensional vector per observation.
+
+| Tensor | Shape | Meaning |
+| :--- | :--- | :--- |
+| pixels | (128, 4, 3, 224, 224) | Preprocessed image sequence |
+| z | (128, 4, 192) | Original latent sequence |
+| a | (128, 4, action_emb_dim) | Action embeddings |
+| pred | (128, 3, 192) | Predicted next embeddings |
+| target | (128, 3, 192) | Encoded next observations |
+
+```python
+output = model.encode(batch)
+z = output["emb"]      # [128, 4, 192]
+a = output["act_emb"]  # [128, 4, action_emb_dim]
+
+context = z[:, :3]
+target = z[:, 1:4]
+
+pred = model.predict(context, a[:, :3])
+loss_pred = F.mse_loss(pred, target)
+```
+
+The causal predictor produces a next-step embedding at each context position. Its mean squared error is averaged over the three positions, batch, and latent dimensions:
+
+$
+\mathcal L_{\mathrm{pred}}
+=\frac{1}{3BD}\sum_{b=1}^{B}\sum_{t=0}^{2}
+\left\|\hat z_{b,t+1}-z_{b,t+1}\right\|_2^2.
+$
+
+The released LeWM training step does not apply a separate stop-gradient to the target embedding, so the encoder and predictor are optimized jointly.
+
+### What does a target variance of one mean?
+
+Imagine encoding 128 different images, each as a vector of 192 numbers. This produces a 128-by-192 matrix. **Variance is measured across the 128 values in a single column, not across the 192 coordinates of one embedding.** The released LeWM implementation checks the sample distribution across the batch at each time position.
+
+<figure id="isotropic-gaussian-target">
+  <img src="{{ '/assets/images/research-notes/anisowm-isotropic-target.png' | relative_url }}" alt="Four observation embeddings have coordinate variances 1 and 4. A circular target contour illustrates the standard isotropic Gaussian with variance one along both axes.">
+  <figcaption><small><strong>Conceptual illustration.</strong> The observed points on the left have unequal coordinate spread. The right-hand circle is an equal-density contour of the isotropic Gaussian target, not observed data or a measured result.</small></figcaption>
+</figure>
+
+For the four artificial embeddings in the illustration,
+
+$
+Z=\begin{bmatrix}
+-1&-2\\
+-1&2\\
+1&-2\\
+1&2
+\end{bmatrix},\qquad \mu=(0,0),
+$
+
+$
+\operatorname{Var}_{N}(Z_{:,1})=\frac{1+1+1+1}{4}=1,
+\quad
+\operatorname{Var}_{N}(Z_{:,2})=\frac{4+4+4+4}{4}=4.
+$
+
+```python
+z = torch.tensor([
+    [-1., -2.],
+    [-1.,  2.],
+    [ 1., -2.],
+    [ 1.,  2.],
+])
+z.mean(dim=0)                # tensor([0., 0.])
+z.var(dim=0, correction=0)  # tensor([1., 4.])
+```
+
+The second coordinate has twice the standard deviation and four times the variance of the first. LeWM's regularizer encourages the encoded distribution to resemble a standard multivariate Gaussian with zero mean, unit coordinate variance and zero cross-coordinate covariance:
+
+$
+z\sim\mathcal N(0,I_D),\qquad
+\mathbb E[z_i]=0,\quad \operatorname{Var}(z_i)=1,
+\quad \operatorname{Cov}(z_i,z_j)=0\ (i\ne j).
+$
+
+> **Important:** This is neither a request to set each individual latent coordinate to one nor to force each embedding to have unit L2 norm. The variance computation above is a diagnostic illustration. SIGReg instead compares projected distributions with a Gaussian across many directions, testing differences in distributional shape even when the mean and covariance agree.
+
+### SIGReg step by step: projection, characteristic function, Epps–Pulley loss
+
+Why can SIGReg be nonzero even when the projected samples already have mean zero and variance one? The next illustration follows its actual computation rather than comparing only moments.
+
+<figure id="sigreg-calculation">
+  <img src="{{ '/assets/images/research-notes/anisowm-sigreg-calculation.png' | relative_url }}" alt="Four embeddings project to plus or minus one, then are rotated onto the complex unit circle at frequency 1.875. The empirical characteristic function mean is minus 0.300 and the Gaussian reference is 0.172; the gap is integrated across 17 frequencies and averaged across 1,024 directions.">
+  <figcaption><small><strong>SIGReg calculation.</strong> One projection direction yields four scalars. At one of the 17 frequencies, the scalars are mapped to complex unit-circle points and averaged. The empirical characteristic function is compared against the Gaussian characteristic function. The imaginary component happens to vanish in this symmetric toy example; both components enter the general loss.</small></figcaption>
+</figure>
+
+**1. Project the batch onto a random unit direction.**
+
+The implementation samples 1,024 Gaussian vectors in the latent space and normalizes each to unit length. Suppose that one direction is the first coordinate axis:
+
+$
+u=\begin{bmatrix}1\\0\end{bmatrix},\qquad
+Z=\begin{bmatrix}-1&-2\\-1&2\\1&-2\\1&2\end{bmatrix},
+\qquad p=Zu=\begin{bmatrix}-1\\-1\\1\\1\end{bmatrix}.
+$
+
+These four projected values have mean zero and variance one, but are concentrated only at minus and plus one, not spread continuously like a standard normal distribution.
+
+**2. Map each projected value to a point on the complex unit circle.**
+
+Rather than estimate a PDF or histogram, SIGReg calculates the empirical characteristic function (ECF). At frequency $t$, each projected value contributes
+
+$
+e^{itp_n}=\cos(tp_n)+i\sin(tp_n).
+$
+
+Here $t$ denotes frequency, not a trajectory time index. The official code uses 17 evenly spaced frequencies from zero to three. At the actual grid knot $t=1.875$:
+
+$
+\begin{array}{c|c}
+p_n & e^{itp_n}\\ \hline
+-1 & -0.2995-0.9541i\\
+-1 & -0.2995-0.9541i\\
++1 & -0.2995+0.9541i\\
++1 & -0.2995+0.9541i
+\end{array}
+$
+
+The imaginary parts cancel, leaving
+
+$
+\widehat\phi_u(t)=\frac1N\sum_{n=1}^{N}e^{itp_n}
+=\cos(t)\approx-0.2995+0i.
+$
+
+**3. Compare the empirical characteristic function with the Gaussian reference.**
+
+Projecting a standard multivariate Gaussian onto any unit direction gives a standard univariate Gaussian. Its characteristic function is known analytically:
+
+$
+\phi_{\mathcal N(0,1)}(t)=e^{-t^2/2},
+\qquad \phi_{\mathcal N(0,1)}(1.875)\approx0.1724+0i.
+$
+
+The squared complex gap includes both real and imaginary components:
+
+$
+E_u(t)=\left|\widehat\phi_u(t)-e^{-t^2/2}\right|^2,
+$
+
+$
+E_u(1.875)\approx(-0.2995-0.1724)^2+0^2
+\approx0.2227.
+$
+
+The variance already equals one, but **the error is not zero**: the distributional shape differs from the Gaussian.
+
+**4. Integrate the errors across the 17 frequencies and average across directions.**
+
+The computation is repeated at every frequency, weighted by a Gaussian window and integrated using trapezoidal quadrature. The released LeWM implementation exploits symmetry on the positive half-grid and scales by the batch size:
+
+$
+\operatorname{EP}_u\approx
+2B\int_0^3 E_u(t)e^{-t^2/2}\,dt.
+$
+
+It computes this statistic at each time location and for each of the 1,024 directions, then averages:
+
+$
+\mathcal L_{\mathrm{SIGReg}}=
+\frac1{TM}\sum_{\tau=1}^{T}
+\sum_{m=1}^{M}\operatorname{EP}_{\tau,u_m}.
+$
+
+Here $T$ represents the observation sequence length and $M$ is the number of random projection directions. The value 0.2227 was the squared gap at one frequency, not the final loss.
+
+**5. A runnable PyTorch version of the numerical example**
+
+```python
+import torch
+
+z_demo = torch.tensor([
+    [-1., -2.], [-1., 2.],
+    [ 1., -2.], [ 1., 2.]
+])
+u = torch.tensor([1., 0.])
+p = z_demo @ u                 # [4]
+freq = torch.linspace(0, 3, 17)
+
+angle = p[:, None] * freq       # [4, 17]
+real = angle.cos().mean(dim=0)  # [17]
+imag = angle.sin().mean(dim=0)  # [17]
+target = torch.exp(-freq.square() / 2)
+
+error = (real - target).square() + imag.square()
+weighted_error = error * target
+
+print(freq[10])    # 1.875
+print(real[10])    # -0.29953
+print(imag[10])    # 0.0
+print(target[10])  # 0.17242
+print(error[10])   # 0.22274
+
+# One direction; symmetric integration over [-3, 3].
+ep = 2 * len(p) * torch.trapezoid(weighted_error, freq)
+# approx. 0.41132
+```
+
+**6. The same calculation for a full LeWM batch**
+
+The following single-GPU teaching implementation expresses the [released SIGReg implementation](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/module.py#L10-L36) using explicit tensor dimensions.
+
+```python
+import torch
+import torch.nn.functional as F
+
+def sigreg_explicit(z):
+    # Input z: [B, T, D] = [128, 4, 192]
+    zt = z.transpose(0, 1).float()
+    T, B, D = zt.shape
+
+    M, K = 1024, 17
+    U = torch.randn(D, M, device=zt.device)
+    U = F.normalize(U, dim=0)
+
+    projected = zt @ U          # [T, B, M]
+    freq = torch.linspace(0, 3, K, device=zt.device)
+
+    angle = projected[..., None] * freq
+    # [T, B, M, K] = [4, 128, 1024, 17]
+
+    re = angle.cos().mean(dim=1)  # [T, M, K]
+    im = angle.sin().mean(dim=1)  # [T, M, K]
+
+    target = torch.exp(-freq.square() / 2)
+    gap2 = (re - target).square() + im.square()
+
+    # Gaussian weighting, symmetric half-grid integration
+    ep = 2 * B * torch.trapezoid(
+        gap2 * target, freq, dim=-1
+    )                            # [T, M]
+
+    return ep.mean()             # scalar
+```
+
+Notice that this function never calls <code>torch.var()</code>. Gradients propagate through the projection, trigonometric functions, batch means, complex gap, and quadrature back to the encoder. I checked the example numbers by directly evaluating the formula; the reconstructed PyTorch code has not been used here to train a new model. AnisoWM's change is to feed the function a coordinate-rescaled latent instead of the original one. The Epps–Pulley calculation itself stays the same.
+
+### Adding the learnable target
+
+AnisoWM parameterizes the 192 target coordinate variances with trainable logits:
+
+$
+\alpha\in\mathbb R^D,\qquad
+v_i=D\frac{\exp(\alpha_i)}{\sum_{j=1}^{D}\exp(\alpha_j)},\qquad
+\Lambda=\operatorname{diag}(v_1,\ldots,v_D).
+$
+
+```python
+alpha = nn.Parameter(torch.zeros(D, device=device))
+v = D * alpha.softmax(dim=0)  # [192]
+```
+
+Multiplication by $D$ fixes the total target variance. Initializing the logits to zero recovers the isotropic target:
+
+$
+\sum_{i=1}^{D}v_i=D,\qquad
+\alpha=\mathbf 0\Longrightarrow\Lambda=I_D.
+$
+
+Only before the regularizer is each latent coordinate divided by its target standard deviation:
+
+$
+\tilde Z=Z\Lambda^{-1/2},\qquad
+\tilde z_{b,t,i}=\frac{z_{b,t,i}}{\sqrt{v_i}}.
+$
+
+```python
+z_reg = z / v.sqrt()  # [128, 4, 192], broadcast
+loss_reg = sigreg(z_reg.transpose(0, 1))
+```
+
+Encouraging the rescaled latents to resemble a standard Gaussian encourages the original latents to resemble a diagonal-covariance Gaussian. It is a distributional target, not a guarantee of exact matching.
+
+### A complete training step: the minimal modification to LeWM
+
+```python
+import math
+import torch
+from torch import nn
+from torch.nn import functional as F
+from module import SIGReg
+
+D = 192
+kappa = 2.0
+lambda_reg = 0.09
+
+# model and device come from the existing LeWM setup.
+alpha = nn.Parameter(torch.zeros(D, device=device))
+sigreg = SIGReg(knots=17, num_proj=1024).to(device)
+
+optimizer = torch.optim.AdamW([
+    {"params": model.parameters(), "weight_decay": 1e-3},
+    {"params": [alpha], "weight_decay": 0.0}
+], lr=5e-5)
+
+def training_step(batch):
+    batch["action"] = torch.nan_to_num(batch["action"], 0.0)
+    output = model.encode(batch)
+    z, a = output["emb"], output["act_emb"]
+
+    # Prediction branch: original latent
+    pred = model.predict(z[:, :3], a[:, :3])
+    loss_pred = F.mse_loss(pred, z[:, 1:])
+
+    # Regularization branch: learnable target
+    v = D * alpha.softmax(dim=0)
+    z_reg = z * v.rsqrt()
+    loss_reg = sigreg(z_reg.transpose(0, 1))
+
+    # Joint optimization
+    loss = loss_pred + lambda_reg * loss_reg
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    # Project the logits back into the allowed range.
+    bound = 0.5 * math.log(kappa)
+    with torch.no_grad():
+        alpha.clamp_(-bound, bound)
+
+    return loss
+```
+
+$
+\mathcal L=\mathcal L_{\mathrm{pred}}+
+\lambda\mathcal L_{\mathrm{SIGReg}}(Z\Lambda^{-1/2}).
+$
+
+Clipping the logits guarantees the allowed variance ratio:
+
+$
+-\frac{\log\kappa}{2}\leq\alpha_i\leq\frac{\log\kappa}{2}
+\quad\Longrightarrow\quad
+\frac{\max_i v_i}{\min_i v_i}\leq\kappa.
+$
+
+**Implementation caveat.** This is a reconstruction combining [LeWM train.py](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/train.py), its [SIGReg implementation](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/module.py), and the coordinate transform in [AnisoWM Appendix F.1, Algorithm 1](https://arxiv.org/html/2609.37441v1#A6.SS1). LeWM uses a (T, B, D) input and computes the empirical characteristic function over the batch at each time index. The paper's pseudocode uses (N, D), so flattening time and batch cannot be assumed equivalent. DDP, the learning-rate schedule, and the paper's quadrature-scale convention are omitted here. This is teaching code, not an independent reproduction.
+
+### Planning: candidate actions are scored in the original latent space
+
+The learned target variance is not used at planning time. Each candidate action sequence is rolled out, and the squared Euclidean distance between its predicted terminal embedding and the goal embedding is evaluated:
+
+```python
+# predicted: [B, num_candidates, horizon, D]
+# goal_z:    [B, D]
+
+terminal = predicted[:, :, -1, :]
+cost = (terminal - goal_z[:, None, :]).square().sum(-1)
+best_candidate = cost.argmin(dim=1)
+```
+
+$
+U^*=\arg\min_U\left\|\hat z_H(U)-z_g\right\|_2^2,
+\qquad z_g=f_\theta(o_g).
+$
+
+The code scores a batch of candidates. In the actual CEM optimizer, these scores determine the elite set used to repeatedly update the sampling distribution. The rollout and criterion are available in the released [jepa.py](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/jepa.py).
+
+> **The research question:** The variance logits receive their direct gradient only through the regularization loss; the prediction loss influences the allocation indirectly through the encoder. No objective directly supervises physical task distance. The resulting geometry therefore need not match the task metric. This distinction is central to interpreting the paper's theory and ranking diagnostic.
+
+## 1. What does the planner measure?
 
 [LeWorldModel](https://arxiv.org/abs/2603.19312) encodes the current image and the goal image into vectors. Its action-conditioned predictor rolls out each candidate action sequence in that vector space. It chooses a sequence with a small predicted terminal distance to the goal:
 
@@ -34,7 +409,7 @@ $$
 
 This distance is Euclidean **in the representation**, not necessarily in the state. With a linear encoder $$z=Ax$$ and exact terminal prediction, the same score is $$e^\top A^\top A e$$ for physical terminal error $$e=x_H-x_g$$. The encoder sets the metric even when the predictor makes no mistake.
 
-## How does LeWorldModel compute its loss?
+## 2. How does LeWorldModel compute its loss?
 
 The training loss has two parts. First, the predictor takes the current representation and the action and predicts the next representation. Its prediction loss is the mean squared error against the encoded next image. Second, the regularizer checks that the representations across the batch have not collapsed to the same point.
 
@@ -56,7 +431,7 @@ $$
 
 The [released LeWM implementation](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/module.py) uses a Gaussian window, trapezoidal quadrature, and the batch-size factor shown here. The paper’s Appendix A writes the integral without that fixed-batch scale. The result is averaged across the directions. Matching the variance alone does not make this gap small: for example, a two-point distribution concentrated at $$-1$$ and $$+1$$ has variance one but characteristic function $$\cos t$$, not $$e^{-t^2/2}$$.
 
-### One batch, worked out by hand
+### 2.1 One batch, worked out by hand
 
 Think of the batch as a spreadsheet. Each row belongs to one observation. Each column is one number produced by the encoder. A direction vector gives one weight per column. To project a row, multiply its two entries by those weights and add. The first row below gives $$1/\sqrt2+1/\sqrt2=\sqrt2$$. The second row sums to zero.
 
@@ -65,13 +440,38 @@ Think of the batch as a spreadsheet. Each row belongs to one observation. Each c
   <figcaption><small><strong>Figure 3.</strong> A toy batch worked out by hand. These are not measured model features or losses.</small></figcaption>
 </figure>
 
+The matrix formulation makes the shapes explicit:
+
+$
+Z=\begin{bmatrix}1&1\\1&-1\\-1&1\\-1&-1\end{bmatrix}
+\in\mathbb R^{4\times2},
+\quad u=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}
+\in\mathbb R^{2\times1},
+$
+
+$
+p=Zu=\begin{bmatrix}\sqrt2\\0\\0\\-\sqrt2\end{bmatrix}
+\in\mathbb R^{4\times1}.
+$
+
+The illustrative anisotropic target is
+
+$
+\Lambda=\begin{bmatrix}1.5&0\\0&0.5\end{bmatrix}.
+$
+
 The diagonal target says how much spread to expect in each column. In the horizontal direction the target variance is 1.5, so dividing the projected values by $$\sqrt{1.5}$$ makes the target variance one. At 45° the two columns contribute equally. The target variance is $$(1.5+0.5)/2=1$$, so that raw projection already has unit target variance. Neither statement says the four observed samples are Gaussian.
 
 **The implementation rescales before projecting.** It divides the first column by $$\sqrt{1.5}$$ and the second by $$\sqrt{0.5}$$. The first row becomes $$(\sqrt{2/3},\sqrt2)$$. Its new 45° projection is $$1+1/\sqrt3\approx1.58$$. This is not the same as taking the old 45° projection and dividing it by one. The raw directional variance is a way to understand the target; the implementation tests many directions in the rescaled coordinates.
 
-For the LeWM projection in the figure, choose just one frequency $$t=\pi/(2\sqrt2)$$. The projected samples rotate around the unit circle to $$i$$, $$1$$, $$1$$, and $$-i$$. The real parts average to 0.5 and the imaginary parts cancel. The standard normal gives about 0.540 at this frequency. The loss squares this gap and combines it with gaps at the other frequencies. It then averages over directions and adds the result, multiplied by $$\lambda$$, to the prediction loss.
+For the LeWM projection in the figure, choose just one frequency $$t=\pi/(2\sqrt2)$$. The projected samples rotate around the unit circle to $$i$$, $$1$$, $$1$$, and $$-i$$. The real parts average to 0.5 and the imaginary parts cancel. The standard normal gives about 0.540 at this frequency. The loss squares this gap and combines it with gaps at the other frequencies. It then averages over directions and adds the result, multiplied by $\lambda$, to the prediction loss:
 
-## How can correct prediction still give the wrong ranking?
+$
+\widehat\phi(t)=0.5+0i,\qquad
+\phi_{\mathrm{target}}(t)=e^{-t^2/2}\approx0.540.
+$
+
+## 3. How can correct prediction still give the wrong ranking?
 
 LeWorldModel uses SIGReg to encourage a noncollapsed representation that resembles an isotropic Gaussian. Suppose the training states have covariance $$\Sigma$$ and an invertible linear encoder exactly whitens them. Then $$A\Sigma A^\top=I$$, so
 
@@ -85,12 +485,12 @@ A direction with little variation in the training data then costs more per unit 
 
 <figure id="figure-4">
   <img src="{{ '/assets/images/research-notes/anisowm-ranking.svg' | relative_url }}" alt="Two candidate errors are shown relative to the same goal: A equals 1.1 horizontally, B equals 0.8 vertically. Physical cost prefers B (0.64 against 1.21); inverse-covariance latent cost prefers A (0.3025 against 0.64).">
-  <figcaption><small><strong>Figure 4.</strong> A two-dimensional illustration. The predicted endpoints are the same. Changing the metric reverses which plan wins.</small></figcaption>
+  <figcaption><small><strong>Figure 4.</strong> A two-dimensional illustration. The predicted endpoints are the same. The physical squared costs for A=(1.1,0) and B=(0,0.8) are 1.21 and 0.64, whereas their inverse-covariance latent costs are 0.3025 and 0.64. The circle and ellipse are equal-cost contours; their relationships to the candidate points are intentional.</small></figcaption>
 </figure>
 
 The paper goes beyond the whitening identity. In a linear Gaussian setting with small process noise, it analyzes global minima of the **joint** prediction and regularization objective. In the limit the isotropic target selects $$A^\top A \to q\Sigma^{-1}$$ for a positive constant $$q$$. The constant does not affect ordering. The authors construct cases with positive planning regret even when conditional-mean prediction is exact. That is an existence result under specific assumptions. It is not a claim that SIGReg always hurts planning.
 
-## What does AnisoWM change?
+## 4. What does AnisoWM change?
 
 AnisoWM keeps the predictor architecture, prediction loss, and Euclidean planner. It changes the regularizer. Instead of matching the features to $$\mathcal N(0,I)$$, it learns a diagonal target $$\mathcal N(0,\Lambda)$$ with a fixed total variance and a bounded ratio between the largest and smallest coordinate variances:
 
@@ -107,11 +507,13 @@ $$
 \lambda \, \widehat{\mathcal R}_{\mathrm{SIGReg}}\!\left(\Lambda^{-1/2}Z\right).
 $$
 
+For column vectors this is written as $\Lambda^{-1/2}z$. In an N-by-D row-vector batch, the actual transformation is $Z\Lambda^{-1/2}$, which divides each column by its target standard deviation.
+
 Only this branch sees the scaled features. Prediction and planning still use the original $$z$$. The target is initialized at $$I$$ and updated through the regularizer. Once training is done, $$\Lambda$$ is discarded. The authors give an equivalent bounded-logit parameterization in [Section 4.2](https://arxiv.org/html/2609.37441v1#S4.SS2).
 
 
 
-### Implementation: what changes, and what is not publicly available
+### 4.1 Implementation: what changes, and what is not publicly available
 
 The [authors' public project repository](https://github.com/rkdrn79/AnisoWM-page/tree/7a6ee417f1f11e05c88e21262e353377739a6b54) contains the project page and visual materials, not the training implementation. I could not verify a complete released AnisoWM training repository. Therefore the following walkthrough is **adapted pseudocode from [Appendix F.1, Algorithm 1](https://arxiv.org/html/2609.37441v1#A6.SS1)**, combined with the verified [official LeWM SIGReg implementation](https://github.com/lucas-maes/le-wm/blob/8edfeb336732b5f3ce7b8b210d0ba370a09e2cac/module.py#L10-L36), not an excerpt from an executed AnisoWM training script.
 
@@ -136,12 +538,14 @@ The point is **where the transformed tensor goes**. The prediction loss and term
 
 For distributed training the published algorithm also synchronizes the sketch directions by seeding them with the global step, averages the empirical characteristic function across equal-sized workers, and uses the global batch size. This differs from the inspected LeWM source, which is explicitly single-GPU. A detail to check when reproducing the regularizer: the released LeWM code doubles interior quadrature weights on the positive half-grid for symmetry, while Algorithm 1 as written integrates the nonnegative grid with `trapz`. The printed pseudocode alone does not establish whether the original experiment used that same multiplicative convention. I would keep an explicit record of it rather than assume identical effective regularization weights.
 
+### 4.2 What determines the learned weighting?
+
 <details>
-<summary>What determines the learned weighting?</summary>
+<summary>Small-noise analysis</summary>
 <p>In the paper’s small-noise analysis, the induced metric approaches $q\Sigma^{-1/2}L\Sigma^{-1/2}$, where $L$ is the learned target expressed in state-whitened coordinates. It minimizes $\operatorname{tr}(LR)$ over the allowed target family, with $R=\Sigma^{-1/2}W\Sigma^{-1/2}$ and $W$ the process-noise covariance shape. This can favor predictable directions. It does not guarantee a match to the task metric: the right allocation must be both feasible and selected by prediction. See <a href="https://arxiv.org/html/2609.37441v1#S4.SS3">Proposition 2 and Equation 14</a>.</p>
 </details>
 
-## Does the new geometry help in practice?
+## 5. Does the new geometry help in practice?
 
 The authors report higher planning success on all four visual-control tasks at $$\kappa=2$$. The difference against the published LeWorldModel reference is 6 points on TwoRoom, 3 on Reacher, 1 on PushT, and 5 on Cube. The comparison uses the published LeWorldModel reference, not the independently reproduced baseline also discussed in the [OpenReview submission](https://openreview.net/forum?id=SDTfkFAJrF).
 
@@ -150,11 +554,18 @@ The authors report higher planning success on all four visual-control tasks at $
   <figcaption><small><strong>Figure 5.</strong> Planning success reported in <a href="https://arxiv.org/html/2609.37441v1#S5.F2">Figure 2 of arXiv v1</a>. Values are from the paper, not a new run.</small></figcaption>
 </figure>
 
+| Environment | LeWorldModel | AnisoWM | Difference |
+| :--- | ---: | ---: | ---: |
+| TwoRoom | 87% | 93% | +6 pp |
+| Reacher | 86% | 89% | +3 pp |
+| PushT | 96% | 97% | +1 pp |
+| Cube | 74% | 79% | +5 pp |
 
-
-### How the reported evaluation is controlled
+### 5.1 How the reported evaluation is controlled
 
 Appendix F.1 specifies 15 training epochs and three seeds (3072, 1234, 42). The model and regularizer use 192 latent dimensions, batch size 128, AdamW with peak learning rate $$5\times10^{-5}$$ and weight decay $$10^{-3}$$ for model parameters, 1,024 sketches and 17 quadrature knots. The usual bound is $$\kappa=2$$. CEM evaluates 300 sampled sequences with 30 elites for 30 iterations, then assesses 50 recorded start–goal pairs per environment and seed, with goals 25 environment steps ahead and a 50-step budget. The reported AnisoWM success rates aggregate those three seed runs; they are not a fresh evaluation from this note.
+
+### 5.2 The ranking diagnostic
 
 The ordering experiment in [Appendix F.2](https://arxiv.org/html/2609.37441v1#A6.SS2) is separate from that planning-success experiment. Both checkpoints score the same recorded candidate sequences, after excluding sequences generated by either checkpoint. Cases with fewer than eight eligible candidates or identical realized outcomes are removed. Pairwise cost ties count as one half; case-level accuracies are averaged equally. This detail matters because it avoids favoring a checkpoint that generated easier candidates, and it defines a different quantity from success rate.
 
@@ -164,8 +575,10 @@ The simulator image crops in Figures 1 and 5 come from [Kang et al., arXiv v1, A
 
 The authors’ [project page](https://rkdrn79.github.io/AnisoWM-page/) shows side-by-side rollouts. These are illustrations. The quantitative comparisons are the better reference for evaluating the method. Larger $$\kappa$$ was not consistently better, and the headline result does not isolate learned allocation from all fixed anisotropic alternatives.
 
-## What to check when changing the representation
+## 6. What to check when changing the representation
 
 I would measure prediction error and planning agreement separately. A representation that is easier to predict can still be a poor measure of task progress. I would first compare realized-endpoint rankings on the same actions, then ask whether the planner’s predicted rankings and actual success improve too.
+ 
+**Takeaway:** AnisoWM is not simply about predicting the future more accurately. It changes the shape of the latent distribution encouraged during training, so that the same Euclidean planner can rank candidate actions more appropriately.
 
 [Paper and appendices](https://arxiv.org/html/2609.37441v1) · [Project page](https://rkdrn79.github.io/AnisoWM-page/) · [ICLR 2027 submission](https://openreview.net/forum?id=SDTfkFAJrF)
