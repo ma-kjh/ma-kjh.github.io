@@ -1,6 +1,9 @@
+{% if page.translation_of %}{% assign note_ko = page %}{% assign note_en = site.research_notes | where: "url", page.translation_of | first %}{% else %}{% assign note_en = page %}{% assign note_ko = site.research_notes_ko | where: "translation_of", page.url | first %}{% endif %}
+{% assign cite = note_en | default: page %}
+{% assign cite_url = cite.url | relative_url | prepend: 'https://ma-kjh.github.io' %}
 {% assign citation_path = page.url | relative_url %}
 {% assign citation_url = 'https://ma-kjh.github.io' | append: citation_path %}
-{% assign citation_key = page.title | slugify | prepend: 'kim-' %}
+{% assign citation_key = cite.title | slugify | prepend: 'kim-' %}
 {% capture citation_authors -%}
   {%- if page.note_authors -%}
     {%- for author in page.note_authors -%}
@@ -18,10 +21,14 @@
   <meta name="author" content="{{ citation_authors | escape }}">
   <title>{{ page.title | escape }} | Jeonghyeon Kim</title>
   <link rel="canonical" href="{{ citation_url | escape }}">
+  {% if note_ko and note_en %}<link rel="alternate" hreflang="en" href="https://ma-kjh.github.io{{ note_en.url | relative_url }}">
+  <link rel="alternate" hreflang="ko" href="https://ma-kjh.github.io{{ note_ko.url | relative_url }}">
+  <link rel="alternate" hreflang="x-default" href="https://ma-kjh.github.io{{ note_en.url | relative_url }}">{% endif %}
   {% if page.summary %}<meta name="description" content="{{ page.summary | escape }}">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  {% if page.lang == "ko" %}<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">{% endif %}
   <style>
     body { margin: 0; background: #fff; color: #171717; font: 16px/1.6 Lato, Verdana, Helvetica, sans-serif; }
     .page { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; overflow-wrap: anywhere; }
@@ -55,6 +62,15 @@
     .citation { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 12px; font-size: 14px; }
     .citation summary { cursor: pointer; color: #1764ab; }
     .citation pre { background: #f5f5f5; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .lang-bar { position: sticky; top: 10px; z-index: 10; height: 0; text-align: right; }
+    .bilingual nav { padding-right: 104px; }
+    .bilingual .note-body h2, .bilingual .note-body h3 { scroll-margin-top: 16px; }
+    .lang-switch { display: inline-flex; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); border: 1px solid #ccc; border-radius: 4px; overflow: hidden; font-size: 13px; line-height: 1; }
+    .lang-switch a, .lang-switch span { padding: 7px 11px; }
+    .lang-switch a + span, .lang-switch span + a { border-left: 1px solid #ccc; }
+    .lang-switch [aria-current] { background: #1764ab; color: #fff; font-weight: 700; }
+    .lang-switch a:hover { background: #f5f9fd; text-decoration: none; }
+    html[lang="ko"] body { font-family: Lato, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.7; word-break: keep-all; }
     @media (max-width: 600px) { .page { padding: 28px 18px 40px; } nav { margin-bottom: 24px; } }
   </style>
   {% if page.math %}
@@ -65,7 +81,11 @@
   {% endif %}
 </head>
 <body>
-  <div class="page">
+  <div class="page{% if note_ko and note_en %} bilingual{% endif %}">
+    {% if note_ko and note_en %}<div class="lang-bar"><span class="lang-switch" role="group" aria-label="Language">
+        {% if page.translation_of %}<span aria-current="true" lang="ko">KO</span><a href="{{ note_en.url | relative_url }}" hreflang="en" lang="en" title="Read in English">EN</a>
+        {% else %}<a href="{{ note_ko.url | relative_url }}" hreflang="ko" lang="ko" title="한국어로 읽기">KO</a><span aria-current="true" lang="en">EN</span>{% endif %}
+      </span></div>{% endif %}
     <nav aria-label="Page navigation">
       <a href="{{ '/' | relative_url }}">Jeonghyeon Kim</a>
       {% if page.url != "/notes/" %}<a href="{{ '/notes/' | relative_url }}">Research Notes</a>{% endif %}
@@ -109,18 +129,30 @@
       {% unless page.notes_index %}
       <details class="citation" id="cite-this-page">
         <summary>Cite this page</summary>
-        <p>{{ citation_authors | escape }}. “{{ page.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ citation_url | escape }}">{{ citation_url | escape }}</a></p>
+        <p>{{ citation_authors | escape }}. “{{ cite.title | escape }}.”{% if page.date and page.notes_index != true %} {{ page.date | date: "%b %-d, %Y" }}.{% endif %} <a href="{{ cite_url | escape }}">{{ cite_url | escape }}</a></p>
         {% if page.research_collaborators or page.research_advisor %}<p>{% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %}{{ ' ' }}{% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}</p>{% endif %}
         <pre><code>@misc{ {{- citation_key -}},
   author = { {{- citation_authors | escape -}} },
-  title  = { {{- page.title | escape -}} },{% if page.date and page.notes_index != true %}
+  title  = { {{- cite.title | escape -}} },{% if page.date and page.notes_index != true %}
   year   = { {{- page.date | date: "%Y" -}} },{% endif %}
 {% if page.research_collaborators or page.research_advisor %}  note   = { {% if page.research_collaborators %}Research conducted with {{ page.research_collaborators | escape }}.{% endif %}{% if page.research_collaborators and page.research_advisor %}{{ ' ' }}{% endif %}{% if page.research_advisor %}Advised by {{ page.research_advisor | escape }}.{% endif %}},
-{% endif %}  url    = { {{- citation_url | escape -}} }
+{% endif %}  url    = { {{- cite_url | escape -}} }
 }</code></pre>
       </details>
       {% endunless %}
     </main>
   </div>
+  {% if note_ko and note_en %}
+  <script>
+    // Both versions share section ids, so the switch opens the same section.
+    document.querySelector('.lang-switch a').addEventListener('click', function () {
+      var id = '';
+      document.querySelectorAll('.note-body h2[id], .note-body h3[id]').forEach(function (h) {
+        if (h.getBoundingClientRect().top < 120) id = h.id;
+      });
+      this.hash = id;
+    });
+  </script>
+  {% endif %}
 </body>
 </html>
