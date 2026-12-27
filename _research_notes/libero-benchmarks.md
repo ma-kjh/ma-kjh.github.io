@@ -5,7 +5,7 @@ subtitle: "Training data, evaluation protocol, and file contents"
 note_authors:
   - name: "Jeonghyeon Kim"
     url: "https://ma-kjh.github.io/"
-date: 2026-12-28
+date: 2026-12-27
 kind: "Research Note"
 topic: "VLA"
 math: true
