@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="642.468125pt" height="272.530453pt" viewBox="0 0 642.468125 272.530453" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 272.530453 
+L 642.468125 272.530453 
+L 642.468125 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.808125 238.036 
+L 632.388125 238.036 
+L 632.388125 35.68 
+L 68.808125 35.68 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p42e20ca165)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAw4AAAEZCAYAAAA+DnJHAAAGC0lEQVR4nO3ZIU5DQRRA0bb5SYODbbAGkGg0GtGwAHaCQSFZAUtgCXgMClvVCljCFXymoZyjJ5nJy5ibtzy7fvhawCCvj7dmzVCXd08mzjDvzxvTZqiL+xcTZ5jVuKsAAIC/SjgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAEk4AAAASTgAAABJOAAAAGlar9d9CmZyejKZJUNNkz8HHK+bq/NDP4F/xMYBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASNNut+tTMJPP7d4sGWq/9+cAYA42DgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAgHAAAAB+zsYBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEjCAQAASMIBAABIwgEAAEhTH4H5vH1sjRM4Wqvl8tBPAPg1Ng4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAABAEg4AAEASDgAAQBIOAADAonwDsyYW9qQ5BHQAAAAASUVORK5CYII=" id="imagef8b401b8f5" transform="scale(1 -1) translate(0 -202.32)" x="69.12" y="-35.650453" width="563.04" height="202.32"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <!-- Object -->
+      <g style="fill: #1e3a5f" transform="translate(101.089328 258.361) scale(0.145 -0.145)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-1a" d="M 2496 -717 
+Q 1901 -717 1414 -454 
+Q 928 -192 643 304 
+Q 358 800 358 1472 
+L 358 2432 
+Q 358 3104 643 3600 
+Q 928 4096 1414 4358 
+Q 1901 4621 2496 4621 
+Q 3091 4621 3577 4358 
+Q 4064 4096 4349 3600 
+Q 4634 3104 4634 2432 
+L 4634 1472 
+Q 4634 800 4349 304 
+Q 4064 -192 3577 -454 
+Q 3091 -717 2496 -717 
+z
+M 2496 -288 
+Q 2970 -288 3350 -80 
+Q 3731 128 3952 534 
+Q 4173 941 4173 1523 
+L 4173 2381 
+Q 4173 2963 3952 3369 
+Q 3731 3776 3350 3984 
+Q 2970 4192 2496 4192 
+Q 2022 4192 1644 3984 
+Q 1267 3776 1046 3369 
+Q 826 2963 826 2381 
+L 826 1523 
+Q 826 941 1046 534 
+Q 1267 128 1644 -80 
+Q 2022 -288 2496 -288 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-27" d="M 2278 3174 
+Q 2682 3174 3034 2972 
+Q 3386 2771 3600 2387 
+Q 3814 2003 3814 1485 
+L 3814 973 
+Q 3814 454 3600 70 
+Q 3386 -314 3034 -515 
+Q 2682 -717 2278 -717 
+Q 1869 -717 1529 -541 
+Q 1190 -365 979 -38 
+L 947 -621 
+L 518 -621 
+L 518 4525 
+L 986 4525 
+L 986 2509 
+Q 1197 2829 1533 3001 
+Q 1869 3174 2278 3174 
+z
+M 3354 1466 
+Q 3354 1862 3197 2153 
+Q 3040 2445 2771 2595 
+Q 2502 2746 2163 2746 
+Q 1830 2746 1561 2595 
+Q 1293 2445 1139 2153 
+Q 986 1862 986 1466 
+L 986 992 
+Q 986 595 1142 304 
+Q 1299 13 1564 -140 
+Q 1830 -294 2163 -294 
+Q 2502 -294 2771 -140 
+Q 3040 13 3197 304 
+Q 3354 595 3354 992 
+L 3354 1466 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-2f" d="M 1126 4608 
+Q 1267 4608 1363 4509 
+Q 1459 4410 1459 4275 
+Q 1459 4134 1363 4038 
+Q 1267 3942 1126 3942 
+Q 986 3942 886 4038 
+Q 787 4134 787 4275 
+Q 787 4416 886 4512 
+Q 986 4608 1126 4608 
+z
+M 1357 3117 
+L 1357 -864 
+Q 1357 -1299 1123 -1542 
+Q 890 -1786 486 -1786 
+Q 301 -1786 96 -1715 
+Q -109 -1645 -250 -1549 
+L -90 -1178 
+Q 70 -1267 195 -1315 
+Q 320 -1363 461 -1363 
+Q 653 -1363 774 -1241 
+Q 896 -1120 896 -864 
+L 896 3117 
+L 1357 3117 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-2a" d="M 3654 1062 
+L 813 1062 
+L 813 1011 
+Q 813 602 979 304 
+Q 1146 6 1424 -147 
+Q 1702 -301 2029 -301 
+Q 2406 -301 2723 -109 
+Q 3040 83 3174 435 
+L 3603 288 
+Q 3430 -198 2995 -457 
+Q 2560 -717 2029 -717 
+Q 1581 -717 1200 -518 
+Q 819 -320 588 67 
+Q 358 454 358 992 
+L 358 1466 
+Q 358 2003 582 2390 
+Q 806 2778 1180 2976 
+Q 1555 3174 2003 3174 
+Q 2464 3174 2838 2972 
+Q 3213 2771 3433 2371 
+Q 3654 1971 3654 1408 
+L 3654 1062 
+z
+M 2003 2758 
+Q 1670 2758 1404 2608 
+Q 1139 2458 979 2166 
+Q 819 1875 813 1472 
+L 3194 1472 
+Q 3194 2067 2864 2412 
+Q 2534 2758 2003 2758 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-28" d="M 2035 -717 
+Q 1587 -717 1203 -521 
+Q 819 -326 588 51 
+Q 358 429 358 954 
+L 358 1504 
+Q 358 2029 588 2406 
+Q 819 2784 1203 2979 
+Q 1587 3174 2035 3174 
+Q 2547 3174 2956 2924 
+Q 3366 2675 3558 2208 
+L 3130 2035 
+Q 2976 2381 2691 2563 
+Q 2406 2746 2035 2746 
+Q 1696 2746 1421 2595 
+Q 1146 2445 986 2160 
+Q 826 1875 826 1478 
+L 826 979 
+Q 826 582 986 294 
+Q 1146 6 1421 -144 
+Q 1696 -294 2035 -294 
+Q 2406 -294 2691 -112 
+Q 2976 70 3130 422 
+L 3558 250 
+Q 3366 -218 2956 -467 
+Q 2547 -717 2035 -717 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-39" d="M 2490 -518 
+Q 2330 -614 2131 -665 
+Q 1933 -717 1741 -717 
+Q 1350 -717 1126 -502 
+Q 902 -288 902 147 
+L 902 2650 
+L 179 2650 
+L 179 3078 
+L 902 3078 
+L 902 4141 
+L 1363 4141 
+L 1363 3078 
+L 2381 3078 
+L 2381 2650 
+L 1363 2650 
+L 1363 192 
+Q 1363 -90 1472 -192 
+Q 1581 -294 1792 -294 
+Q 1939 -294 2070 -256 
+Q 2202 -218 2362 -134 
+L 2490 -518 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-1a"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-27" transform="translate(78.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2f" transform="translate(139.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(168.796875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-28" transform="translate(231.59375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(291.296875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <!-- Position -->
+      <g style="fill: #1e3a5f" transform="translate(208.367828 258.361) scale(0.145 -0.145)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-1b" d="M 2387 4525 
+Q 3290 4525 3754 4121 
+Q 4218 3718 4218 2995 
+Q 4218 2259 3754 1856 
+Q 3290 1453 2387 1453 
+L 986 1453 
+L 986 -621 
+L 518 -621 
+L 518 4525 
+L 2387 4525 
+z
+M 2355 1869 
+Q 3059 1869 3408 2147 
+Q 3757 2426 3757 2995 
+Q 3757 3558 3408 3833 
+Q 3059 4109 2355 4109 
+L 986 4109 
+L 986 1869 
+L 2355 1869 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-34" d="M 2035 -717 
+Q 1587 -717 1203 -521 
+Q 819 -326 588 54 
+Q 358 435 358 960 
+L 358 1504 
+Q 358 2029 588 2406 
+Q 819 2784 1203 2979 
+Q 1587 3174 2035 3174 
+Q 2490 3174 2874 2979 
+Q 3258 2784 3488 2406 
+Q 3718 2029 3718 1504 
+L 3718 960 
+Q 3718 435 3488 54 
+Q 3258 -326 2874 -521 
+Q 2490 -717 2035 -717 
+z
+M 2035 -294 
+Q 2368 -294 2646 -144 
+Q 2925 6 3091 297 
+Q 3258 589 3258 979 
+L 3258 1478 
+Q 3258 1869 3091 2157 
+Q 2925 2445 2646 2595 
+Q 2368 2746 2035 2746 
+Q 1702 2746 1427 2595 
+Q 1152 2445 989 2160 
+Q 826 1875 826 1478 
+L 826 979 
+Q 826 589 989 297 
+Q 1152 6 1427 -144 
+Q 1702 -294 2035 -294 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-38" d="M 666 461 
+Q 870 70 1187 -122 
+Q 1504 -314 1914 -314 
+Q 2330 -314 2595 -157 
+Q 2861 0 2861 288 
+Q 2861 557 2672 704 
+Q 2483 851 2106 966 
+L 1600 1114 
+Q 1101 1261 822 1507 
+Q 544 1754 544 2182 
+Q 544 2637 902 2905 
+Q 1261 3174 1811 3174 
+Q 2323 3174 2694 2953 
+Q 3066 2733 3290 2317 
+L 2931 2080 
+Q 2746 2406 2458 2588 
+Q 2170 2771 1805 2771 
+Q 1434 2771 1213 2611 
+Q 992 2451 992 2182 
+Q 992 1933 1161 1782 
+Q 1331 1632 1677 1523 
+L 2182 1376 
+Q 2707 1222 3008 979 
+Q 3309 736 3309 288 
+Q 3309 -192 2905 -454 
+Q 2502 -717 1907 -717 
+Q 1357 -717 941 -477 
+Q 525 -237 294 230 
+L 666 461 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-2e" d="M 858 3866 
+Q 717 3866 617 3962 
+Q 518 4058 518 4198 
+Q 518 4339 617 4435 
+Q 717 4531 858 4531 
+Q 998 4531 1094 4432 
+Q 1190 4333 1190 4198 
+Q 1190 4058 1094 3962 
+Q 998 3866 858 3866 
+z
+M 1088 -621 
+L 627 -621 
+L 627 3078 
+L 1088 3078 
+L 1088 -621 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-33" d="M 2221 3174 
+Q 2874 3174 3248 2755 
+Q 3622 2336 3622 1645 
+L 3622 -621 
+L 3162 -621 
+L 3162 1619 
+Q 3162 2150 2902 2448 
+Q 2643 2746 2125 2746 
+Q 1798 2746 1539 2598 
+Q 1280 2451 1133 2192 
+Q 986 1933 986 1600 
+L 986 -621 
+L 518 -621 
+L 518 3078 
+L 941 3078 
+L 979 2490 
+Q 1158 2810 1481 2992 
+Q 1805 3174 2221 3174 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-1b"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-34" transform="translate(67.59375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-38" transform="translate(130.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2e" transform="translate(187.296875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(214 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2e" transform="translate(254.796875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-34" transform="translate(280 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(343.796875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <!-- Language -->
+      <g style="fill: #1e3a5f" transform="translate(314.604141 258.361) scale(0.145 -0.145)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-17" d="M 986 4525 
+L 986 -205 
+L 3526 -205 
+L 3526 -621 
+L 518 -621 
+L 518 4525 
+L 986 4525 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-26" d="M 1946 3174 
+Q 2374 3174 2700 3004 
+Q 3027 2835 3209 2512 
+Q 3392 2189 3392 1747 
+L 3392 -621 
+L 2976 -621 
+L 2944 -109 
+Q 2784 -390 2486 -553 
+Q 2189 -717 1798 -717 
+L 1549 -717 
+Q 1197 -717 918 -569 
+Q 640 -422 483 -160 
+Q 326 102 326 429 
+Q 326 941 707 1248 
+Q 1088 1555 1766 1555 
+L 2931 1555 
+L 2931 1715 
+Q 2931 2195 2668 2470 
+Q 2406 2746 1914 2746 
+Q 1562 2746 1302 2592 
+Q 1043 2438 896 2163 
+L 480 2355 
+Q 672 2726 1062 2950 
+Q 1453 3174 1946 3174 
+z
+M 1862 -288 
+Q 2266 -288 2576 -61 
+Q 2886 166 2931 538 
+L 2931 1139 
+L 1798 1139 
+Q 1286 1139 1036 947 
+Q 787 755 787 429 
+Q 787 96 1014 -96 
+Q 1242 -288 1626 -288 
+L 1862 -288 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-2c" d="M 3232 3078 
+L 3654 3078 
+L 3654 -122 
+Q 3654 -653 3443 -1033 
+Q 3232 -1414 2861 -1609 
+Q 2490 -1805 2022 -1805 
+Q 1491 -1805 1081 -1625 
+Q 672 -1446 480 -1088 
+L 928 -890 
+Q 1056 -1139 1350 -1270 
+Q 1645 -1402 2022 -1402 
+Q 2579 -1402 2886 -1053 
+Q 3194 -704 3194 -90 
+L 3194 211 
+Q 2982 -96 2643 -259 
+Q 2304 -422 1901 -422 
+Q 1504 -422 1149 -227 
+Q 794 -32 576 329 
+Q 358 691 358 1171 
+L 358 1581 
+Q 358 2054 576 2419 
+Q 794 2784 1149 2979 
+Q 1504 3174 1901 3174 
+Q 2310 3174 2649 3004 
+Q 2989 2835 3200 2522 
+L 3232 3078 
+z
+M 2016 -6 
+Q 2349 -6 2617 141 
+Q 2886 288 3040 557 
+Q 3194 826 3194 1190 
+L 3194 1568 
+Q 3194 1926 3037 2198 
+Q 2880 2470 2611 2614 
+Q 2342 2758 2016 2758 
+Q 1683 2758 1411 2614 
+Q 1139 2470 982 2201 
+Q 826 1933 826 1568 
+L 826 1190 
+Q 826 826 982 557 
+Q 1139 288 1411 141 
+Q 1683 -6 2016 -6 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-3a" d="M 3066 3078 
+L 3526 3078 
+L 3526 -621 
+L 3104 -621 
+L 3072 -38 
+Q 2893 -352 2566 -534 
+Q 2240 -717 1824 -717 
+Q 1178 -717 800 -297 
+Q 422 122 422 813 
+L 422 3078 
+L 890 3078 
+L 890 838 
+Q 890 301 1149 3 
+Q 1408 -294 1920 -294 
+Q 2253 -294 2512 -147 
+Q 2771 0 2918 262 
+Q 3066 525 3066 858 
+L 3066 3078 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-17"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(58.296875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(117.890625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2c" transform="translate(181.1875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-3a" transform="translate(245.984375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(309.28125 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2c" transform="translate(368.875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(433.671875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <!-- Task -->
+      <g style="fill: #1e3a5f" transform="translate(446.443148 258.361) scale(0.145 -0.145)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-1f" d="M 198 4525 
+L 4269 4525 
+L 4269 4102 
+L 2464 4102 
+L 2464 -621 
+L 2003 -621 
+L 2003 4102 
+L 198 4102 
+L 198 4525 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-30" d="M 3526 -621 
+L 2970 -621 
+L 1485 1210 
+L 986 710 
+L 986 -621 
+L 518 -621 
+L 518 4525 
+L 986 4525 
+L 986 1318 
+L 2778 3078 
+L 3373 3078 
+L 1786 1498 
+L 3526 -621 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-1f"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(62.796875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-38" transform="translate(120.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-30" transform="translate(177.296875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <!-- Environment -->
+      <g style="fill: #1e3a5f" transform="translate(530.074187 258.361) scale(0.145 -0.145)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-10" d="M 986 1837 
+L 986 -205 
+L 3718 -205 
+L 3718 -621 
+L 518 -621 
+L 518 4525 
+L 3654 4525 
+L 3654 4109 
+L 986 4109 
+L 986 2253 
+L 3533 2253 
+L 3533 1837 
+L 986 1837 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-3b" d="M 1882 -186 
+L 3136 3078 
+L 3622 3078 
+L 2144 -621 
+L 1619 -621 
+L 134 3078 
+L 621 3078 
+L 1882 -186 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-37" d="M 1926 3174 
+Q 2208 3174 2419 3098 
+L 2310 2682 
+Q 2054 2746 1856 2746 
+Q 1600 2746 1401 2586 
+Q 1203 2426 1094 2157 
+Q 986 1888 986 1574 
+L 986 -621 
+L 518 -621 
+L 518 3078 
+L 947 3078 
+L 973 2496 
+Q 1120 2810 1363 2992 
+Q 1606 3174 1926 3174 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-32" d="M 4320 3174 
+Q 4691 3174 4976 2982 
+Q 5261 2790 5417 2444 
+Q 5574 2099 5574 1645 
+L 5574 -621 
+L 5114 -621 
+L 5114 1632 
+Q 5114 2157 4877 2454 
+Q 4640 2752 4218 2752 
+Q 3802 2752 3536 2432 
+Q 3270 2112 3270 1600 
+L 3270 -621 
+L 2816 -621 
+L 2816 1632 
+Q 2816 2157 2582 2454 
+Q 2349 2752 1920 2752 
+Q 1498 2752 1242 2435 
+Q 986 2118 986 1600 
+L 986 -621 
+L 518 -621 
+L 518 3078 
+L 941 3078 
+L 973 2534 
+Q 1139 2835 1408 3004 
+Q 1677 3174 2029 3174 
+Q 2419 3174 2707 2966 
+Q 2995 2758 3142 2387 
+Q 3302 2746 3612 2960 
+Q 3923 3174 4320 3174 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-10"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(63.296875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-3b" transform="translate(124.59375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2e" transform="translate(183.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-37" transform="translate(210.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-34" transform="translate(247.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(310.890625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-32" transform="translate(374.1875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(467.984375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(530.78125 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(593.078125 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <!-- Goal -->
+      <g style="fill: #1e3a5f" transform="translate(27.538594 67.3495) scale(0.15 -0.15)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-12" d="M 2490 -717 
+Q 1894 -717 1411 -454 
+Q 928 -192 643 304 
+Q 358 800 358 1472 
+L 358 2432 
+Q 358 3104 640 3600 
+Q 922 4096 1408 4358 
+Q 1894 4621 2490 4621 
+Q 3238 4621 3737 4233 
+Q 4237 3846 4454 3130 
+L 4006 2995 
+Q 3821 3597 3456 3894 
+Q 3091 4192 2490 4192 
+Q 2016 4192 1638 3984 
+Q 1261 3776 1043 3369 
+Q 826 2963 826 2381 
+L 826 1523 
+Q 826 941 1043 534 
+Q 1261 128 1638 -80 
+Q 2016 -288 2490 -288 
+Q 2976 -288 3334 -89 
+Q 3693 109 3881 457 
+Q 4070 806 4070 1248 
+L 4070 1613 
+L 2458 1613 
+L 2458 2029 
+L 4531 2029 
+L 4531 1306 
+Q 4531 672 4262 214 
+Q 3994 -243 3533 -480 
+Q 3072 -717 2490 -717 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-31" d="M 986 -621 
+L 518 -621 
+L 518 4525 
+L 986 4525 
+L 986 -621 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-12"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-34" transform="translate(75.90625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(138.703125 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-31" transform="translate(198.296875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <!-- Spatial -->
+      <g style="fill: #1e3a5f" transform="translate(10.08 117.9385) scale(0.15 -0.15)">
+       <defs>
+        <path id="NanumSquareNeoTTF-bRg-1e" d="M 640 781 
+Q 838 256 1270 -19 
+Q 1702 -294 2298 -294 
+Q 2899 -294 3270 -44 
+Q 3642 205 3642 646 
+Q 3642 1056 3379 1280 
+Q 3117 1504 2643 1638 
+L 1862 1869 
+Q 512 2259 512 3270 
+Q 512 3674 733 3981 
+Q 954 4288 1338 4454 
+Q 1722 4621 2195 4621 
+Q 2880 4621 3366 4281 
+Q 3853 3942 4058 3386 
+L 3654 3200 
+Q 3462 3674 3091 3936 
+Q 2720 4198 2195 4198 
+Q 1645 4198 1305 3948 
+Q 966 3699 966 3270 
+Q 966 2874 1232 2650 
+Q 1498 2426 1958 2291 
+L 2739 2061 
+Q 3354 1875 3728 1548 
+Q 4102 1222 4102 646 
+Q 4102 230 3865 -77 
+Q 3629 -384 3219 -550 
+Q 2810 -717 2298 -717 
+Q 1549 -717 1001 -371 
+Q 454 -26 230 602 
+L 640 781 
+z
+" transform="scale(0.015625)"/>
+        <path id="NanumSquareNeoTTF-bRg-35" d="M 2182 3174 
+Q 2579 3174 2931 2969 
+Q 3283 2765 3500 2381 
+Q 3718 1997 3718 1472 
+L 3718 966 
+Q 3718 442 3500 54 
+Q 3283 -333 2931 -534 
+Q 2579 -736 2182 -736 
+Q 1773 -736 1437 -563 
+Q 1101 -390 890 -64 
+L 890 -1709 
+L 422 -1709 
+L 422 3078 
+L 851 3078 
+L 883 2490 
+Q 1094 2816 1433 2995 
+Q 1773 3174 2182 3174 
+z
+M 3258 1453 
+Q 3258 1856 3101 2150 
+Q 2944 2445 2675 2595 
+Q 2406 2746 2067 2746 
+Q 1734 2746 1468 2592 
+Q 1203 2438 1046 2147 
+Q 890 1856 890 1453 
+L 890 979 
+Q 890 576 1043 285 
+Q 1197 -6 1465 -160 
+Q 1734 -314 2067 -314 
+Q 2406 -314 2675 -160 
+Q 2944 -6 3101 285 
+Q 3258 576 3258 979 
+L 3258 1453 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-1e"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-35" transform="translate(68.703125 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(130 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(188.59375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2e" transform="translate(229.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(255.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-31" transform="translate(314.6875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <!-- Long -->
+      <g style="fill: #1e3a5f" transform="translate(23.58 168.5275) scale(0.15 -0.15)">
+       <use xlink:href="#NanumSquareNeoTTF-bRg-17"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-34" transform="translate(56.296875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-33" transform="translate(120.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2c" transform="translate(183.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9"/>
+     <g id="text_9">
+      <!-- Object -->
+      <g style="fill: #1e3a5f" transform="translate(10.994063 219.1165) scale(0.15 -0.15)">
+       <use xlink:href="#NanumSquareNeoTTF-bRg-1a"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-27" transform="translate(78.09375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2f" transform="translate(139.390625 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(168.796875 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-28" transform="translate(231.59375 0)"/>
+       <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(291.296875 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_10">
+    <path d="M 181.524125 238.036 
+L 181.524125 35.68 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 294.240125 238.036 
+L 294.240125 35.68 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 406.956125 238.036 
+L 406.956125 35.68 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 519.672125 238.036 
+L 519.672125 35.68 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 68.808125 86.269 
+L 632.388125 86.269 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 68.808125 136.858 
+L 632.388125 136.858 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 68.808125 187.447 
+L 632.388125 187.447 
+" clip-path="url(#p42e20ca165)" style="fill: none; stroke: #ffffff; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <!-- 97 -->
+    <g style="fill: #ffffff" transform="translate(114.671125 65.7345) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-b" d="M 2182 4621 
+Q 2694 4621 3097 4409 
+Q 3501 4198 3734 3801 
+Q 3968 3405 3968 2861 
+L 3968 1574 
+Q 3968 787 3728 272 
+Q 3488 -243 3097 -480 
+Q 2707 -717 2234 -717 
+Q 1011 -717 486 397 
+L 877 608 
+Q 1101 147 1411 -77 
+Q 1722 -301 2221 -301 
+Q 2816 -301 3174 176 
+Q 3533 653 3526 1594 
+L 3526 1888 
+Q 3315 1542 2937 1353 
+Q 2560 1165 2131 1165 
+Q 1658 1165 1261 1376 
+Q 864 1587 627 1977 
+Q 390 2368 390 2893 
+Q 390 3418 630 3808 
+Q 870 4198 1276 4409 
+Q 1683 4621 2182 4621 
+z
+M 2182 1574 
+Q 2547 1574 2851 1728 
+Q 3155 1882 3334 2179 
+Q 3514 2477 3514 2886 
+Q 3514 3296 3334 3597 
+Q 3155 3898 2851 4051 
+Q 2547 4205 2182 4205 
+Q 1818 4205 1514 4051 
+Q 1210 3898 1030 3597 
+Q 851 3296 851 2886 
+Q 851 2477 1030 2179 
+Q 1210 1882 1514 1728 
+Q 1818 1574 2182 1574 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-9" d="M 294 4525 
+L 3776 4525 
+L 3776 4102 
+L 1178 -717 
+L 653 -717 
+L 3258 4102 
+L 294 4102 
+L 294 4525 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9" transform="translate(68.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 38 -->
+    <g style="fill: #102f50" transform="translate(226.642125 65.7345) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-5" d="M 781 678 
+Q 941 243 1283 -25 
+Q 1626 -294 2189 -294 
+Q 2790 -294 3145 -9 
+Q 3501 275 3501 742 
+Q 3501 1222 3136 1526 
+Q 2771 1830 2093 1830 
+L 1466 1830 
+L 1466 2240 
+L 2093 2240 
+Q 2707 2240 3040 2518 
+Q 3373 2797 3373 3251 
+Q 3373 3693 3049 3945 
+Q 2726 4198 2182 4198 
+Q 1299 4198 928 3290 
+L 512 3443 
+Q 698 3949 1117 4285 
+Q 1536 4621 2182 4621 
+Q 2662 4621 3036 4454 
+Q 3411 4288 3622 3981 
+Q 3834 3674 3834 3270 
+Q 3834 2810 3587 2486 
+Q 3341 2163 2944 2042 
+Q 3398 1907 3676 1561 
+Q 3955 1216 3955 730 
+Q 3955 307 3734 -22 
+Q 3514 -352 3110 -534 
+Q 2707 -717 2189 -717 
+Q 1472 -717 1008 -361 
+Q 544 -6 358 538 
+L 781 678 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-a" d="M 2291 -717 
+Q 1754 -717 1334 -528 
+Q 915 -339 684 -3 
+Q 454 333 454 762 
+Q 454 1184 726 1529 
+Q 998 1875 1466 2054 
+Q 1043 2221 828 2534 
+Q 614 2848 614 3258 
+Q 614 3667 825 3974 
+Q 1037 4282 1417 4451 
+Q 1798 4621 2291 4621 
+Q 2784 4621 3165 4451 
+Q 3546 4282 3757 3974 
+Q 3968 3667 3968 3258 
+Q 3968 2848 3753 2534 
+Q 3539 2221 3117 2054 
+Q 3584 1875 3856 1529 
+Q 4128 1184 4128 762 
+Q 4128 333 3897 -3 
+Q 3667 -339 3251 -528 
+Q 2835 -717 2291 -717 
+z
+M 2291 2246 
+Q 2861 2246 3187 2515 
+Q 3514 2784 3514 3219 
+Q 3514 3661 3187 3929 
+Q 2861 4198 2291 4198 
+Q 1722 4198 1398 3929 
+Q 1075 3661 1075 3219 
+Q 1075 2784 1401 2515 
+Q 1728 2246 2291 2246 
+z
+M 2291 -294 
+Q 2931 -294 3299 0 
+Q 3667 294 3667 774 
+Q 3667 1075 3497 1318 
+Q 3328 1562 3014 1699 
+Q 2701 1837 2291 1837 
+Q 1882 1837 1568 1699 
+Q 1254 1562 1084 1318 
+Q 915 1075 915 774 
+Q 915 294 1283 0 
+Q 1651 -294 2291 -294 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-5"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-a" transform="translate(68.90625 0)"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!-- 97 -->
+    <g style="fill: #ffffff" transform="translate(340.103125 65.7345) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9" transform="translate(68.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <!-- 0 -->
+    <g style="fill: #102f50" transform="translate(457.610375 65.7345) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-2" d="M 2285 -717 
+Q 1766 -717 1350 -467 
+Q 934 -218 694 268 
+Q 454 755 454 1440 
+L 454 2464 
+Q 454 3142 694 3632 
+Q 934 4122 1350 4371 
+Q 1766 4621 2285 4621 
+Q 2797 4621 3213 4371 
+Q 3629 4122 3869 3632 
+Q 4109 3142 4109 2464 
+L 4109 1440 
+Q 4109 755 3869 268 
+Q 3629 -218 3213 -467 
+Q 2797 -717 2285 -717 
+z
+M 2285 -301 
+Q 2669 -301 2979 -105 
+Q 3290 90 3469 490 
+Q 3648 890 3648 1472 
+L 3648 2432 
+Q 3648 3014 3469 3411 
+Q 3290 3808 2979 4006 
+Q 2669 4205 2285 4205 
+Q 1901 4205 1590 4006 
+Q 1280 3808 1101 3411 
+Q 922 3014 922 2432 
+L 922 1472 
+Q 922 890 1101 490 
+Q 1280 90 1590 -105 
+Q 1901 -301 2285 -301 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <!-- 46 -->
+    <g style="fill: #102f50" transform="translate(564.775125 65.7345) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-6" d="M 3450 877 
+L 4320 877 
+L 4320 454 
+L 3450 454 
+L 3450 -717 
+L 2989 -717 
+L 2989 454 
+L 326 454 
+L 326 845 
+L 2822 4525 
+L 3450 4525 
+L 3450 877 
+z
+M 2989 4013 
+L 883 877 
+L 2989 877 
+L 2989 4013 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-8" d="M 2291 2746 
+Q 2765 2746 3165 2538 
+Q 3565 2330 3798 1936 
+Q 4032 1542 4032 1018 
+Q 4032 493 3795 99 
+Q 3558 -294 3148 -505 
+Q 2739 -717 2240 -717 
+Q 1728 -717 1325 -505 
+Q 922 -294 688 102 
+Q 454 499 454 1043 
+L 454 2330 
+Q 454 3117 694 3632 
+Q 934 4147 1328 4384 
+Q 1722 4621 2195 4621 
+Q 3411 4621 3942 3507 
+L 3546 3302 
+Q 3322 3757 3011 3981 
+Q 2701 4205 2208 4205 
+Q 1613 4205 1251 3728 
+Q 890 3251 896 2310 
+L 896 2016 
+Q 1107 2362 1481 2554 
+Q 1856 2746 2291 2746 
+z
+M 2240 -301 
+Q 2605 -301 2909 -147 
+Q 3213 6 3392 307 
+Q 3571 608 3571 1018 
+Q 3571 1427 3392 1724 
+Q 3213 2022 2909 2176 
+Q 2605 2330 2240 2330 
+Q 1875 2330 1571 2176 
+Q 1267 2022 1091 1724 
+Q 915 1427 915 1018 
+Q 915 608 1091 307 
+Q 1267 6 1571 -147 
+Q 1875 -301 2240 -301 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-6"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8" transform="translate(71.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 97 -->
+    <g style="fill: #ffffff" transform="translate(114.671125 116.3235) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9" transform="translate(68.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_16">
+    <!-- 20 -->
+    <g style="fill: #102f50" transform="translate(226.794625 116.3235) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-4" d="M 416 -621 
+L 416 -262 
+L 2330 1638 
+Q 2822 2131 3040 2496 
+Q 3258 2861 3258 3251 
+Q 3258 3686 2954 3942 
+Q 2650 4198 2118 4198 
+Q 1222 4198 877 3085 
+L 435 3194 
+Q 608 3808 1033 4214 
+Q 1459 4621 2118 4621 
+Q 2592 4621 2953 4454 
+Q 3315 4288 3513 3977 
+Q 3712 3667 3712 3258 
+Q 3712 2765 3456 2333 
+Q 3200 1901 2669 1370 
+L 1094 -198 
+L 3853 -198 
+L 3853 -621 
+L 416 -621 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-4"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2" transform="translate(67.296875 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 97 -->
+    <g style="fill: #ffffff" transform="translate(340.103125 116.3235) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9" transform="translate(68.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- 1 -->
+    <g style="fill: #102f50" transform="translate(459.650375 116.3235) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-3" d="M 2221 -621 
+L 1754 -621 
+L 1754 3923 
+L 467 2880 
+L 198 3219 
+L 1811 4525 
+L 2221 4525 
+L 2221 -621 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-3"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 46 -->
+    <g style="fill: #102f50" transform="translate(564.775125 116.3235) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-6"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8" transform="translate(71.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 92 -->
+    <g style="fill: #ffffff" transform="translate(114.254875 166.9125) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-4" transform="translate(69.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 8 -->
+    <g style="fill: #102f50" transform="translate(232.154625 166.9125) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-a"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- 93 -->
+    <g style="fill: #ffffff" transform="translate(339.558125 166.9125) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-5" transform="translate(69.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- 1 -->
+    <g style="fill: #102f50" transform="translate(459.650375 166.9125) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-3"/>
+    </g>
+   </g>
+   <g id="text_24">
+    <!-- 46 -->
+    <g style="fill: #102f50" transform="translate(564.775125 166.9125) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-6"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8" transform="translate(71.59375 0)"/>
+    </g>
+   </g>
+   <g id="text_25">
+    <!-- 98 -->
+    <g style="fill: #ffffff" transform="translate(113.911125 217.5015) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-a" transform="translate(69.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- 17 -->
+    <g style="fill: #102f50" transform="translate(229.170875 217.5015) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-3"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9" transform="translate(45.796875 0)"/>
+    </g>
+   </g>
+   <g id="text_27">
+    <!-- 96 -->
+    <g style="fill: #ffffff" transform="translate(339.543125 217.5015) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-b"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8" transform="translate(69.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <!-- 1 -->
+    <g style="fill: #102f50" transform="translate(459.650375 217.5015) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-3"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <!-- 73 -->
+    <g style="fill: #ffffff" transform="translate(565.470125 217.5015) scale(0.16 -0.16)">
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-5" transform="translate(63.09375 0)"/>
+    </g>
+   </g>
+   <g id="text_30">
+    <!-- LIBERO-PRO    /    π₀.₅ success rate (%) -->
+    <g style="fill: #1e3a5f" transform="translate(68.808125 23.68) scale(0.16 -0.16)">
+     <defs>
+      <path id="NanumSquareNeoTTF-bRg-14" d="M 986 -621 
+L 518 -621 
+L 518 4525 
+L 986 4525 
+L 986 -621 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-d" d="M 3386 2048 
+Q 3904 1894 4141 1564 
+Q 4378 1235 4378 787 
+Q 4378 154 3952 -233 
+Q 3526 -621 2675 -621 
+L 518 -621 
+L 518 4525 
+L 2426 4525 
+Q 3277 4525 3702 4147 
+Q 4128 3770 4128 3155 
+Q 4128 2790 3949 2499 
+Q 3770 2208 3386 2048 
+z
+M 986 4109 
+L 986 2195 
+L 2419 2195 
+Q 3053 2195 3363 2454 
+Q 3674 2714 3674 3155 
+Q 3674 3597 3363 3853 
+Q 3053 4109 2419 4109 
+L 986 4109 
+z
+M 2669 -205 
+Q 3302 -205 3612 64 
+Q 3923 333 3923 794 
+Q 3923 1248 3609 1520 
+Q 3296 1792 2669 1792 
+L 986 1792 
+L 986 -205 
+L 2669 -205 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-1d" d="M 4333 -621 
+L 3808 -621 
+L 2586 1581 
+Q 2522 1574 2394 1574 
+L 986 1574 
+L 986 -621 
+L 518 -621 
+L 518 4525 
+L 2394 4525 
+Q 3296 4525 3760 4137 
+Q 4224 3750 4224 3053 
+Q 4224 2483 3926 2121 
+Q 3629 1760 3040 1638 
+L 4333 -621 
+z
+M 2349 1997 
+Q 3059 1997 3408 2256 
+Q 3757 2515 3757 3053 
+Q 3757 4109 2349 4109 
+L 986 4109 
+L 986 1997 
+L 2349 1997 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-a7" d="M 474 1741 
+L 474 2163 
+L 2470 2163 
+L 2470 1741 
+L 474 1741 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-1" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-8a" d="M 563 -1517 
+L 83 -1517 
+L 2323 5165 
+L 2803 5165 
+L 563 -1517 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-354" d="M 231 3500 
+L 3584 3500 
+L 3584 2925 
+L 3144 2925 
+L 3144 775 
+Q 3144 550 3220 451 
+Q 3297 353 3469 353 
+Q 3516 353 3584 361 
+Q 3653 369 3675 372 
+L 3675 -44 
+Q 3566 -84 3450 -103 
+Q 3334 -122 3219 -122 
+Q 2844 -122 2700 83 
+Q 2556 288 2556 838 
+L 2556 2925 
+L 1266 2925 
+L 1266 0 
+L 678 0 
+L 678 2925 
+L 231 2925 
+L 231 3500 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-2f7" d="M 1376 -1581 
+Q 890 -1581 592 -1254 
+Q 294 -928 294 -403 
+L 294 205 
+Q 294 723 595 1052 
+Q 896 1382 1376 1382 
+Q 1856 1382 2157 1052 
+Q 2458 723 2458 205 
+L 2458 -403 
+Q 2458 -928 2160 -1254 
+Q 1862 -1581 1376 -1581 
+z
+M 1376 -1216 
+Q 1696 -1216 1881 -992 
+Q 2067 -768 2067 -378 
+L 2067 186 
+Q 2067 563 1881 787 
+Q 1696 1011 1376 1011 
+Q 1062 1011 876 787 
+Q 691 563 691 186 
+L 691 -378 
+Q 691 -768 873 -992 
+Q 1056 -1216 1376 -1216 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-78" d="M 755 -717 
+Q 608 -717 505 -611 
+Q 403 -506 403 -358 
+Q 403 -211 505 -108 
+Q 608 -6 755 -6 
+Q 902 -6 1008 -108 
+Q 1114 -211 1114 -358 
+Q 1114 -506 1008 -611 
+Q 902 -717 755 -717 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-2fc" d="M 1312 333 
+Q 1754 333 2029 64 
+Q 2304 -205 2304 -627 
+Q 2304 -1056 2009 -1325 
+Q 1715 -1594 1254 -1594 
+Q 890 -1594 621 -1440 
+Q 352 -1286 230 -1018 
+L 582 -838 
+Q 762 -1235 1242 -1235 
+Q 1549 -1235 1728 -1068 
+Q 1907 -902 1907 -621 
+Q 1907 -352 1734 -185 
+Q 1562 -19 1274 -19 
+Q 819 -19 678 -442 
+L 314 -442 
+L 518 1318 
+L 2195 1318 
+L 2195 960 
+L 858 960 
+L 755 141 
+Q 979 333 1312 333 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-8c" d="M 602 1952 
+Q 602 3872 1978 5357 
+L 2291 5075 
+Q 1050 3686 1050 1952 
+Q 1050 218 2291 -1171 
+L 1978 -1453 
+Q 602 32 602 1952 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-9f" d="M 1446 1837 
+Q 1139 1837 889 1974 
+Q 640 2112 496 2374 
+Q 352 2637 352 2995 
+L 352 3469 
+Q 352 3821 496 4083 
+Q 640 4346 889 4483 
+Q 1139 4621 1446 4621 
+Q 1754 4621 2000 4483 
+Q 2246 4346 2393 4083 
+Q 2541 3821 2541 3469 
+L 2541 2995 
+Q 2541 2637 2397 2374 
+Q 2253 2112 2003 1974 
+Q 1754 1837 1446 1837 
+z
+M 1587 -621 
+L 1062 -621 
+L 4595 4525 
+L 5126 4525 
+L 1587 -621 
+z
+M 1446 2234 
+Q 1741 2234 1929 2435 
+Q 2118 2637 2118 3014 
+L 2118 3450 
+Q 2118 3814 1929 4019 
+Q 1741 4224 1446 4224 
+Q 1152 4224 966 4019 
+Q 781 3814 781 3450 
+L 781 3014 
+Q 781 2643 966 2438 
+Q 1152 2234 1446 2234 
+z
+M 4691 -717 
+Q 4384 -717 4134 -579 
+Q 3885 -442 3741 -179 
+Q 3597 83 3597 442 
+L 3597 915 
+Q 3597 1267 3741 1529 
+Q 3885 1792 4134 1929 
+Q 4384 2067 4691 2067 
+Q 4998 2067 5244 1929 
+Q 5491 1792 5638 1529 
+Q 5786 1267 5786 915 
+L 5786 442 
+Q 5786 83 5642 -179 
+Q 5498 -442 5248 -579 
+Q 4998 -717 4691 -717 
+z
+M 4691 -320 
+Q 4986 -320 5174 -118 
+Q 5363 83 5363 461 
+L 5363 896 
+Q 5363 1261 5174 1465 
+Q 4986 1670 4691 1670 
+Q 4397 1670 4211 1465 
+Q 4026 1261 4026 896 
+L 4026 461 
+Q 4026 83 4211 -118 
+Q 4397 -320 4691 -320 
+z
+" transform="scale(0.015625)"/>
+      <path id="NanumSquareNeoTTF-bRg-8d" d="M 1856 1952 
+Q 1856 32 480 -1453 
+L 166 -1171 
+Q 1408 218 1408 1952 
+Q 1408 3686 166 5075 
+L 480 5357 
+Q 1856 3872 1856 1952 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-17"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-14" transform="translate(58.296875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-d" transform="translate(81.796875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-10" transform="translate(155.390625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1d" transform="translate(218.6875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1a" transform="translate(289.484375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-a7" transform="translate(367.578125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1b" transform="translate(413.578125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1d" transform="translate(483.171875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1a" transform="translate(553.96875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(632.0625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(656.359375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(680.65625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(704.953125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8a" transform="translate(729.25 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(774.34375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(798.640625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(822.9375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(847.234375 0)"/>
+     <use xlink:href="#DejaVuSans-354" transform="translate(871.53125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2f7" transform="translate(931.734375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-78" transform="translate(974.828125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2fc" transform="translate(998.53125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(1038.125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-38" transform="translate(1062.421875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-3a" transform="translate(1119.328125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-28" transform="translate(1182.625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-28" transform="translate(1243.328125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(1304.03125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-38" transform="translate(1365.828125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-38" transform="translate(1422.734375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(1479.640625 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-37" transform="translate(1503.9375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-26" transform="translate(1541.9375 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-39" transform="translate(1600.53125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-2a" transform="translate(1640.328125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-1" transform="translate(1703.125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8c" transform="translate(1727.421875 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-9f" transform="translate(1765.828125 0)"/>
+     <use xlink:href="#NanumSquareNeoTTF-bRg-8d" transform="translate(1861.734375 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p42e20ca165">
+   <rect x="68.808125" y="35.68" width="563.58" height="202.356"/>
+  </clipPath>
+ </defs>
+</svg>
