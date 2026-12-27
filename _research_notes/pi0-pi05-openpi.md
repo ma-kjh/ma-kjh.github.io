@@ -163,6 +163,8 @@ For LIBERO, this prompt takes 44 to 61 tokens, compared with 6 to 21 for the ins
 
 ## Training in the papers
 
+This section is a summary. [How $$\pi_0$$ and $$\pi_{0.5}$$ Are Trained](/notes/pi0-pi05-training/) describes the data, losses, and batches of each stage, and what reinforcement learning adds after fine-tuning. The two papers use "post-training" differently: in $$\pi_0$$ it is fine-tuning on one task, in $$\pi_{0.5}$$ a second general stage that adds the action expert.
+
 ### $$\boldsymbol{\pi_0}$$ {#pi0-training}
 
 The paper reports about 10,000 hours of robot data from 7 robot configurations and 68 tasks. Open datasets (OXE, Bridge v2, DROID) make up 9.1% of the training mixture. A task-robot combination with $$n$$ samples is weighted by $$n^{0.43}$$, so large ones do not dominate. After this pre-training, the model is fine-tuned on data for the target task.
@@ -254,7 +256,7 @@ def step(carry):
 
 <figure style="margin: 24px 0;" id="figure-6">
   <img src="{{ '/assets/images/research-notes/pi0-pi05-steps.webp' | relative_url }}" alt="Integration error, error to the demonstration, and latency against the number of Euler steps.">
-  <figcaption><small><strong>Figure 6.</strong> Effect of the number of Euler steps on the LIBERO checkpoints. (a) Difference from a 100-step solution with the same noise. (b) Difference from the demonstration. Both use the first 10 actions in normalized units; lines are medians and bands are interquartile ranges over 64 training observations. The dashed line marks the default of 10 steps. (c) Median time of one <code>sample_actions</code> call with batch size 1 on an RTX PRO 6000.</small></figcaption>
+  <figcaption><small><strong>Figure 6.</strong> Effect of the number of Euler steps on the LIBERO checkpoints. (a) Difference from a 100-step solution with the same noise. (b) Difference from the demonstration. Both use the first 10 actions in normalized units; lines are medians and bands are interquartile ranges over 64 training observations. The dashed line marks the default of 10 steps. (c) Median time of one <code>sample_actions</code> call with batch size 1 on a single GPU.</small></figcaption>
 </figure>
 
 - **Cost.** Each Euler step takes about 1.8 to 1.9 ms. The part that runs once takes about 30 ms. Ten steps take 47 ms for $$\pi_0$$ and 50 ms for $$\pi_{0.5}$$. The $$\pi_0$$ paper reports 73 ms on an RTX 4090 with three cameras.
