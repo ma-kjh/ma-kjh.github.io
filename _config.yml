@@ -43,3 +43,7 @@ collections:
   research_notes:
     output: true
     permalink: /notes/:name/
+  # Korean versions; matched to the English note by translation_of
+  research_notes_ko:
+    output: true
+    permalink: /notes/ko/:name/
