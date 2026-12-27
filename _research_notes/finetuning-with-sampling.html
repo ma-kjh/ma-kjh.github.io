@@ -9,7 +9,7 @@ date: 2026-12-27
 kind: "Paper Review"
 topic: "VLA"
 math: true
-summary: "An interactive reading of projection sampling, from Qwen’s 3,584-dimensional embeddings to the SFT gradient, with a proposed test for LIBERO."
+summary: "An interactive reading of projection sampling, from Qwen’s 3,584-dimensional embeddings to the SFT gradient."
 tags: ["VLA", "Post-training", "Sampling", "MCMC"]
 permalink: /notes/vla/finetuning-with-sampling/
 ---
@@ -17,7 +17,7 @@ permalink: /notes/vla/finetuning-with-sampling/
 <div id="fts">
 <p>What is $12+9$? One student makes twenty first, writing $12+8+1$. Another rounds nine up, writing $12+10-1$. Both get 21. At the first fork, after <strong>12 +</strong>, the two solutions ask the same hidden vector to predict different tokens. Which one should a teacher put in the training set?</p>
 <p>In <a href="https://arxiv.org/abs/2610.02140">Finetuning with Sampling: SFT Learns Better Than You Think</a>, Aayush Karan, Sitan Chen and Yilun Du use the student itself to rewrite expert solutions <em>before</em> supervised fine-tuning (SFT). The expert helps generate candidates. The student then scores each candidate with the expert removed from the prompt.</p>
-<div class="map"><a href="#rewrite">01 Rewrite</a><a href="#projection">02 Projection</a><a href="#tensors">03 Tensors</a><a href="#loss">04 Gradients</a><a href="#evidence">05 Evidence</a><a href="#robot">06 LIBERO</a></div>
+<div class="map"><a href="#rewrite">01 Rewrite</a><a href="#projection">02 Projection</a><a href="#tensors">03 Tensors</a><a href="#loss">04 Gradients</a><a href="#evidence">05 Evidence</a></div>
 <h2 id="rewrite">01 &nbsp; How can a wrong rewrite win?</h2>
 <p>Try <b>Wrong answer</b> below. Each tile is one symbol in a toy vocabulary. The numbers are constructed conditional probabilities, so we can check every decision by hand. The scoring rule is the one in the released chemistry sampler.</p>
 <figure>
@@ -199,16 +199,6 @@ print(lp.shape, W.grad.shape)  # [2,6], [17,8]</code></pre></details>
 <div class="eq">$$M\sum_{k=1}^{N}\frac{kb+1}{2}=\frac{MbN(N+1)}4+\frac{MN}2.$$</div>
 <p>This refines the leading-order estimate in Eq. 9. The chemistry defaults give 32 tokens per block, the math defaults 58. Both use temperature 0.6. Repetition penalties are 1.05 and 1.1 respectively. These are script defaults. The paper does not establish which command produced every table entry.</p>
 <details lang="ko"><summary>한국어 해설 · 어떤 대조군이 중요한가?</summary><p>Qwen이 배울 데이터를 Olmo로 가공하면 원본 SFT보다 성능이 낮았습니다. 같은 Qwen으로 가공할 때의 이득과 방향이 반대입니다. 학습할 모델과 데이터의 궁합을 보려면 두 데이터셋의 정답률과 길이까지 맞춰 비교해야 합니다. 비용 그림에서는 두 스크립트가 블록 개수와 길이를 서로 뒤바꿔 쓴다는 점도 확인할 수 있습니다.</p></details>
-<h2 id="robot">06 &nbsp; What would carry over to LIBERO?</h2>
-<p><b>Research proposal.</b> The paper evaluates language models. In the <a href="/notes/pi05-libero-sft/">π₀.₅ LIBERO setup</a>, an action changes the next observation. Replacing a grasp while keeping the old camera frames can yield a demonstration that no robot could have executed.</p>
-<p>For an action chunk $a\in\mathbb R^{H\times D}$, <a href="https://github.com/Physical-Intelligence/openpi/blob/215abfb217dbac7d5f1273282331b9b1866c0479/src/openpi/models/pi0.py#L189-L214">OpenPI’s flow loss</a> draws noise $\epsilon$ of the same shape and forms $x_t=(1-t)a+t\epsilon$. The velocity target is $\epsilon-a$. A possible <em>proxy</em> for familiarity is the negative mean squared error of a frozen base velocity field:</p>
-<div class="eq">$$s(a,o)=-\mathbb E_{t,\epsilon}\frac{\|v_b(x_t,t,o)-(\epsilon-a)\|_F^2}{HD}.$$</div>
-<p>The implementation averages the last dimension first, leaving one loss per time step. The extra average over $H$ above produces a scalar. Restrict reductions to valid steps and relevant action dimensions. This score has no established equivalence to an action log density. It may favor low-motion chunks.</p>
-<ol><li><b>Generate a valid comparison.</b> Save the simulator state at a cut. Restore it for each candidate and roll out the alternative continuation in closed loop, saving fresh observations. Require the same instructed object and goal, then check task success.</li>
-<li><b>Separate quality from familiarity.</b> From the same successful pool compare random selection, highest proxy score and a score from a different frozen policy. Include original demonstrations as a reference. Pair the same noise and time draws across candidates to reduce Monte Carlo variation.</li>
-<li><b>Try to disprove the hypothesis.</b> Match task, rollout budget, length, displacement and SFT updates. Compare success on held-out layouts and report coverage of successful strategies. If the matched scorer loses its advantage after motion matching, the evidence for learner alignment weakens.</li></ol>
-<p>The first question to answer is whether the proxy can distinguish two successful ways of doing the same task after controlling for motion. That can be checked on a fixed pool before paying for a full fine-tuning run.</p>
-<details lang="ko"><summary>한국어 해설 · 로봇에서 가장 먼저 검증할 것</summary><p>같은 상태에서 출발해 같은 물체를 옮기는 성공 궤적들을 모읍니다. 이동 거리와 길이를 맞춘 뒤에도 학습할 모델의 flow 오차가 유용한 선택 기준인지 확인합니다. 행동을 바꾸면 다음 관측도 달라지므로 시뮬레이터를 복원하고 다시 실행해야 합니다. 이 부분은 후속 실험 제안이며 논문의 실험 결과에 포함되지 않습니다.</p></details>
 <h2>Source guide</h2>
 <ul class="sources">
 <li><a href="https://arxiv.org/pdf/2610.02140">Karan, Chen &amp; Du (2026)</a> · §§4–5, Algorithm 1, Tables 1–2 and Appendices B–C. <a href="https://arxiv.org/html/2610.02140v1">HTML edition</a>.</li>
