@@ -53,21 +53,65 @@ SFT needs the right action for every observation. PPO does not: it samples a chu
 
 ## Why PPO needs a probability
 
-"More likely" requires a number for how likely the chunk was. PPO compares the probability of the *same* chunk under the new and the old weights:
+This section follows **one of the 70 numbers** of a chunk.
+
+### The question that PPO asks
+
+After an update, PPO asks: is the *same* chunk now more likely or less likely than before? The answer is the ratio
 
 $$
-\rho = \frac{\pi_{\theta}(a_t \mid o_t)}{\pi_{\theta_{\text{old}}}(a_t \mid o_t)} = \exp\big(\log \pi_{\theta} - \log \pi_{\theta_{\text{old}}}\big).
+\rho = \frac{\pi_{\theta}(a_t \mid o_t)}{\pi_{\theta_{\text{old}}}(a_t \mid o_t)}.
 $$
 
-A ratio of $$\rho = 1.1$$ means that the update made the chunk 10% more likely. PPO raises $$\rho$$ where the advantage is positive, lowers it where the advantage is negative, and stops at 0.8 and 1.2.
+$$\rho = 1.1$$ means 10% more likely, $$\rho = 0.9$$ means 10% less likely. To compute $$\rho$$, both probabilities must be known as numbers.
 
-$$\pi_{0.5}$$ outputs actions, not probabilities. It starts from random noise and removes it in 5 deterministic steps. RLinf therefore makes **one of the 5 steps random**: at that step it adds Gaussian noise of known size. The probability of a Gaussian sample has a closed form, so $$\log \pi$$ becomes computable. This is the only part of PPO that is special to flow policies.
+### The model does not output a probability
+
+<figure style="margin: 24px 0;" id="figure-1">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-output.webp' | relative_url }}" alt="A language model outputs a probability for each word. The action model takes a start noise and outputs only the value 0.358.">
+  <figcaption><small><strong>Figure 1.</strong> A language model gives a probability for every word (the percentages are invented). The action model gives a value and no probability.</small></figcaption>
+</figure>
+
+$$\pi_{0.5}$$ starts from random noise and removes it in 5 steps. Each step is a fixed calculation: the same start noise always gives the same action. The result here is 0.358. A probability of 0.358 exists, because the start noise is random, but computing it through all 5 steps is hard.
+
+### The solution: add a known noise in one step
+
+<figure style="margin: 24px 0;" id="figure-2">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-onestep.webp' | relative_url }}" alt="Five denoise steps from 0.800 to 0.320. In the random step the model computes the mean 0.455, a noise of minus 0.6 times 0.274 is added, and the next value is 0.291.">
+  <figcaption><small><strong>Figure 2.</strong> The values on the way from noise to action. Four steps are fixed. In the red step the model gives only the mean, and the code adds noise.</small></figcaption>
+</figure>
+
+RLinf makes one of the 5 steps random. In this step the model computes 0.455, and the code adds a Gaussian noise with standard deviation 0.274. The draw was $$-0.6$$, so the next value is $$0.455 - 0.6 \times 0.274 = 0.291$$.
+
+The value 0.291 is therefore a sample from a Gaussian with **known** mean and **known** standard deviation. Its probability density follows from the formula:
+
+$$
+p(0.291) = \frac{1}{0.274\sqrt{2\pi}}\,\exp\Big(-\frac{(0.291-0.455)^2}{2 \times 0.274^2}\Big) = 1.217.
+$$
+
+The noise was added by the code, so the code knows its probability. The other four steps are fixed and add nothing. The noise has a second use: it makes the robot try slightly different actions.
+
+### The update moves the mean
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-move.webp' | relative_url }}" alt="The stored value 0.291 with the old and the new curve. After a good result the mean moves closer and the ratio is 1.106. After a bad result it moves away and the ratio is 0.869.">
+  <figcaption><small><strong>Figure 3.</strong> The stored value stays at 0.291. The dashed curve is the old model. The new means 0.400 and 0.510 are chosen for illustration.</small></figcaption>
+</figure>
+
+An update changes the weights, and so the mean that the model computes. The stored 0.291 does not change.
+
+- **Good result** ($$A > 0$$): the mean moves towards 0.291. The density rises from 1.217 to 1.345, and $$\rho = 1.106$$.
+- **Bad result** ($$A < 0$$): the mean moves away from 0.291. The density falls to 1.057, and $$\rho = 0.869$$.
+
+This is what "make the chunk more likely" means in numbers. The push ends when $$\rho$$ has passed 1.2 for a good chunk or 0.8 for a bad one. Step 5 shows how the loss does this.
+
+A real chunk has 70 such numbers. Their log densities are added, so $$\rho = \exp(\log \pi_\theta - \log \pi_{\theta_{\text{old}}})$$. The random step is the only part of PPO that is special to flow policies. Everything after $$\rho$$ is ordinary PPO.
 
 ## One iteration
 
-<figure style="margin: 24px 0;" id="figure-1">
+<figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-loop.webp' | relative_url }}" alt="Loop of one PPO iteration: rollout, mask and advantage, shuffled batches, replay of the stored denoise step, loss, optimizer step, and weight sync, with the tensor shapes.">
-  <figcaption><small><strong>Figure 1.</strong> One iteration with the LIBERO-Long config. The chunk and what is needed to score it again are stored during the rollout. The update never samples an action.</small></figcaption>
+  <figcaption><small><strong>Figure 4.</strong> One iteration with the LIBERO-Long config. The chunk and what is needed to score it again are stored during the rollout. The update never samples an action.</small></figcaption>
 </figure>
 
 `examples/embodiment/train_embodied_agent.py` starts three groups of workers, and `EmbodiedRunner` repeats the loop up to 1,000 times. All paths below are inside `rlinf/`.
@@ -178,9 +222,9 @@ This is one of the 70 numbers in a chunk: the first translation value of the fir
 
 In step 2 the random draw was −0.60, so the next value is $$0.4551 - 0.60 \times 0.2739 = 0.2908$$. The final action is 0.3198. Without noise it would be 0.3580. This difference is the exploration.
 
-<figure style="margin: 24px 0;" id="figure-2">
+<figure style="margin: 24px 0;" id="figure-5">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-chunk.webp' | relative_url }}" alt="One action value over the five denoise steps with and without the random step, and the shift of the mean per noise standard deviation for each random step.">
-  <figcaption><small><strong>Figure 2.</strong> <strong>a</strong> The example of the table. The red shape is the Gaussian from which step 2 draws, and the red point is the draw. <strong>b</strong> How far the mean moves, in units of the noise, when the velocity changes by 1. The section on scoring the chunk again uses this number.</small></figcaption>
+  <figcaption><small><strong>Figure 5.</strong> <strong>a</strong> The example of the table. The red shape is the Gaussian from which step 2 draws, and the red point is the draw. <strong>b</strong> How far the mean moves, in units of the noise, when the velocity changes by 1. The section on scoring the chunk again uses this number.</small></figcaption>
 </figure>
 
 The log-probability of the draw is
@@ -215,11 +259,11 @@ where $$c_r$$ is `reward_coef`, here 1.0, so the reward is +1 once, at the first
 
 ## Step 2. Mask and advantage
 
-The advantage answers one question per chunk: **did this chunk make success more or less likely than the critic expected?** Figure 3 shows it for a simplified task with one pot.
+The advantage answers one question per chunk: **did this chunk make success more or less likely than the critic expected?** Figure 6 shows it for a simplified task with one pot.
 
-<figure style="margin: 24px 0;" id="figure-3">
+<figure style="margin: 24px 0;" id="figure-6">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-episode.webp' | relative_url }}" alt="Robot cartoon of two episodes. In A the robot lifts a pot onto the stove and all advantages are positive. In C it misses the pot, the pot falls over, and all advantages are negative.">
-  <figcaption><small><strong>Figure 3.</strong> Two episodes with the numbers of the table below. The blue bar is the value that the critic gives before the chunk. Drawings are illustrations, not simulator images. For C, chunks 1, 3 and 5 are shown.</small></figcaption>
+  <figcaption><small><strong>Figure 6.</strong> Two episodes with the numbers of the table below. The blue bar is the value that the critic gives before the chunk. Drawings are illustrations, not simulator images. For C, chunks 1, 3 and 5 are shown.</small></figcaption>
 </figure>
 
 In episode A, reaching the pot raised the expectation from 0.50 to 0.60. That is a good surprise, and two more follow, so the chunk gets +0.452. In episode C, missing the pot lowered the expectation from 0.50 to 0.45, and it went on falling. That chunk gets −0.451. The environment gave **no reward** in either of these chunks. The critic turns one reward at the end into a signal for every chunk.
@@ -285,9 +329,9 @@ Masked rows stay in the batch. They cost a forward pass and contribute no loss. 
 
 The robot has already tried the chunk. The update asks: **would the new weights try the same thing more often or less often?**
 
-<figure style="margin: 24px 0;" id="figure-4">
+<figure style="margin: 24px 0;" id="figure-7">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-ratio.webp' | relative_url }}" alt="Two bell curves with the same stored value 0.291. Its height is 1.217 under the old weights and 1.345 under the new weights.">
-  <figcaption><small><strong>Figure 4.</strong> One of the 70 numbers, at the random step. Left: the robot drew 0.291 from the bell curve of the old weights. Right: an update moved the curve towards that value (new mean 0.400, chosen for illustration). The red line shows the density of the stored value.</small></figcaption>
+  <figcaption><small><strong>Figure 7.</strong> One of the 70 numbers, at the random step. Left: the robot drew 0.291 from the bell curve of the old weights. Right: an update moved the curve towards that value (new mean 0.400, chosen for illustration). The red line shows the density of the stored value.</small></figcaption>
 </figure>
 
 The stored number stays at 0.291. The curve moves. The height at 0.291 grows from 1.217 to 1.345, so $$\rho = 1.345 / 1.217 = 1.106$$: this value is now 10.6% more likely. The curve of a bad chunk moves away from the stored value, and $$\rho$$ falls below 1. A real chunk has 70 such numbers, and its ratio is the product of the 70 ratios.
@@ -336,9 +380,9 @@ The same change of the network moves the log-ratio 5 times more when step 4 was 
 
 The optimizer always walks downhill on the loss, like a ball on a slope. PPO builds the slope so that downhill means "more of the good chunk" or "less of the bad chunk", and makes it flat once the chunk has changed enough.
 
-<figure style="margin: 24px 0;" id="figure-5">
+<figure style="margin: 24px 0;" id="figure-8">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-actor.webp' | relative_url }}" alt="Actor loss against the ratio. For the good chunk the loss falls until ratio 1.2 and is flat after it. For the bad chunk the loss falls towards ratio 0.8 and is flat below it.">
-  <figcaption><small><strong>Figure 5.</strong> The actor loss of two chunks, drawn to scale. Left: reaching the pot (A1). Right: missing the pot (C1). The balls are the five cases of the table below. The arrows show the direction in which the loss of this chunk pushes the ratio.</small></figcaption>
+  <figcaption><small><strong>Figure 8.</strong> The actor loss of two chunks, drawn to scale. Left: reaching the pot (A1). Right: missing the pot (C1). The balls are the five cases of the table below. The arrows show the direction in which the loss of this chunk pushes the ratio.</small></figcaption>
 </figure>
 
 - **Good chunk.** The ball rolls to the right, so the chunk becomes more likely. At $$\rho = 1.2$$ the ground is flat and the push ends.
@@ -371,7 +415,7 @@ log_ratio = logprobs - old_logprobs
 ratio = torch.exp(log_ratio)
 # stop counting at 1.2                  0.946 |  1.200
 clipped_ratio = torch.clamp(ratio, 0.8, 1.2)
-# the slope in Figure 5                -0.904 | -1.289
+# the slope in Figure 8                -0.904 | -1.289
 slope = -advantages * ratio
 # the flat part                        -0.904 | -1.146
 flat = -advantages * clipped_ratio
@@ -387,9 +431,9 @@ The names `slope` and `flat` are mine. RLinf calls them `policy_loss1` and `poli
 
 The critic learns to predict better next time. Before chunk 1 of episode A it said 0.50. The episode then succeeded, and the target is 0.952. The loss pulls the prediction towards the target. The pull ends once the prediction has moved by 0.2 in this iteration.
 
-<figure style="margin: 24px 0;" id="figure-6">
+<figure style="margin: 24px 0;" id="figure-9">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-critic.webp' | relative_url }}" alt="Number line of the critic value with the old value 0.50, the allowed zone from 0.30 to 0.70, and the target 0.952. A prediction of 0.56 is pulled to the target, a prediction of 0.80 is not.">
-  <figcaption><small><strong>Figure 6.</strong> The critic loss for A1. The balls are two possible new predictions. At 0.56 the loss still pulls to the right. At 0.80 the prediction has left the allowed zone and the gradient is zero.</small></figcaption>
+  <figcaption><small><strong>Figure 9.</strong> The critic loss for A1. The balls are two possible new predictions. At 0.56 the loss still pulls to the right. At 0.80 the prediction has left the allowed zone and the gradient is zero.</small></figcaption>
 </figure>
 
 ```python
@@ -439,9 +483,9 @@ The script below contains every step of this note in about 130 lines and runs on
 
 On random inputs, its sampler, log-probability, GAE, actor loss, and critic loss agree with RLinf's functions to within $$2 \times 10^{-6}$$, and its mask is identical.
 
-<figure style="margin: 24px 0;" id="figure-7">
+<figure style="margin: 24px 0;" id="figure-10">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-mini.webp' | relative_url }}" alt="Paths of the toy robot after SFT and after PPO, success rate over 60 iterations for five seeds, and KL divergence per iteration for each random step.">
-  <figcaption><small><strong>Figure 7.</strong> The one-file version. <strong>a, b</strong> Paths of seed 0 from the same 60 starts, noise-free. <strong>c</strong> Success rate in 2,000 noise-free episodes. Thin lines are seeds, the thick line is their mean. <strong>d</strong> KL divergence between the policy before and after an iteration, if the given step were the random one. Dots are seeds.</small></figcaption>
+  <figcaption><small><strong>Figure 10.</strong> The one-file version. <strong>a, b</strong> Paths of seed 0 from the same 60 starts, noise-free. <strong>c</strong> Success rate in 2,000 noise-free episodes. Thin lines are seeds, the thick line is their mean. <strong>d</strong> KL divergence between the policy before and after an iteration, if the given step were the random one. Dots are seeds.</small></figcaption>
 </figure>
 
 The SFT policy comes from 10 noisy demonstrations and succeeds in 67.8% of the episodes (mean of 5 seeds, 56.4% to 89.9%). After 60 iterations of PPO the mean is 96.6% (94.2% to 98.6%). Three observations connect to the code:
@@ -627,7 +671,7 @@ These are conclusions from the code, not measurements on LIBERO.
 
 - I did not run PPO on the real $$\pi_{0.5}$$. The tensor shapes, the ratio of 1, and the gradient paths were tested with RLinf's `Pi0RL` class and a 4-layer transformer of width 64 with a one-layer image encoder. RLinf's own numerical-invariance tests with the full weights were not repeated.
 - The velocities in the example come from a formula, not from the trained network. The changes of size 0.02 and 0.05 are chosen, not measured.
-- The values $$V$$ in the three episodes are invented to make the arithmetic visible. The robot drawings illustrate these invented episodes. The new mean of 0.400 in Figure 4 is also chosen.
+- The values $$V$$ in the three episodes are invented to make the arithmetic visible. The robot drawings illustrate these invented episodes. The new means in Figures 3 and 7 are also chosen.
 - The distributed parts (Ray, FSDP, weight sync) were read, not run.
 - Other commits may differ. RLinf changes quickly.
 
