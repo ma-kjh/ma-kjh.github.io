@@ -55,21 +55,65 @@ SFT에는 관측마다 정답 행동이 필요하다. PPO에는 필요 없다. �
 
 ## PPO에 확률이 필요한 이유 {#why-ppo-needs-a-probability}
 
-"확률을 높인다"고 하려면 그 청크가 나올 확률을 숫자로 알아야 한다. PPO는 *같은* 청크의 확률을 새 가중치와 옛 가중치에서 비교한다.
+이 절은 청크의 숫자 **70개 중 하나**만 따라간다.
+
+### PPO가 묻는 것 {#the-question-that-ppo-asks}
+
+업데이트를 한 뒤 PPO는 이렇게 묻는다. *같은* 청크가 전보다 더 잘 나오게 됐는가, 덜 나오게 됐는가? 그 답이 비율이다.
 
 $$
-\rho = \frac{\pi_{\theta}(a_t \mid o_t)}{\pi_{\theta_{\text{old}}}(a_t \mid o_t)} = \exp\big(\log \pi_{\theta} - \log \pi_{\theta_{\text{old}}}\big).
+\rho = \frac{\pi_{\theta}(a_t \mid o_t)}{\pi_{\theta_{\text{old}}}(a_t \mid o_t)}.
 $$
 
-비율 $$\rho = 1.1$$은 업데이트 때문에 그 청크가 10% 더 잘 나오게 됐다는 뜻이다. PPO는 advantage가 양수면 $$\rho$$를 올리고 음수면 내리며, 0.8과 1.2에서 멈춘다.
+$$\rho = 1.1$$이면 10% 더 잘 나오고, $$\rho = 0.9$$면 10% 덜 나온다는 뜻이다. $$\rho$$를 계산하려면 두 확률을 모두 숫자로 알아야 한다.
 
-그런데 $$\pi_{0.5}$$는 확률이 아니라 행동을 출력한다. 무작위 노이즈에서 시작해 5번의 결정론적 단계로 노이즈를 없앤다. 그래서 RLinf는 **5단계 중 한 단계를 확률적으로 만든다.** 그 단계에서 크기를 아는 가우시안 노이즈를 더한다. 가우시안 샘플의 확률은 식으로 바로 나오므로 $$\log \pi$$를 계산할 수 있다. PPO에서 flow 정책만의 특별한 부분은 이것뿐이다.
+### 모델은 확률을 출력하지 않는다 {#the-model-does-not-output-a-probability}
+
+<figure style="margin: 24px 0;" id="figure-1">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-output.webp' | relative_url }}" alt="언어 모델은 단어마다 확률을 출력한다. 행동 모델은 시작 노이즈를 받아 0.358이라는 값만 출력한다.">
+  <figcaption><small><strong>그림 1.</strong> 언어 모델은 단어마다 확률을 준다 (퍼센트는 설명을 위해 정한 값). 행동 모델은 값만 주고 확률은 주지 않는다.</small></figcaption>
+</figure>
+
+$$\pi_{0.5}$$는 무작위 노이즈에서 시작해 5단계에 걸쳐 노이즈를 없앤다. 각 단계는 정해진 계산이라, 시작 노이즈가 같으면 행동도 항상 같다. 여기서 결과는 0.358이다. 시작 노이즈가 무작위이므로 0.358이 나올 확률은 존재하지만, 5단계를 모두 거쳐 그것을 계산하기는 어렵다.
+
+### 해결: 한 단계에 크기를 아는 노이즈를 더한다 {#the-solution-add-a-known-noise-in-one-step}
+
+<figure style="margin: 24px 0;" id="figure-2">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-onestep.webp' | relative_url }}" alt="0.800에서 0.320까지의 디노이징 5단계. 확률적 단계에서 모델이 평균 0.455를 계산하고, -0.6 곱하기 0.274의 노이즈를 더해 다음 값이 0.291이 된다.">
+  <figcaption><small><strong>그림 2.</strong> 노이즈에서 행동까지의 값. 네 단계는 정해진 계산이다. 빨간 단계에서는 모델이 평균만 내고, 코드가 노이즈를 더한다.</small></figcaption>
+</figure>
+
+RLinf는 5단계 중 한 단계를 확률적으로 만든다. 이 단계에서 모델은 0.455를 계산하고, 코드는 표준편차가 0.274인 가우시안 노이즈를 더한다. 뽑힌 난수가 $$-0.6$$이므로 다음 값은 $$0.455 - 0.6 \times 0.274 = 0.291$$이다.
+
+따라서 0.291은 평균도 **알고** 표준편차도 **아는** 가우시안에서 뽑은 값이다. 확률 밀도는 식에 넣으면 나온다.
+
+$$
+p(0.291) = \frac{1}{0.274\sqrt{2\pi}}\,\exp\Big(-\frac{(0.291-0.455)^2}{2 \times 0.274^2}\Big) = 1.217.
+$$
+
+노이즈를 코드가 직접 더했으므로 그 확률도 코드가 안다. 나머지 네 단계는 정해진 계산이라 더할 것이 없다. 노이즈의 역할은 하나 더 있다. 로봇이 조금씩 다른 행동을 시도하게 만든다.
+
+### 업데이트는 평균을 옮긴다 {#the-update-moves-the-mean}
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <img src="{{ '/assets/images/research-notes/ppo-pi05-code-move.webp' | relative_url }}" alt="저장된 값 0.291과 옛 곡선, 새 곡선. 결과가 좋으면 평균이 가까워지고 비율은 1.106이다. 결과가 나쁘면 멀어지고 비율은 0.869다.">
+  <figcaption><small><strong>그림 3.</strong> 저장된 값 0.291은 그대로다. 점선은 옛 모델의 곡선이다. 새 평균 0.400과 0.510은 설명을 위해 고른 값이다.</small></figcaption>
+</figure>
+
+업데이트를 하면 가중치가 바뀌고, 모델이 계산하는 평균이 바뀐다. 저장된 0.291은 바뀌지 않는다.
+
+- **결과가 좋았을 때** ($$A > 0$$): 평균이 0.291 쪽으로 간다. 밀도가 1.217에서 1.345로 커지고 $$\rho = 1.106$$이 된다.
+- **결과가 나빴을 때** ($$A < 0$$): 평균이 0.291에서 멀어진다. 밀도가 1.057로 작아지고 $$\rho = 0.869$$가 된다.
+
+"청크의 확률을 높인다"는 말의 실제 계산이 이것이다. 좋은 청크는 $$\rho$$가 1.2를 넘으면, 나쁜 청크는 0.8 아래로 내려가면 더 밀지 않는다. 손실이 이것을 어떻게 하는지는 5단계에서 다룬다.
+
+실제 청크에는 이런 숫자가 70개 있다. 로그 밀도를 모두 더하므로 $$\rho = \exp(\log \pi_\theta - \log \pi_{\theta_{\text{old}}})$$이다. PPO에서 flow 정책만의 특별한 부분은 이 확률적 단계뿐이다. $$\rho$$를 구한 다음은 보통의 PPO와 같다.
 
 ## 한 iteration {#one-iteration}
 
-<figure style="margin: 24px 0;" id="figure-1">
+<figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-loop.webp' | relative_url }}" alt="PPO 한 iteration의 순환: 롤아웃, 마스크와 advantage, 섞은 배치, 저장한 디노이징 단계의 재계산, 손실, 옵티마이저, 가중치 동기화와 텐서 모양.">
-  <figcaption><small><strong>그림 1.</strong> LIBERO-Long 설정의 한 iteration. 청크와, 그 청크를 다시 채점하는 데 필요한 것을 롤아웃 때 저장한다. 업데이트에서는 행동을 새로 샘플링하지 않는다.</small></figcaption>
+  <figcaption><small><strong>그림 4.</strong> LIBERO-Long 설정의 한 iteration. 청크와, 그 청크를 다시 채점하는 데 필요한 것을 롤아웃 때 저장한다. 업데이트에서는 행동을 새로 샘플링하지 않는다.</small></figcaption>
 </figure>
 
 `examples/embodiment/train_embodied_agent.py`가 워커(worker) 세 그룹을 띄우고, `EmbodiedRunner`가 이 순환을 최대 1,000번 반복한다. 아래 경로는 모두 `rlinf/` 안에 있다.
@@ -180,9 +224,9 @@ $$
 
 2번 단계에서 뽑은 난수는 −0.60이고, 다음 값은 $$0.4551 - 0.60 \times 0.2739 = 0.2908$$이다. 최종 행동은 0.3198이다. 노이즈가 없었다면 0.3580이었다. 이 차이가 탐색(exploration)이다.
 
-<figure style="margin: 24px 0;" id="figure-2">
+<figure style="margin: 24px 0;" id="figure-5">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-chunk.webp' | relative_url }}" alt="확률적 단계가 있을 때와 없을 때 행동 값 하나가 디노이징 5단계를 지나는 모습, 확률적 단계별로 노이즈 표준편차에 대한 mean의 이동.">
-  <figcaption><small><strong>그림 2.</strong> <strong>a</strong> 표의 예시. 빨간 도형은 2번 단계가 값을 뽑는 가우시안이고, 빨간 점이 뽑힌 값이다. <strong>b</strong> 속도가 1만큼 바뀔 때 mean이 움직이는 거리를 노이즈 크기로 나눈 값. 청크를 다시 채점하는 절에서 쓴다.</small></figcaption>
+  <figcaption><small><strong>그림 5.</strong> <strong>a</strong> 표의 예시. 빨간 도형은 2번 단계가 값을 뽑는 가우시안이고, 빨간 점이 뽑힌 값이다. <strong>b</strong> 속도가 1만큼 바뀔 때 mean이 움직이는 거리를 노이즈 크기로 나눈 값. 청크를 다시 채점하는 절에서 쓴다.</small></figcaption>
 </figure>
 
 이 난수의 로그 확률은 다음과 같다.
@@ -217,11 +261,11 @@ $$c_r$$은 `reward_coef`이고 여기서는 1.0이다. 그래서 보상은 처�
 
 ## 2단계. 마스크와 advantage {#step-2-mask-and-advantage}
 
-Advantage는 청크마다 한 가지를 묻는다. **이 청크 때문에 성공 가능성이 critic의 예상보다 올라갔는가, 내려갔는가?** 그림 3은 냄비가 하나인 단순한 과제로 이를 보여 준다.
+Advantage는 청크마다 한 가지를 묻는다. **이 청크 때문에 성공 가능성이 critic의 예상보다 올라갔는가, 내려갔는가?** 그림 6은 냄비가 하나인 단순한 과제로 이를 보여 준다.
 
-<figure style="margin: 24px 0;" id="figure-3">
+<figure style="margin: 24px 0;" id="figure-6">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-episode.webp' | relative_url }}" alt="로봇 만화로 그린 두 에피소드. A에서는 로봇이 냄비를 스토브에 올리고 advantage가 모두 양수다. C에서는 냄비를 놓치고 냄비가 넘어지며 advantage가 모두 음수다.">
-  <figcaption><small><strong>그림 3.</strong> 아래 표의 숫자를 쓴 두 에피소드. 파란 막대는 청크를 실행하기 전에 critic이 매긴 가치다. 시뮬레이터 화면이 아니라 설명용 그림이다. C는 청크 1, 3, 5만 그렸다.</small></figcaption>
+  <figcaption><small><strong>그림 6.</strong> 아래 표의 숫자를 쓴 두 에피소드. 파란 막대는 청크를 실행하기 전에 critic이 매긴 가치다. 시뮬레이터 화면이 아니라 설명용 그림이다. C는 청크 1, 3, 5만 그렸다.</small></figcaption>
 </figure>
 
 에피소드 A에서 냄비에 다가가자 예상이 0.50에서 0.60으로 올랐다. 좋은 쪽의 놀라움이고, 뒤에 두 번 더 이어지므로 이 청크는 +0.452를 받는다. 에피소드 C에서는 냄비를 놓치자 예상이 0.50에서 0.45로 내려갔고 계속 떨어졌다. 이 청크는 −0.451을 받는다. 두 청크 모두 환경이 준 **보상은 0**이었다. 마지막에 한 번 나오는 보상을 모든 청크의 신호로 바꿔 주는 것이 critic이다.
@@ -287,9 +331,9 @@ advantages = returns - values[:-1]
 
 로봇은 이미 그 청크를 해 봤다. 업데이트가 묻는 것은 이것이다. **새 가중치라면 같은 행동을 더 자주 할까, 덜 할까?**
 
-<figure style="margin: 24px 0;" id="figure-4">
+<figure style="margin: 24px 0;" id="figure-7">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-ratio.webp' | relative_url }}" alt="저장된 값 0.291이 같은 두 종 모양 곡선. 그 높이는 옛 가중치에서 1.217, 새 가중치에서 1.345다.">
-  <figcaption><small><strong>그림 4.</strong> 확률적 단계에서 숫자 70개 중 하나. 왼쪽: 로봇이 옛 가중치의 종 모양 곡선에서 0.291을 뽑았다. 오른쪽: 업데이트가 곡선을 그 값 쪽으로 옮겼다 (새 평균 0.400은 설명을 위해 고른 값). 빨간 선은 저장된 값의 확률 밀도다.</small></figcaption>
+  <figcaption><small><strong>그림 7.</strong> 확률적 단계에서 숫자 70개 중 하나. 왼쪽: 로봇이 옛 가중치의 종 모양 곡선에서 0.291을 뽑았다. 오른쪽: 업데이트가 곡선을 그 값 쪽으로 옮겼다 (새 평균 0.400은 설명을 위해 고른 값). 빨간 선은 저장된 값의 확률 밀도다.</small></figcaption>
 </figure>
 
 저장된 숫자 0.291은 그대로 있고, 곡선이 움직인다. 0.291에서의 높이가 1.217에서 1.345로 커졌으므로 $$\rho = 1.345 / 1.217 = 1.106$$이다. 이 값이 10.6% 더 잘 나오게 됐다는 뜻이다. 나쁜 청크라면 곡선이 저장된 값에서 멀어지고 $$\rho$$는 1보다 작아진다. 실제 청크에는 이런 숫자가 70개 있고, 청크의 비율은 70개 비율의 곱이다.
@@ -338,9 +382,9 @@ $$
 
 옵티마이저는 언제나 손실이 낮아지는 쪽으로 간다. 비탈 위의 공과 같다. PPO는 내리막이 "좋은 청크를 더" 또는 "나쁜 청크를 덜"이 되도록 비탈을 만들고, 청크가 충분히 바뀌면 바닥을 평평하게 한다.
 
-<figure style="margin: 24px 0;" id="figure-5">
+<figure style="margin: 24px 0;" id="figure-8">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-actor.webp' | relative_url }}" alt="비율에 따른 actor 손실. 좋은 청크는 비율 1.2까지 손실이 내려가고 그 뒤는 평평하다. 나쁜 청크는 비율 0.8 쪽으로 손실이 내려가고 그 아래는 평평하다.">
-  <figcaption><small><strong>그림 5.</strong> 두 청크의 actor 손실을 실제 비례로 그렸다. 왼쪽: 냄비에 다가간 청크(A1). 오른쪽: 냄비를 놓친 청크(C1). 공은 아래 표의 다섯 경우이고, 화살표는 이 청크의 손실이 비율을 미는 방향이다.</small></figcaption>
+  <figcaption><small><strong>그림 8.</strong> 두 청크의 actor 손실을 실제 비례로 그렸다. 왼쪽: 냄비에 다가간 청크(A1). 오른쪽: 냄비를 놓친 청크(C1). 공은 아래 표의 다섯 경우이고, 화살표는 이 청크의 손실이 비율을 미는 방향이다.</small></figcaption>
 </figure>
 
 - **좋은 청크.** 공이 오른쪽으로 굴러 청크의 확률이 올라간다. $$\rho = 1.2$$부터는 평평해서 더 밀지 않는다.
@@ -373,7 +417,7 @@ log_ratio = logprobs - old_logprobs
 ratio = torch.exp(log_ratio)
 # 1.2까지만 센다           0.946 |  1.200
 clipped_ratio = torch.clamp(ratio, 0.8, 1.2)
-# 그림 5의 비탈           -0.904 | -1.289
+# 그림 8의 비탈           -0.904 | -1.289
 slope = -advantages * ratio
 # 평평한 부분             -0.904 | -1.146
 flat = -advantages * clipped_ratio
@@ -389,9 +433,9 @@ policy_loss = masked_mean(loss, loss_mask)
 
 Critic은 다음에 더 잘 예측하도록 배운다. 에피소드 A의 1번 청크 전에는 0.50이라고 했다. 그런데 에피소드가 성공했고, 목표값은 0.952다. 손실은 예측을 목표 쪽으로 당긴다. 이 iteration에서 예측이 0.2만큼 움직이고 나면 더는 당기지 않는다.
 
-<figure style="margin: 24px 0;" id="figure-6">
+<figure style="margin: 24px 0;" id="figure-9">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-critic.webp' | relative_url }}" alt="Critic 가치의 수직선. 옛 가치 0.50, 허용 범위 0.30에서 0.70, 목표 0.952. 예측이 0.56이면 목표 쪽으로 당겨지고 0.80이면 당겨지지 않는다.">
-  <figcaption><small><strong>그림 6.</strong> A1의 critic 손실. 공은 가능한 새 예측 두 가지다. 0.56에서는 손실이 아직 오른쪽으로 당긴다. 0.80은 허용 범위를 벗어났으므로 그래디언트가 0이다.</small></figcaption>
+  <figcaption><small><strong>그림 9.</strong> A1의 critic 손실. 공은 가능한 새 예측 두 가지다. 0.56에서는 손실이 아직 오른쪽으로 당긴다. 0.80은 허용 범위를 벗어났으므로 그래디언트가 0이다.</small></figcaption>
 </figure>
 
 ```python
@@ -441,9 +485,9 @@ value_loss = torch.max(loss_original, loss_clipped)
 
 무작위 입력으로 비교하면 샘플러, 로그 확률, GAE, actor 손실, critic 손실이 RLinf의 함수와 $$2 \times 10^{-6}$$ 이내로 일치하고, 마스크는 똑같다.
 
-<figure style="margin: 24px 0;" id="figure-7">
+<figure style="margin: 24px 0;" id="figure-10">
   <img src="{{ '/assets/images/research-notes/ppo-pi05-code-mini.webp' | relative_url }}" alt="SFT 직후와 PPO 후 점 로봇의 경로, 시드 5개의 60 iteration 성공률, 확률적 단계별 iteration당 KL divergence.">
-  <figcaption><small><strong>그림 7.</strong> 한 파일 구현의 결과. <strong>a, b</strong> 시드 0이 같은 출발점 60개에서 노이즈 없이 움직인 경로. <strong>c</strong> 노이즈 없는 에피소드 2,000개의 성공률. 가는 선은 시드, 굵은 선은 평균. <strong>d</strong> 해당 단계가 확률적 단계일 때, 한 iteration 전후 정책 사이의 KL divergence. 점은 시드.</small></figcaption>
+  <figcaption><small><strong>그림 10.</strong> 한 파일 구현의 결과. <strong>a, b</strong> 시드 0이 같은 출발점 60개에서 노이즈 없이 움직인 경로. <strong>c</strong> 노이즈 없는 에피소드 2,000개의 성공률. 가는 선은 시드, 굵은 선은 평균. <strong>d</strong> 해당 단계가 확률적 단계일 때, 한 iteration 전후 정책 사이의 KL divergence. 점은 시드.</small></figcaption>
 </figure>
 
 SFT 정책은 노이즈가 섞인 데모 10개로 학습했고, 에피소드의 67.8%에서 성공한다 (시드 5개 평균, 56.4%에서 89.9%). PPO를 60번 반복한 뒤의 평균은 96.6%다 (94.2%에서 98.6%). 코드와 이어지는 관찰은 세 가지다.
@@ -628,7 +672,7 @@ RLinf는 클리핑한 손실이 더 클 때만 클리핑된 청크로 센다. �
 
 - 실제 $$\pi_{0.5}$$로 PPO를 돌리지 않았다. 텐서 모양, 비율 1, 그래디언트 경로는 RLinf의 `Pi0RL` 클래스에 너비 64인 4층 트랜스포머와 한 층짜리 이미지 인코더를 넣어 시험했다. 전체 가중치로 하는 RLinf의 수치 불변성 테스트는 반복하지 않았다.
 - 예시의 속도는 학습된 신경망이 아니라 식에서 나왔다. 크기 0.02와 0.05의 변화는 고른 값이고, 잰 값이 아니다.
-- 에피소드 3개의 가치 $$V$$는 계산을 보여 주려고 정한 값이다. 로봇 그림은 이렇게 정한 에피소드를 그린 것이다. 그림 4의 새 평균 0.400도 고른 값이다.
+- 에피소드 3개의 가치 $$V$$는 계산을 보여 주려고 정한 값이다. 로봇 그림은 이렇게 정한 에피소드를 그린 것이다. 그림 3과 7의 새 평균도 고른 값이다.
 - 분산 처리 부분(Ray, FSDP, 가중치 동기화)은 읽기만 하고 실행하지 않았다.
 - 다른 커밋은 다를 수 있다. RLinf는 빠르게 바뀐다.
 
