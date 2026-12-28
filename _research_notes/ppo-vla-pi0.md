@@ -66,7 +66,39 @@ $$
 
 Here $$\tau=0$$ is noise and $$\tau=1$$ is the action. This loss is defined only for actions that appear in the data. It does not say which of two actions leads to success.
 
+<figure style="margin: 24px 0;" id="figure-2">
+  <img src="{{ '/assets/images/research-notes/ppo-vla-sft.webp' | relative_url }}" alt="SFT on the architecture of pi0.5: camera images and instruction go through SigLIP and the VLM, the noisy action goes through the action expert, and the gradient of the loss flows back into all three.">
+  <figcaption><small><strong>Figure 2.</strong> One SFT example on $\pi_{0.5}$. The images are from a LIBERO demonstration. The 18 layers are drawn as four boxes. The numbers show one value of the chunk and are chosen for illustration.</small></figcaption>
+</figure>
+
+Figure 2 follows one training example:
+
+1. The demonstration gives two images, the instruction, and the expert action $$A = 0.30$$.
+2. Draw noise $$\epsilon = 0.80$$ and a flow time $$\tau = 0.4$$, and mix: $$A^\tau = 0.4 \times 0.30 + 0.6 \times 0.80 = 0.60$$.
+3. The images pass through SigLIP and enter the VLM together with the instruction. The noisy action enters the action expert. In every layer the expert reads the keys and values of the VLM through attention.
+4. The expert predicts the velocity $$v_\theta = -0.482$$. The target is $$A - \epsilon = -0.50$$, so the loss is $$(-0.482 + 0.50)^2 = 0.0003$$.
+5. The gradient goes back through the expert, through the attention into the VLM, and into SigLIP.
+
+SFT does not run the denoising steps. Each example uses one flow time and one prediction.
+
+**What is trained in SFT.** Everything. The official OpenPI recipe for LIBERO is full fine-tuning. I checked the gradient paths with RLinf's model class and a small transformer: no weight was frozen, and SigLIP, the VLM, and the expert all received a gradient. The exception was a part of the last VLM layer, whose output the expert does not read.
+
 **Why SFT comes first.** With a reward given only at success, a policy that never succeeds receives only zero rewards, and PPO has nothing to reinforce. The $$\pi_\texttt{RL}$$ paper states this for LIBERO: at least 40 demonstrations were needed so that every one of the 40 tasks had a success rate above zero.
+
+### From SFT to PPO
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <img src="{{ '/assets/images/research-notes/ppo-vla-rl-arch.webp' | relative_url }}" alt="PPO on the same architecture: SigLIP and the VLM are frozen; the action expert and a new value head are trained; the robot runs the actions in the simulator.">
+  <figcaption><small><strong>Figure 3.</strong> PPO on $\pi_{0.5}$ with the LIBERO configuration. Red boxes are the losses, and red arrows show the only part that each loss trains. The images are from a LIBERO demonstration and stand for the simulator.</small></figcaption>
+</figure>
+
+The weights after SFT are the first $$\pi_{\theta_\text{old}}$$. Three things change:
+
+- **Frozen parts.** SigLIP and the VLM keep their SFT weights. Only the action expert continues to learn.
+- **A new value head.** It starts from random weights and learns $$V(o_t)$$ during PPO.
+- **The data.** The robot runs its own actions in the simulator. For each chunk, the rollout stores the observation, the chunk, the reward, $$V(o_t)$$, and $$\log \pi_{\theta_\text{old}}$$.
+
+$$\log \pi_{\theta_\text{old}}$$ is computed at the moment the action is generated. One of the denoising steps adds Gaussian noise of known size, and the density of that draw is stored. The section on the log-likelihood below explains why this is needed, and [the code note](/notes/ppo-pi05-code/#why-ppo-needs-a-probability) follows it with numbers.
 
 ## PPO
 
@@ -114,9 +146,9 @@ $$
 J_{\text{PPO}}(\theta) = \mathbb{E}_t\Big[\min\big(\rho_t \hat{A}_t,\ \text{clip}(\rho_t,\, 1-\varepsilon,\, 1+\varepsilon)\,\hat{A}_t\big)\Big], \qquad \varepsilon = 0.2 .
 $$
 
-<figure style="margin: 24px 0;" id="figure-2">
+<figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/ppo-vla-clip.webp' | relative_url }}" alt="Clipped objective for positive and negative advantage, and share of clipped samples against the shift of the action mean.">
-  <figcaption><small><strong>Figure 2.</strong> (a) Objective of one sample. The gray band is $[1-\varepsilon, 1+\varepsilon]$. (b) Share of samples with a ratio outside the band, when the mean of a Gaussian policy moves by $\Delta\mu/\sigma$ in each of $D$ dimensions and $\sigma$ stays fixed. Calculated from the formula below.</small></figcaption>
+  <figcaption><small><strong>Figure 4.</strong> (a) Objective of one sample. The gray band is $[1-\varepsilon, 1+\varepsilon]$. (b) Share of samples with a ratio outside the band, when the mean of a Gaussian policy moves by $\Delta\mu/\sigma$ in each of $D$ dimensions and $\sigma$ stays fixed. Calculated from the formula below.</small></figcaption>
 </figure>
 
 - $$\hat{A}_t > 0$$: the update raises the probability of the chunk until $$\rho_t = 1.2$$. Beyond that, the gradient of this sample is zero.
@@ -189,18 +221,18 @@ $$
 
 At $$\tau = 0$$ the schedule is infinite. The code uses $$\sigma_0 = a\sqrt{K}$$ there. I compared this formula with the sampler of RLinf for $$K = 3, 4, 5, 10$$ and $$a = 0.3, 0.5$$. They agree at every step.
 
-<figure style="margin: 24px 0;" id="figure-3">
+<figure style="margin: 24px 0;" id="figure-5">
   <img src="{{ '/assets/images/research-notes/ppo-vla-noise.webp' | relative_url }}" alt="Standard deviation of the injected noise per step, and distribution of generated samples in a one-dimensional test.">
-  <figcaption><small><strong>Figure 3.</strong> (a) Standard deviation $\sigma_\tau\sqrt{\delta}$ of the injected noise for $K=4$, $a=0.5$, in normalized action units. (b) A one-dimensional test with an exact velocity field and noise in all 200 steps. The sampler of RLinf reproduces the data distribution. Eq. (9) of the paper, with its variables read as defined in the paper, does not.</small></figcaption>
+  <figcaption><small><strong>Figure 5.</strong> (a) Standard deviation $\sigma_\tau\sqrt{\delta}$ of the injected noise for $K=4$, $a=0.5$, in normalized action units. (b) A one-dimensional test with an exact velocity field and noise in all 200 steps. The sampler of RLinf reproduces the data distribution. Eq. (9) of the paper, with its variables read as defined in the paper, does not.</small></figcaption>
 </figure>
 
-**A mismatch in the paper.** The paper defines $$\tau = 1$$ as the action and $$v = A - \epsilon$$. Its Eqs. (8) and (9) use the correction $$+\frac{\sigma_\tau^2}{2\tau}\big(A^\tau + (1-\tau)v^\tau\big)$$ and $$\sigma_\tau = a\sqrt{\tau/(1-\tau)}$$. These match the convention of Flow-GRPO, where time 1 is noise and the velocity has the opposite sign. With the paper's own definitions, the distribution is not preserved (Figure 3b). The code handles the convention correctly, so this concerns the text of version 3, not the reported results. Take the formula from the code when you reimplement the method.
+**A mismatch in the paper.** The paper defines $$\tau = 1$$ as the action and $$v = A - \epsilon$$. Its Eqs. (8) and (9) use the correction $$+\frac{\sigma_\tau^2}{2\tau}\big(A^\tau + (1-\tau)v^\tau\big)$$ and $$\sigma_\tau = a\sqrt{\tau/(1-\tau)}$$. These match the convention of Flow-GRPO, where time 1 is noise and the velocity has the opposite sign. With the paper's own definitions, the distribution is not preserved (Figure 5b). The code handles the convention correctly, so this concerns the text of version 3, not the reported results. Take the formula from the code when you reimplement the method.
 
 ### Which step gets the noise
 
-<figure style="margin: 24px 0;" id="figure-4">
+<figure style="margin: 24px 0;" id="figure-6">
   <img src="{{ '/assets/images/research-notes/ppo-vla-chain.webp' | relative_url }}" alt="Four denoising steps with one stochastic step, whose Gaussian log-probability is used by PPO.">
-  <figcaption><small><strong>Figure 4.</strong> Flow-SDE for one chunk of $\pi_0$. One step is stochastic and the others are ODE steps. The log-probability of that step is summed over the executed actions.</small></figcaption>
+  <figcaption><small><strong>Figure 6.</strong> Flow-SDE for one chunk of $\pi_0$. One step is stochastic and the others are ODE steps. The log-probability of that step is summed over the executed actions.</small></figcaption>
 </figure>
 
 With noise in every step, each denoising step becomes a decision of its own, and the horizon grows by a factor of $$K$$. $$\pi_\texttt{RL}$$ instead picks one step $$k$$ at random per chunk (hybrid ODE-SDE sampling). The update then evaluates the action expert once per sample instead of $$K$$ times. On LIBERO-Goal, the paper reports 428.6 s per update for the hybrid version, against 814.2 s for the full two-layer version.
@@ -225,14 +257,14 @@ $$A^{\tau_{k+1}} - \mu_\theta$$ is, at the start of the update, the noise that w
 
 ## The critic
 
-<figure style="margin: 24px 0;" id="figure-5">
+<figure style="margin: 24px 0;" id="figure-7">
   <img src="{{ '/assets/images/research-notes/ppo-vla-critic.webp' | relative_url }}" alt="Critic on the action expert for pi0 and on the VLM for pi0.5.">
-  <figcaption><small><strong>Figure 5.</strong> Critic placement in $\pi_\texttt{RL}$ and the parts trained on LIBERO.</small></figcaption>
+  <figcaption><small><strong>Figure 7.</strong> Critic placement in $\pi_\texttt{RL}$ and the parts trained on LIBERO.</small></figcaption>
 </figure>
 
 The critic is an MLP on features of the policy network. Its position differs because the robot state enters the two models differently.
 
-- $$\pi_{0.5}$$: the state is part of the text prompt, so the VLM output contains all inputs. The critic uses the mean of the VLM output tokens.
+- $$\pi_{0.5}$$: the state is part of the text prompt, so the VLM output contains all inputs. The critic uses the mean of the VLM output tokens. This is the reasoning of the paper. In the LIBERO configuration of the RLinf commit, `discrete_state_input` is `False`, so there the state is not part of the prompt and does not reach the model.
 - $$\pi_0$$: the state enters only the action expert, together with the noisy actions. The paper averages the value over the denoising steps, $$V(o_t) \approx \mathbb{E}_\tau[V(o_t, A^\tau_t)]$$.
 
 In an ablation with $$\pi_0$$ on LIBERO-Long, the paper finds the critic on the VLM slightly better, although it does not see the state. A four-layer MLP was better than one layer.
@@ -305,13 +337,13 @@ policy_loss = torch.max(-advantages * ratio, -advantages * clipped_ratio)
 | `action_level` | Dimensions | $$H'$$ |
 | `token_level` | Nothing | $$H' \times 7$$ |
 
-The LIBERO configurations for $$\pi_0$$ and $$\pi_{0.5}$$ that I read use `chunk_level`. The ManiSkill configuration for $$\pi_0$$ uses `token_level`, which clips each dimension on its own and avoids the sensitivity of Figure 2b.
+The LIBERO configurations for $$\pi_0$$ and $$\pi_{0.5}$$ that I read use `chunk_level`. The ManiSkill configuration for $$\pi_0$$ uses `token_level`, which clips each dimension on its own and avoids the sensitivity of Figure 4b.
 
 ## Results reported in the paper
 
-<figure style="margin: 24px 0;" id="figure-6">
+<figure style="margin: 24px 0;" id="figure-8">
   <img src="{{ '/assets/images/research-notes/ppo-vla-results.webp' | relative_url }}" alt="LIBERO success rates of few-shot SFT, SFT plus RL with both noise methods, and SFT on the full dataset.">
-  <figcaption><small><strong>Figure 6.</strong> LIBERO success rate, from Table 3 of the paper. Each suite is evaluated on 500 initial states. The paper gives no spread over training seeds in this table.</small></figcaption>
+  <figcaption><small><strong>Figure 8.</strong> LIBERO success rate, from Table 3 of the paper. Each suite is evaluated on 500 initial states. The paper gives no spread over training seeds in this table.</small></figcaption>
 </figure>
 
 | Average success on LIBERO (%) | $$\pi_0$$ | $$\pi_{0.5}$$ |
@@ -328,9 +360,9 @@ The LIBERO configurations for $$\pi_0$$ and $$\pi_{0.5}$$ that I read use `chunk
 
 ### Hyperparameters
 
-<figure style="margin: 24px 0;" id="figure-7">
+<figure style="margin: 24px 0;" id="figure-9">
   <img src="{{ '/assets/images/research-notes/ppo-vla-ablation.webp' | relative_url }}" alt="Success rate of SFT and RL against noise level, denoising steps, and executed steps.">
-  <figcaption><small><strong>Figure 7.</strong> Flow-SDE with $\pi_0$ on LIBERO-Spatial, from Table 2 of the paper, after 100 training steps. "With noise" is the policy as it acts in rollouts, "deterministic" is the policy as it is evaluated.</small></figcaption>
+  <figcaption><small><strong>Figure 9.</strong> Flow-SDE with $\pi_0$ on LIBERO-Spatial, from Table 2 of the paper, after 100 training steps. "With noise" is the policy as it acts in rollouts, "deterministic" is the policy as it is evaluated.</small></figcaption>
 </figure>
 
 - **Noise level.** With $$a = 0.2$$, the success rate after RL is 73.1%, against 94.5% for 0.5 and 98.1% for 0.8. Small noise explores less. It also makes the same change of the mean larger in units of $$\sigma$$, so more samples are clipped. The paper reports the same direction for the clipped share.
@@ -352,9 +384,9 @@ I tested the full sequence of SFT and PPO on a toy problem, with RLinf's own sam
 | PPO | 100 iterations, 512 episodes each, 4 epochs, policy learning rate $$3 \times 10^{-4}$$ |
 | Test | 1,000 episodes without noise, 5 seeds |
 
-<figure style="margin: 24px 0;" id="figure-8">
+<figure style="margin: 24px 0;" id="figure-10">
   <img src="{{ '/assets/images/research-notes/ppo-vla-toy.webp' | relative_url }}" alt="Success rate over PPO iterations, starting from SFT weights and from random weights.">
-  <figcaption><small><strong>Figure 8.</strong> Toy problem: success rate over PPO iterations, from SFT weights and from random weights.</small></figcaption>
+  <figcaption><small><strong>Figure 10.</strong> Toy problem: success rate over PPO iterations, from SFT weights and from random weights.</small></figcaption>
 </figure>
 
 After SFT, the mean success rate is 52.5%, and PPO raises it to 91.4%. From random weights, it starts at 7.6% and stays below 12% for 50 iterations, then reaches 70.4% with a wide range over seeds (46.7% to 91.9%). The random policy sometimes hits the goal by chance here, so PPO can start to learn. In a long manipulation task, such accidental successes are much less likely.
@@ -378,7 +410,7 @@ PPO is on-policy: data from old policies are discarded. This fits parallel simul
 
 The authors of $$\pi_0$$ chose a different method for real robots, RECAP. It trains a value function on demonstrations, robot experience, and human corrections. Each action is labeled by whether its advantage exceeds a threshold, and the policy receives this label as an additional text input. The policy is trained with the usual supervised loss and is asked for the positive label at inference. No likelihood ratio is needed, and old data can be reused.
 
-The paper also tests a PPO variant on a laundry task. It was stable only with a small trust region and performed clearly worse than RECAP. This variant ran on off-policy data and estimated the likelihood from the one-step diffusion loss. It is not the method of $$\pi_\texttt{RL}$$, so the result does not contradict Figure 6.
+The paper also tests a PPO variant on a laundry task. It was stable only with a small trust region and performed clearly worse than RECAP. This variant ran on off-policy data and estimated the likelihood from the one-step diffusion loss. It is not the method of $$\pi_\texttt{RL}$$, so the result does not contradict Figure 8.
 
 | Situation | Method |
 | --- | --- |
@@ -397,5 +429,5 @@ The paper also tests a PPO variant on a laundry task. It was stable only with a 
 
 - Papers and code are linked in [Sources](#sources). RLinf commit: `6bdb3a99864dc93bb5076e5167118ca78e97d066`.
 - Main files: [`rl_sampler.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/models/embodiment/openpi/sampling/rl_sampler.py), [`rl.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/models/embodiment/openpi/tasks/rl.py), [`losses.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/algorithms/losses.py), [`advantages.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/algorithms/advantages.py), [LIBERO-Long configuration](https://github.com/RLinf/RLinf/blob/main/examples/embodiment/config/libero_10_ppo_openpi.yaml)
-- Figure 3b: mixture of two Gaussians with means −1 and 1, standard deviation 0.15, and weights 0.35 and 0.65. The velocity is computed in closed form. RLinf's sampler: 200,000 samples; Eq. (9): 20,000 samples, starting at $$\tau = 1/K$$ because the formula divides by $$\tau$$.
+- Figure 5b: mixture of two Gaussians with means −1 and 1, standard deviation 0.15, and weights 0.35 and 0.65. The velocity is computed in closed form. RLinf's sampler: 200,000 samples; Eq. (9): 20,000 samples, starting at $$\tau = 1/K$$ because the formula divides by $$\tau$$.
 - Plot style and palette: [figures4papers](https://github.com/ChenLiu-1996/figures4papers) (CC BY-NC 4.0). The drawing code is new. Lettering: Nanum Pen for schematics, NanumSquare for plots, LaTeX for symbols.
