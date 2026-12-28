@@ -67,7 +67,39 @@ $$
 
 여기서 $$\tau=0$$이 노이즈, $$\tau=1$$이 행동이다. 이 손실은 데이터에 있는 행동에 대해서만 정의된다. 두 행동 중 어느 쪽이 성공으로 이어지는지는 알려 주지 않는다.
 
+<figure style="margin: 24px 0;" id="figure-2">
+  <img src="{{ '/assets/images/research-notes/ppo-vla-sft.webp' | relative_url }}" alt="pi0.5 아키텍처에서 본 SFT. 카메라 이미지와 지시문은 SigLIP과 VLM으로, 노이즈가 섞인 행동은 action expert로 들어가고, 손실의 그래디언트는 세 부분 모두로 흐른다.">
+  <figcaption><small><strong>그림 2.</strong> $\pi_{0.5}$의 SFT 학습 예시 하나. 이미지는 LIBERO 데모에서 가져왔다. 18개 층을 상자 4개로 줄여 그렸다. 숫자는 청크의 값 하나이고, 설명을 위해 고른 것이다.</small></figcaption>
+</figure>
+
+그림 2는 학습 예시 하나를 따라간다.
+
+1. 데모에서 이미지 2장, 지시문, 전문가 행동 $$A = 0.30$$을 가져온다.
+2. 노이즈 $$\epsilon = 0.80$$과 flow 시간 $$\tau = 0.4$$를 뽑아 섞는다. $$A^\tau = 0.4 \times 0.30 + 0.6 \times 0.80 = 0.60$$.
+3. 이미지는 SigLIP을 거쳐 지시문과 함께 VLM에 들어간다. 노이즈가 섞인 행동은 action expert에 들어간다. Expert는 층마다 attention으로 VLM의 key와 value를 읽는다.
+4. Expert가 속도 $$v_\theta = -0.482$$를 예측한다. 목표는 $$A - \epsilon = -0.50$$이므로 손실은 $$(-0.482 + 0.50)^2 = 0.0003$$이다.
+5. 그래디언트는 expert를 지나고, attention을 거쳐 VLM으로, 다시 SigLIP으로 흐른다.
+
+SFT에서는 denoising 스텝을 돌리지 않는다. 예시마다 flow 시간 하나를 뽑아 한 번만 예측한다.
+
+**SFT에서 학습하는 부분.** 전부다. LIBERO용 OpenPI 공식 설정은 전체 파인튜닝이다. RLinf의 모델 클래스에 작은 트랜스포머를 넣어 그래디언트 경로를 확인했다. 고정된 가중치는 없었고, SigLIP, VLM, expert가 모두 그래디언트를 받았다. 예외는 VLM 마지막 층의 일부였다. Expert가 그 출력을 읽지 않기 때문이다.
+
 **SFT가 먼저인 이유.** 성공했을 때만 보상을 주면, 한 번도 성공하지 못하는 정책은 보상을 0만 받는다. PPO가 강화할 것이 없다. $$\pi_\texttt{RL}$$ 논문은 LIBERO에서 이를 언급한다. 40개 과제 모두의 성공률이 0보다 크려면 데모가 최소 40개 필요했다.
+
+### SFT에서 PPO로 {#from-sft-to-ppo}
+
+<figure style="margin: 24px 0;" id="figure-3">
+  <img src="{{ '/assets/images/research-notes/ppo-vla-rl-arch.webp' | relative_url }}" alt="같은 아키텍처에서 본 PPO. SigLIP과 VLM은 고정하고, action expert와 새 value head를 학습한다. 로봇은 행동을 시뮬레이터에서 실행한다.">
+  <figcaption><small><strong>그림 3.</strong> LIBERO 설정으로 하는 $\pi_{0.5}$의 PPO. 빨간 상자는 손실이고, 빨간 화살표는 각 손실이 학습시키는 유일한 부분을 가리킨다. 이미지는 LIBERO 데모에서 가져왔고 시뮬레이터를 나타낸다.</small></figcaption>
+</figure>
+
+SFT가 끝난 가중치가 첫 $$\pi_{\theta_\text{old}}$$다. 세 가지가 달라진다.
+
+- **고정하는 부분.** SigLIP과 VLM은 SFT의 가중치를 그대로 쓴다. Action expert만 계속 학습한다.
+- **새 value head.** 무작위 가중치에서 시작해 PPO를 하는 동안 $$V(o_t)$$를 배운다.
+- **데이터.** 로봇이 자기 행동을 시뮬레이터에서 실행한다. 롤아웃은 청크마다 관측, 청크, 보상, $$V(o_t)$$, $$\log \pi_{\theta_\text{old}}$$를 저장한다.
+
+$$\log \pi_{\theta_\text{old}}$$는 행동을 만드는 순간에 계산한다. Denoising 스텝 중 하나에서 크기를 아는 가우시안 노이즈를 더하고, 그때 뽑힌 값의 밀도를 저장한다. 이것이 왜 필요한지는 아래 로그 확률 절에서 설명하고, [코드 노트](/notes/ko/ppo-pi05-code/#why-ppo-needs-a-probability)에서 숫자로 따라간다.
 
 ## PPO {#ppo}
 
@@ -115,9 +147,9 @@ $$
 J_{\text{PPO}}(\theta) = \mathbb{E}_t\Big[\min\big(\rho_t \hat{A}_t,\ \text{clip}(\rho_t,\, 1-\varepsilon,\, 1+\varepsilon)\,\hat{A}_t\big)\Big], \qquad \varepsilon = 0.2 .
 $$
 
-<figure style="margin: 24px 0;" id="figure-2">
+<figure style="margin: 24px 0;" id="figure-4">
   <img src="{{ '/assets/images/research-notes/ppo-vla-clip.webp' | relative_url }}" alt="양수와 음수 advantage에서 클리핑한 목적 함수, 그리고 행동 평균의 이동에 따른 클리핑 비율">
-  <figcaption><small><strong>그림 2.</strong> (a) 샘플 하나의 목적 함수. 회색 띠는 $[1-\varepsilon, 1+\varepsilon]$이다. (b) $\sigma$가 고정된 가우시안 정책의 평균이 $D$개 차원에서 각각 $\Delta\mu/\sigma$만큼 움직일 때, 확률비가 띠를 벗어나는 샘플의 비율. 아래 식으로 계산했다.</small></figcaption>
+  <figcaption><small><strong>그림 4.</strong> (a) 샘플 하나의 목적 함수. 회색 띠는 $[1-\varepsilon, 1+\varepsilon]$이다. (b) $\sigma$가 고정된 가우시안 정책의 평균이 $D$개 차원에서 각각 $\Delta\mu/\sigma$만큼 움직일 때, 확률비가 띠를 벗어나는 샘플의 비율. 아래 식으로 계산했다.</small></figcaption>
 </figure>
 
 - $$\hat{A}_t > 0$$: $$\rho_t = 1.2$$가 될 때까지 chunk의 확률을 높인다. 그 뒤로는 이 샘플의 그래디언트가 0이다.
@@ -190,18 +222,18 @@ $$
 
 $$\tau = 0$$에서 스케줄은 무한대가 된다. 코드는 그 자리에 $$\sigma_0 = a\sqrt{K}$$를 쓴다. $$K = 3, 4, 5, 10$$과 $$a = 0.3, 0.5$$에서 이 식을 RLinf의 샘플러와 비교했고, 모든 스텝에서 일치했다.
 
-<figure style="margin: 24px 0;" id="figure-3">
+<figure style="margin: 24px 0;" id="figure-5">
   <img src="{{ '/assets/images/research-notes/ppo-vla-noise.webp' | relative_url }}" alt="스텝별로 주입한 노이즈의 표준편차와, 1차원 실험에서 생성한 샘플의 분포">
-  <figcaption><small><strong>그림 3.</strong> (a) $K=4$, $a=0.5$일 때 주입한 노이즈의 표준편차 $\sigma_\tau\sqrt{\delta}$. 정규화한 행동 단위다. (b) 정확한 속도장을 쓰고 200스텝 모두에 노이즈를 넣은 1차원 실험. RLinf의 샘플러는 데이터 분포를 재현한다. 논문의 식 (9)는 변수를 논문의 정의대로 읽으면 재현하지 못한다.</small></figcaption>
+  <figcaption><small><strong>그림 5.</strong> (a) $K=4$, $a=0.5$일 때 주입한 노이즈의 표준편차 $\sigma_\tau\sqrt{\delta}$. 정규화한 행동 단위다. (b) 정확한 속도장을 쓰고 200스텝 모두에 노이즈를 넣은 1차원 실험. RLinf의 샘플러는 데이터 분포를 재현한다. 논문의 식 (9)는 변수를 논문의 정의대로 읽으면 재현하지 못한다.</small></figcaption>
 </figure>
 
-**논문의 불일치.** 논문은 $$\tau = 1$$을 행동으로, $$v = A - \epsilon$$으로 정의한다. 그런데 식 (8)과 (9)는 보정항 $$+\frac{\sigma_\tau^2}{2\tau}\big(A^\tau + (1-\tau)v^\tau\big)$$과 $$\sigma_\tau = a\sqrt{\tau/(1-\tau)}$$를 쓴다. 이 식들은 시간 1이 노이즈이고 속도의 부호가 반대인 Flow-GRPO의 규약과 맞는다. 논문 자체의 정의로는 분포가 보존되지 않는다(그림 3b). 코드는 규약을 올바르게 처리하므로, 이는 버전 3의 본문에 대한 문제이고 보고된 결과의 문제는 아니다. 이 방법을 다시 구현할 때는 코드의 식을 따른다.
+**논문의 불일치.** 논문은 $$\tau = 1$$을 행동으로, $$v = A - \epsilon$$으로 정의한다. 그런데 식 (8)과 (9)는 보정항 $$+\frac{\sigma_\tau^2}{2\tau}\big(A^\tau + (1-\tau)v^\tau\big)$$과 $$\sigma_\tau = a\sqrt{\tau/(1-\tau)}$$를 쓴다. 이 식들은 시간 1이 노이즈이고 속도의 부호가 반대인 Flow-GRPO의 규약과 맞는다. 논문 자체의 정의로는 분포가 보존되지 않는다(그림 5b). 코드는 규약을 올바르게 처리하므로, 이는 버전 3의 본문에 대한 문제이고 보고된 결과의 문제는 아니다. 이 방법을 다시 구현할 때는 코드의 식을 따른다.
 
 ### 어느 스텝에 노이즈를 넣는가 {#which-step-gets-the-noise}
 
-<figure style="margin: 24px 0;" id="figure-4">
+<figure style="margin: 24px 0;" id="figure-6">
   <img src="{{ '/assets/images/research-notes/ppo-vla-chain.webp' | relative_url }}" alt="노이즈가 있는 스텝 하나를 포함한 denoising 네 스텝. 그 스텝의 가우시안 로그 확률을 PPO가 쓴다">
-  <figcaption><small><strong>그림 4.</strong> $\pi_0$의 chunk 하나에 대한 Flow-SDE. 한 스텝만 확률적이고 나머지는 ODE 스텝이다. 그 스텝의 로그 확률을 실행한 행동에 대해 더한다.</small></figcaption>
+  <figcaption><small><strong>그림 6.</strong> $\pi_0$의 chunk 하나에 대한 Flow-SDE. 한 스텝만 확률적이고 나머지는 ODE 스텝이다. 그 스텝의 로그 확률을 실행한 행동에 대해 더한다.</small></figcaption>
 </figure>
 
 모든 스텝에 노이즈를 넣으면 denoising 스텝마다 별개의 결정이 되어 horizon이 $$K$$배로 늘어난다. $$\pi_\texttt{RL}$$은 대신 chunk마다 스텝 $$k$$ 하나를 무작위로 고른다(하이브리드 ODE-SDE 샘플링). 그러면 업데이트할 때 샘플마다 action expert를 $$K$$번이 아니라 한 번만 계산한다. 논문은 LIBERO-Goal에서 업데이트 한 번에 하이브리드 방식은 428.6초, 완전한 2층 방식은 814.2초가 걸린다고 보고한다.
@@ -226,14 +258,14 @@ $$
 
 ## Critic {#the-critic}
 
-<figure style="margin: 24px 0;" id="figure-5">
+<figure style="margin: 24px 0;" id="figure-7">
   <img src="{{ '/assets/images/research-notes/ppo-vla-critic.webp' | relative_url }}" alt="pi0에서는 action expert에, pi0.5에서는 VLM에 붙는 critic">
-  <figcaption><small><strong>그림 5.</strong> $\pi_\texttt{RL}$에서 critic의 위치와 LIBERO에서 학습하는 부분.</small></figcaption>
+  <figcaption><small><strong>그림 7.</strong> $\pi_\texttt{RL}$에서 critic의 위치와 LIBERO에서 학습하는 부분.</small></figcaption>
 </figure>
 
 critic은 정책 네트워크의 특징을 입력으로 받는 MLP다. 두 모델에서 로봇 상태가 들어가는 방식이 달라 위치도 다르다.
 
-- $$\pi_{0.5}$$: 상태가 텍스트 프롬프트에 있으므로 VLM 출력에 모든 입력이 들어 있다. critic은 VLM 출력 토큰의 평균을 쓴다.
+- $$\pi_{0.5}$$: 상태가 텍스트 프롬프트에 있으므로 VLM 출력에 모든 입력이 들어 있다. critic은 VLM 출력 토큰의 평균을 쓴다. 이것은 논문의 설명이다. 이 RLinf 커밋의 LIBERO 설정에서는 `discrete_state_input`이 `False`라서, 상태가 프롬프트에 들어가지 않고 모델에도 전달되지 않는다.
 - $$\pi_0$$: 상태가 노이즈 섞인 행동과 함께 action expert에만 들어간다. 논문은 가치를 denoising 스텝에 대해 평균한다. $$V(o_t) \approx \mathbb{E}_\tau[V(o_t, A^\tau_t)]$$.
 
 LIBERO-Long에서 $$\pi_0$$로 한 비교 실험에서는 VLM에 붙인 critic이 상태를 보지 못하는데도 조금 더 좋았다. MLP는 1층보다 4층이 좋았다.
@@ -306,13 +338,13 @@ policy_loss = torch.max(-advantages * ratio, -advantages * clipped_ratio)
 | `action_level` | 차원 | $$H'$$ |
 | `token_level` | 없음 | $$H' \times 7$$ |
 
-내가 읽은 $$\pi_0$$와 $$\pi_{0.5}$$의 LIBERO 설정은 `chunk_level`을 쓴다. $$\pi_0$$의 ManiSkill 설정은 `token_level`을 쓴다. 차원마다 따로 클리핑하므로 그림 2b의 민감성을 피한다.
+내가 읽은 $$\pi_0$$와 $$\pi_{0.5}$$의 LIBERO 설정은 `chunk_level`을 쓴다. $$\pi_0$$의 ManiSkill 설정은 `token_level`을 쓴다. 차원마다 따로 클리핑하므로 그림 4b의 민감성을 피한다.
 
 ## 논문이 보고한 결과 {#results-reported-in-the-paper}
 
-<figure style="margin: 24px 0;" id="figure-6">
+<figure style="margin: 24px 0;" id="figure-8">
   <img src="{{ '/assets/images/research-notes/ppo-vla-results.webp' | relative_url }}" alt="few-shot SFT, 두 노이즈 방법의 SFT + RL, 전체 데이터셋 SFT의 LIBERO 성공률">
-  <figcaption><small><strong>그림 6.</strong> LIBERO 성공률. 논문의 표 3에서 가져왔다. 스위트마다 초기 상태 500개로 평가했다. 이 표에는 학습 시드에 따른 편차가 없다.</small></figcaption>
+  <figcaption><small><strong>그림 8.</strong> LIBERO 성공률. 논문의 표 3에서 가져왔다. 스위트마다 초기 상태 500개로 평가했다. 이 표에는 학습 시드에 따른 편차가 없다.</small></figcaption>
 </figure>
 
 | LIBERO 평균 성공률 (%) | $$\pi_0$$ | $$\pi_{0.5}$$ |
@@ -329,9 +361,9 @@ policy_loss = torch.max(-advantages * ratio, -advantages * clipped_ratio)
 
 ### 하이퍼파라미터 {#hyperparameters}
 
-<figure style="margin: 24px 0;" id="figure-7">
+<figure style="margin: 24px 0;" id="figure-9">
   <img src="{{ '/assets/images/research-notes/ppo-vla-ablation.webp' | relative_url }}" alt="노이즈 크기, denoising 스텝, 실행 스텝에 따른 SFT와 RL의 성공률">
-  <figcaption><small><strong>그림 7.</strong> LIBERO-Spatial에서 $\pi_0$의 Flow-SDE. 논문의 표 2에서 가져왔고 학습 100스텝 후의 값이다. "With noise"는 롤아웃에서 행동하는 정책, "deterministic"은 평가할 때의 정책이다.</small></figcaption>
+  <figcaption><small><strong>그림 9.</strong> LIBERO-Spatial에서 $\pi_0$의 Flow-SDE. 논문의 표 2에서 가져왔고 학습 100스텝 후의 값이다. "With noise"는 롤아웃에서 행동하는 정책, "deterministic"은 평가할 때의 정책이다.</small></figcaption>
 </figure>
 
 - **노이즈 크기.** $$a = 0.2$$이면 RL 후 성공률이 73.1%이고, 0.5는 94.5%, 0.8은 98.1%다. 노이즈가 작으면 탐색이 줄어든다. 또 평균이 같은 만큼 변해도 $$\sigma$$ 단위로는 더 크므로 클리핑되는 샘플이 늘어난다. 논문이 보고한 클리핑 비율도 같은 방향이다.
@@ -353,9 +385,9 @@ RLinf의 샘플러, GAE, 손실 함수를 그대로 써서 SFT와 PPO의 전체 
 | PPO | 100번 반복, 각 512에피소드, 4 epoch, 정책 학습률 $$3 \times 10^{-4}$$ |
 | 테스트 | 노이즈 없이 1,000에피소드, 시드 5개 |
 
-<figure style="margin: 24px 0;" id="figure-8">
+<figure style="margin: 24px 0;" id="figure-10">
   <img src="{{ '/assets/images/research-notes/ppo-vla-toy.webp' | relative_url }}" alt="SFT 가중치와 무작위 가중치에서 시작했을 때 PPO 반복에 따른 성공률">
-  <figcaption><small><strong>그림 8.</strong> 간단한 문제에서 SFT 가중치와 무작위 가중치로 시작했을 때, PPO 반복에 따른 성공률.</small></figcaption>
+  <figcaption><small><strong>그림 10.</strong> 간단한 문제에서 SFT 가중치와 무작위 가중치로 시작했을 때, PPO 반복에 따른 성공률.</small></figcaption>
 </figure>
 
 SFT 후 평균 성공률은 52.5%이고, PPO가 이를 91.4%로 올린다. 무작위 가중치에서는 7.6%에서 시작해 50번 반복할 때까지 12% 아래에 머물다가 70.4%에 도달하고, 시드에 따른 편차가 크다(46.7%~91.9%). 이 문제에서는 무작위 정책도 우연히 목표에 닿기도 해서 PPO가 학습을 시작할 수 있다. 긴 조작 과제에서는 이런 우연한 성공이 훨씬 드물다.
@@ -379,7 +411,7 @@ PPO는 on-policy라서 이전 정책의 데이터를 버린다. 병렬 시뮬레
 
 $$\pi_0$$의 저자들은 실제 로봇에 다른 방법인 RECAP을 골랐다. 데모, 로봇의 경험, 사람의 교정으로 가치 함수를 학습한다. 각 행동에 advantage가 기준을 넘는지 라벨을 붙이고, 정책은 이 라벨을 추가 텍스트 입력으로 받는다. 정책은 보통의 지도 학습 손실로 학습하고, 추론할 때는 긍정 라벨을 넣는다. 확률비가 필요 없고 이전 데이터를 다시 쓸 수 있다.
 
-이 논문은 빨래 접기 과제에서 PPO의 변형도 시험했다. 신뢰 영역(trust region)을 작게 했을 때만 안정적이었고 RECAP보다 뚜렷이 나빴다. 이 변형은 off-policy 데이터를 쓰고, 한 스텝 diffusion 손실로 확률을 추정했다. $$\pi_\texttt{RL}$$의 방법이 아니므로 그림 6과 모순되지 않는다.
+이 논문은 빨래 접기 과제에서 PPO의 변형도 시험했다. 신뢰 영역(trust region)을 작게 했을 때만 안정적이었고 RECAP보다 뚜렷이 나빴다. 이 변형은 off-policy 데이터를 쓰고, 한 스텝 diffusion 손실로 확률을 추정했다. $$\pi_\texttt{RL}$$의 방법이 아니므로 그림 8과 모순되지 않는다.
 
 | 상황 | 방법 |
 | --- | --- |
@@ -398,5 +430,5 @@ $$\pi_0$$의 저자들은 실제 로봇에 다른 방법인 RECAP을 골랐다. 
 
 - 논문과 코드는 [출처](#sources)에 있다. RLinf 커밋: `6bdb3a99864dc93bb5076e5167118ca78e97d066`.
 - 주요 파일: [`rl_sampler.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/models/embodiment/openpi/sampling/rl_sampler.py), [`rl.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/models/embodiment/openpi/tasks/rl.py), [`losses.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/algorithms/losses.py), [`advantages.py`](https://github.com/RLinf/RLinf/blob/main/rlinf/algorithms/advantages.py), [LIBERO-Long 설정](https://github.com/RLinf/RLinf/blob/main/examples/embodiment/config/libero_10_ppo_openpi.yaml)
-- 그림 3b: 평균 −1과 1, 표준편차 0.15, 가중치 0.35와 0.65인 가우시안 두 개의 혼합. 속도는 닫힌 식으로 계산했다. RLinf의 샘플러는 샘플 200,000개, 식 (9)는 20,000개를 썼다. 식 (9)는 $$\tau$$로 나누므로 $$\tau = 1/K$$에서 시작했다.
+- 그림 5b: 평균 −1과 1, 표준편차 0.15, 가중치 0.35와 0.65인 가우시안 두 개의 혼합. 속도는 닫힌 식으로 계산했다. RLinf의 샘플러는 샘플 200,000개, 식 (9)는 20,000개를 썼다. 식 (9)는 $$\tau$$로 나누므로 $$\tau = 1/K$$에서 시작했다.
 - 그래프 스타일과 색: [figures4papers](https://github.com/ChenLiu-1996/figures4papers) (CC BY-NC 4.0). 그리기 코드는 새로 작성했다. 글씨: 개념도는 나눔펜, 그래프는 나눔스퀘어, 기호는 LaTeX.
